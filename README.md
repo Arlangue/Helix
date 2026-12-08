@@ -4,7 +4,7 @@ Helix is a small, local-only web app that compares an imported DNA text file or 
 BED/BIM/FAM set with a local SNPedia snapshot. It does not call an AI service and does
 not send genotypes off the machine.
 
-Source: <https://github.com/Arlangue/DNA_Lab>
+Source: <https://github.com/Arlangue/Helix>
 
 ## Requirements
 
