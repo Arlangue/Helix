@@ -1,0 +1,5 @@
+# Synthetic test fixture. Not human data.
+rsid	chromosome	position	allele1	allele2
+rs1042522	17	7579472	C	C
+rs2066845	16	50756540	C	G
+rs6311	13	47471478	C	C

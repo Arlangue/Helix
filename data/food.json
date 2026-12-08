@@ -1,0 +1,991 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "notes": {
+    "intro": {
+      "en": "Genes can shape taste, digestion, nutrient handling and appetite, but they are one input among many. This tab explains what the research says, shows which SNPedia-annotated variants from these genes appear in your file, and keeps the detail optional. It is a curated selection, not an exhaustive list.",
+      "fr": "Les gènes peuvent influencer le goût, la digestion, l’utilisation des nutriments et l’appétit, mais ils ne sont qu’un facteur parmi beaucoup d’autres. Cet onglet explique ce que dit la recherche, montre quels variants annotés par SNPedia de ces gènes figurent dans ton fichier, et garde les détails facultatifs. Il s’agit d’une sélection éditoriale, pas d’une liste exhaustive."
+    },
+    "disclaimer": {
+      "en": "Educational information, not a diagnosis, a diet plan or medical advice. Food-related genetic associations are usually small, and many are not validated for individual decisions. Do not start, stop or change a diet, supplement or elimination based on this page alone; talk to a clinician or a registered dietitian.",
+      "fr": "Informations éducatives, pas un diagnostic, un plan alimentaire ni un avis médical. Les associations génétiques liées à l’alimentation sont généralement faibles, et beaucoup ne sont pas validées pour des décisions individuelles. Ne commence, n’arrête ni ne modifie un régime, un complément ou une éviction sur la seule base de cette page ; parles-en à un professionnel de santé ou à un diététicien."
+    },
+    "missing": {
+      "en": "“No annotated variant” means that no SNPedia genotype entry matched this gene in your analyzed results. It does not mean the allele is absent, and genes outside this catalog can still matter.",
+      "fr": "« Aucun variant annoté » signifie qu’aucune fiche de génotype SNPedia ne correspond à ce gène dans tes résultats analysés. Cela ne veut pas dire que l’allèle est absent, et des gènes hors de ce catalogue peuvent aussi compter."
+    },
+    "rare": {
+      "en": "Rare inborn errors of metabolism — for example phenylketonuria or hereditary fructose intolerance — need clinical testing. Common SNP arrays do not reliably detect them, so a normal consumer result does not rule them out.",
+      "fr": "Les erreurs innées rares du métabolisme — par exemple la phénylcétonurie ou l’intolérance héréditaire au fructose — nécessitent des tests cliniques. Les puces à SNP courantes ne les détectent pas de façon fiable ; un résultat grand public normal ne les exclut donc pas."
+    },
+    "magnitude": {
+      "en": "SNPedia magnitude is a community measure of interest in a variant page. It is not a risk score, an enzyme-activity measurement or a dietary recommendation.",
+      "fr": "La magnitude SNPedia est une mesure communautaire de l’intérêt d’une fiche de variant. Ce n’est ni un score de risque, ni une mesure d’activité enzymatique, ni une recommandation alimentaire."
+    }
+  },
+  "evidenceLevels": {
+    "strong": {
+      "label": {
+        "en": "Strong evidence",
+        "fr": "Données solides"
+      },
+      "description": {
+        "en": "Replicated and consistent, often with a clear biological mechanism. Still usually describes a tendency, not a personal outcome.",
+        "fr": "Résultats répliqués et cohérents, souvent avec un mécanisme biologique clair. Cela décrit néanmoins une tendance, pas une issue personnelle."
+      }
+    },
+    "moderate": {
+      "label": {
+        "en": "Moderate evidence",
+        "fr": "Données modérées"
+      },
+      "description": {
+        "en": "Supported by several studies, but effect sizes are small or findings vary between populations and studies.",
+        "fr": "Soutenu par plusieurs études, mais les effets sont faibles ou varient selon les populations et les études."
+      }
+    },
+    "limited": {
+      "label": {
+        "en": "Limited evidence",
+        "fr": "Données limitées"
+      },
+      "description": {
+        "en": "Early, small or mixed studies. Treat this as a hypothesis, not a settled fact.",
+        "fr": "Études précoces, petites ou contradictoires. À considérer comme une hypothèse, pas un fait établi."
+      }
+    }
+  },
+  "categories": [
+    {
+      "key": "taste",
+      "label": {
+        "en": "Taste & smell",
+        "fr": "Goût et odorat"
+      }
+    },
+    {
+      "key": "digestion",
+      "label": {
+        "en": "Digestion & intolerances",
+        "fr": "Digestion et intolérances"
+      }
+    },
+    {
+      "key": "nutrients",
+      "label": {
+        "en": "Nutrients",
+        "fr": "Nutriments"
+      }
+    },
+    {
+      "key": "appetite",
+      "label": {
+        "en": "Appetite & eating",
+        "fr": "Appétit et alimentation"
+      }
+    },
+    {
+      "key": "drinks",
+      "label": {
+        "en": "Drinks & compounds",
+        "fr": "Boissons et composés"
+      }
+    },
+    {
+      "key": "allergy",
+      "label": {
+        "en": "Allergy & skin",
+        "fr": "Allergie et peau"
+      }
+    }
+  ],
+  "sources": {
+    "snpedia_tas2r38": {
+      "name": { "en": "TAS2R38 on SNPedia", "fr": "TAS2R38 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/TAS2R38"
+    },
+    "pubmed_bitter": {
+      "name": { "en": "Bitter taste research · PubMed", "fr": "Recherche sur le goût amer · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TAS2R38+bitter+taste+perception+diet"
+    },
+    "snpedia_or6a2": {
+      "name": { "en": "OR6A2 on SNPedia", "fr": "OR6A2 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/OR6A2"
+    },
+    "pubmed_cilantro": {
+      "name": { "en": "Cilantro perception research · PubMed", "fr": "Recherche sur la perception de la coriandre · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=cilantro+OR6A2+soapy+taste"
+    },
+    "snpedia_tas1r2": {
+      "name": { "en": "TAS1R2 on SNPedia", "fr": "TAS1R2 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/TAS1R2"
+    },
+    "pubmed_sweet": {
+      "name": { "en": "Sweet taste research · PubMed", "fr": "Recherche sur le goût sucré · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TAS1R2+sweet+taste+preference+sugar+intake"
+    },
+    "snpedia_cd36": {
+      "name": { "en": "CD36 on SNPedia", "fr": "CD36 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/CD36"
+    },
+    "pubmed_fat": {
+      "name": { "en": "Oral fat detection research · PubMed", "fr": "Recherche sur la détection orale des graisses · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CD36+oral+fat+detection+rs1761667"
+    },
+    "snpedia_or2m7": {
+      "name": { "en": "OR2M7 on SNPedia", "fr": "OR2M7 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/OR2M7"
+    },
+    "pubmed_asparagus": {
+      "name": { "en": "Asparagus anosmia research · PubMed", "fr": "Recherche sur l’anosmie de l’asperge · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=asparagus+anosmia+OR2M7"
+    },
+    "snpedia_lct": {
+      "name": { "en": "LCT on SNPedia", "fr": "LCT sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/LCT"
+    },
+    "pubmed_lactose": {
+      "name": { "en": "Lactase persistence research · PubMed", "fr": "Recherche sur la persistance de la lactase · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=lactase+persistence+MCM6+lactose+intolerance"
+    },
+    "niddk_lactose": {
+      "name": { "en": "Lactose intolerance · NIDDK", "fr": "Intolérance au lactose · NIDDK" },
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance"
+    },
+    "snpedia_hla_dqa1": {
+      "name": { "en": "HLA-DQA1 on SNPedia", "fr": "HLA-DQA1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/HLA-DQA1"
+    },
+    "snpedia_hla_dqb1": {
+      "name": { "en": "HLA-DQB1 on SNPedia", "fr": "HLA-DQB1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/HLA-DQB1"
+    },
+    "pubmed_celiac": {
+      "name": { "en": "Celiac disease research · PubMed", "fr": "Recherche sur la maladie cœliaque · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=HLA-DQ2.5+celiac+disease+rs2187668"
+    },
+    "niddk_celiac": {
+      "name": { "en": "Celiac disease · NIDDK", "fr": "Maladie cœliaque · NIDDK" },
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease"
+    },
+    "snpedia_aoc1": {
+      "name": { "en": "AOC1 on SNPedia", "fr": "AOC1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/AOC1"
+    },
+    "pubmed_histamine": {
+      "name": { "en": "DAO and histamine research · PubMed", "fr": "Recherche sur la DAO et l’histamine · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=AOC1+DAO+histamine+intolerance"
+    },
+    "snpedia_mthfr": {
+      "name": { "en": "MTHFR on SNPedia", "fr": "MTHFR sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/MTHFR"
+    },
+    "pubmed_folate": {
+      "name": { "en": "MTHFR and folate research · PubMed", "fr": "Recherche sur MTHFR et les folates · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=MTHFR+C677T+folate+status+homocysteine"
+    },
+    "ods_folate": {
+      "name": { "en": "Folate · NIH fact sheet", "fr": "Folates · fiche NIH" },
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+    },
+    "snpedia_gc": {
+      "name": { "en": "GC on SNPedia", "fr": "GC sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/GC"
+    },
+    "snpedia_dhcr7": {
+      "name": { "en": "DHCR7 on SNPedia", "fr": "DHCR7 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/DHCR7"
+    },
+    "snpedia_cyp2r1": {
+      "name": { "en": "CYP2R1 on SNPedia", "fr": "CYP2R1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/CYP2R1"
+    },
+    "pubmed_vitd": {
+      "name": { "en": "Vitamin D genetics research · PubMed", "fr": "Recherche sur la génétique de la vitamine D · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=vitamin+D+GC+DHCR7+CYP2R1+25-hydroxyvitamin+D"
+    },
+    "ods_vitd": {
+      "name": { "en": "Vitamin D · NIH fact sheet", "fr": "Vitamine D · fiche NIH" },
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+    },
+    "snpedia_fut2": {
+      "name": { "en": "FUT2 on SNPedia", "fr": "FUT2 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/FUT2"
+    },
+    "pubmed_b12": {
+      "name": { "en": "FUT2 and vitamin B12 research · PubMed", "fr": "Recherche sur FUT2 et la vitamine B12 · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=FUT2+secretor+vitamin+B12"
+    },
+    "ods_b12": {
+      "name": { "en": "Vitamin B12 · NIH fact sheet", "fr": "Vitamine B12 · fiche NIH" },
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+    },
+    "snpedia_hfe": {
+      "name": { "en": "HFE on SNPedia", "fr": "HFE sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/HFE"
+    },
+    "pubmed_iron": {
+      "name": { "en": "HFE and iron research · PubMed", "fr": "Recherche sur HFE et le fer · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=HFE+C282Y+hemochromatosis+penetrance"
+    },
+    "nhlbi_iron": {
+      "name": { "en": "Hemochromatosis · NHLBI", "fr": "Hémochromatose · NHLBI" },
+      "url": "https://www.nhlbi.nih.gov/health/hemochromatosis"
+    },
+    "snpedia_fads1": {
+      "name": { "en": "FADS1 on SNPedia", "fr": "FADS1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/FADS1"
+    },
+    "pubmed_omega3": {
+      "name": { "en": "FADS and omega-3 research · PubMed", "fr": "Recherche sur FADS et les oméga-3 · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=FADS1+FADS2+omega-3+desaturase"
+    },
+    "ods_omega3": {
+      "name": { "en": "Omega-3 · NIH fact sheet", "fr": "Oméga-3 · fiche NIH" },
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+    },
+    "snpedia_bco1": {
+      "name": { "en": "BCO1 on SNPedia", "fr": "BCO1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/BCO1"
+    },
+    "pubmed_vita": {
+      "name": { "en": "Beta-carotene conversion research · PubMed", "fr": "Recherche sur la conversion du bêta-carotène · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=BCO1+beta-carotene+conversion"
+    },
+    "ods_vita": {
+      "name": { "en": "Vitamin A · NIH fact sheet", "fr": "Vitamine A · fiche NIH" },
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+    },
+    "snpedia_fto": {
+      "name": { "en": "FTO on SNPedia", "fr": "FTO sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/FTO"
+    },
+    "snpedia_mc4r": {
+      "name": { "en": "MC4R on SNPedia", "fr": "MC4R sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/MC4R"
+    },
+    "pubmed_appetite": {
+      "name": { "en": "Appetite and weight research · PubMed", "fr": "Recherche sur l’appétit et le poids · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=FTO+MC4R+appetite+energy+intake+body+weight"
+    },
+    "gwas_fto": {
+      "name": { "en": "FTO · GWAS Catalog", "fr": "FTO · GWAS Catalog" },
+      "url": "https://www.ebi.ac.uk/gwas/genes/FTO"
+    },
+    "snpedia_ankk1": {
+      "name": { "en": "ANKK1 on SNPedia", "fr": "ANKK1 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/ANKK1"
+    },
+    "pubmed_reward": {
+      "name": { "en": "Food reward research · PubMed", "fr": "Recherche sur la récompense alimentaire · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=DRD2+ANKK1+Taq1A+food+reward+eating+behavior"
+    },
+    "snpedia_aldh2": {
+      "name": { "en": "ALDH2 on SNPedia", "fr": "ALDH2 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/ALDH2"
+    },
+    "snpedia_adh1b": {
+      "name": { "en": "ADH1B on SNPedia", "fr": "ADH1B sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/ADH1B"
+    },
+    "snpedia_adh1c": {
+      "name": { "en": "ADH1C on SNPedia", "fr": "ADH1C sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/ADH1C"
+    },
+    "pubmed_alcohol": {
+      "name": { "en": "Alcohol genetics research · PubMed", "fr": "Recherche sur la génétique de l’alcool · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=ALDH2+rs671+alcohol+flushing+acetaldehyde"
+    },
+    "who_alcohol": {
+      "name": { "en": "Alcohol · WHO", "fr": "Alcool · OMS" },
+      "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol"
+    },
+    "snpedia_cyp1a2": {
+      "name": { "en": "CYP1A2 on SNPedia", "fr": "CYP1A2 sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/CYP1A2"
+    },
+    "snpedia_ahr": {
+      "name": { "en": "AHR on SNPedia", "fr": "AHR sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/AHR"
+    },
+    "pubmed_caffeine": {
+      "name": { "en": "Caffeine genetics research · PubMed", "fr": "Recherche sur la génétique de la caféine · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=CYP1A2+rs762551+caffeine+metabolism"
+    },
+    "fda_caffeine": {
+      "name": { "en": "Caffeine · FDA", "fr": "Caféine · FDA" },
+      "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+    },
+    "snpedia_flg": {
+      "name": { "en": "FLG on SNPedia", "fr": "FLG sur SNPedia" },
+      "url": "https://www.snpedia.com/index.php/FLG"
+    },
+    "pubmed_foodallergy": {
+      "name": { "en": "FLG and food sensitization research · PubMed", "fr": "Recherche sur FLG et la sensibilisation alimentaire · PubMed" },
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=FLG+eczema+food+sensitization+allergy"
+    },
+    "niaid_foodallergy": {
+      "name": { "en": "Food allergy · NIAID", "fr": "Allergie alimentaire · NIAID" },
+      "url": "https://www.niaid.nih.gov/diseases-conditions/food-allergy"
+    }
+  },
+  "topics": [
+    {
+      "key": "bitter",
+      "category": "taste",
+      "title": { "en": "Bitter taste", "fr": "Goût amer" },
+      "summary": {
+        "en": "A well-studied bitter receptor changes how strongly some people taste compounds such as PROP and PTC. That can make broccoli, Brussels sprouts or dark greens taste mild to one person and sharply bitter to another.",
+        "fr": "Un récepteur de l’amertume bien étudié modifie l’intensité avec laquelle certaines personnes perçoivent des composés comme le PROP et le PTC. Le brocoli, les choux de Bruxelles ou les légumes verts foncés peuvent donc sembler doux à une personne et très amers à une autre."
+      },
+      "detail": {
+        "en": "TAS2R38 has two common haplotypes, often called PAV and AVI, built from three amino-acid changes. People with two PAV copies usually taste PROP as very bitter; people with two AVI copies often taste little. The receptor is one of about 25 human bitter receptors, and how a food tastes also depends on cooking, salt, fat, temperature and familiarity.",
+        "fr": "TAS2R38 possède deux haplotypes courants, souvent appelés PAV et AVI, définis par trois changements d’acides aminés. Les personnes ayant deux copies PAV perçoivent généralement le PROP comme très amer ; celles ayant deux copies AVI le perçoivent souvent peu. Ce récepteur fait partie d’environ 25 récepteurs humains de l’amertume, et le goût d’un aliment dépend aussi de la cuisson, du sel, du gras, de la température et de l’habitude."
+      },
+      "caveat": {
+        "en": "Bitter perception is not a health verdict. Many bitter plants are nutritious, and roasting, steaming or pairing with fat can change the experience. Your genes do not decide whether you like a food.",
+        "fr": "La perception de l’amertume n’est pas un verdict sur la santé. Beaucoup de plantes amères sont nutritives, et la cuisson au four, à la vapeur ou l’ajout de gras peut changer l’expérience. Tes gènes ne décident pas si tu aimes un aliment."
+      },
+      "evidence": "strong",
+      "genes": [
+        {
+          "symbol": "TAS2R38",
+          "match": ["TAS2R38"],
+          "rsids": ["rs713598", "rs1726866", "rs10246939"],
+          "role": { "en": "Bitter taste receptor", "fr": "Récepteur du goût amer" },
+          "note": {
+            "en": "The PAV and AVI haplotypes are defined by rs713598, rs1726866 and rs10246939.",
+            "fr": "Les haplotypes PAV et AVI sont définis par rs713598, rs1726866 et rs10246939."
+          }
+        }
+      ],
+      "sources": ["snpedia_tas2r38", "pubmed_bitter"]
+    },
+    {
+      "key": "cilantro",
+      "category": "taste",
+      "title": { "en": "Cilantro tastes soapy", "fr": "La coriandre a un goût de savon" },
+      "summary": {
+        "en": "A variant near an olfactory receptor gene is linked to perceiving cilantro as soapy or metallic. It is common, harmless and only one part of the story.",
+        "fr": "Un variant proche d’un gène de récepteur olfactif est associé à la perception de la coriandre comme savonneuse ou métallique. Il est courant, sans danger et n’explique qu’une partie de l’histoire."
+      },
+      "detail": {
+        "en": "The strongest signal is rs72921001 near OR6A2, a receptor that detects aldehydes. People who carry the allele associated with soapy taste are somewhat more likely to dislike cilantro, but many carriers still enjoy it. Cuisine, exposure and other genes matter too.",
+        "fr": "Le signal le plus fort est rs72921001, proche d’OR6A2, un récepteur qui détecte des aldéhydes. Les personnes portant l’allèle associé au goût savonneux sont un peu plus susceptibles de ne pas aimer la coriandre, mais beaucoup continuent de l’apprécier. La cuisine, l’exposition et d’autres gènes comptent aussi."
+      },
+      "caveat": {
+        "en": "There is no single “cilantro gene” that decides preference. Disliking cilantro is a normal sensory difference, not an allergy.",
+        "fr": "Il n’existe pas de « gène de la coriandre » qui décide de la préférence. Ne pas aimer la coriandre est une différence sensorielle normale, pas une allergie."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "OR6A2",
+          "match": ["OR6A2", "OR10A2"],
+          "rsids": ["rs72921001"],
+          "role": { "en": "Olfactory receptor", "fr": "Récepteur olfactif" },
+          "note": {
+            "en": "SNPedia maps rs72921001 to the nearby OR10A2 locus; the association is with the OR6A2 region.",
+            "fr": "SNPedia rattache rs72921001 au locus voisin OR10A2 ; l’association concerne la région OR6A2."
+          }
+        }
+      ],
+      "sources": ["snpedia_or6a2", "pubmed_cilantro"]
+    },
+    {
+      "key": "sweet",
+      "category": "taste",
+      "title": { "en": "Sweet taste", "fr": "Goût sucré" },
+      "summary": {
+        "en": "Variants in the sweet-taste receptor have been studied for links to sweet preference and sugar intake, but the results are mixed and the effects are small.",
+        "fr": "Des variants du récepteur du goût sucré ont été étudiés pour leurs liens avec la préférence pour le sucré et la consommation de sucre, mais les résultats sont mitigés et les effets faibles."
+      },
+      "detail": {
+        "en": "TAS1R2 and TAS1R3 form the sweet receptor. rs35874116 changes an amino acid in TAS1R2 and has been examined in relation to sweet liking, sugary drink intake and dental caries. Some studies find a link; others do not. Sweetness preference is strongly shaped by habit, availability and culture.",
+        "fr": "TAS1R2 et TAS1R3 forment le récepteur du goût sucré. rs35874116 change un acide aminé de TAS1R2 et a été étudié en lien avec l’attrait pour le sucré, la consommation de boissons sucrées et les caries. Certaines études trouvent un lien, d’autres non. La préférence pour le sucré est fortement façonnée par les habitudes, l’offre et la culture."
+      },
+      "caveat": {
+        "en": "A sweet tooth is not written in one gene, and a genetic result is not a reason to ignore dental or metabolic health.",
+        "fr": "Le goût pour le sucré n’est pas inscrit dans un seul gène, et un résultat génétique ne dispense pas de prendre soin de sa santé dentaire et métabolique."
+      },
+      "evidence": "limited",
+      "genes": [
+        {
+          "symbol": "TAS1R2",
+          "match": ["TAS1R2"],
+          "rsids": ["rs35874116"],
+          "role": { "en": "Sweet taste receptor", "fr": "Récepteur du goût sucré" },
+          "note": {
+            "en": "TAS1R2 pairs with TAS1R3 to form the sweet receptor.",
+            "fr": "TAS1R2 s’associe à TAS1R3 pour former le récepteur du goût sucré."
+          }
+        }
+      ],
+      "sources": ["snpedia_tas1r2", "pubmed_sweet"]
+    },
+    {
+      "key": "fat",
+      "category": "taste",
+      "title": { "en": "Fat perception", "fr": "Perception du gras" },
+      "summary": {
+        "en": "CD36 helps detect fat in the mouth. A common variant has been linked to how readily some people notice fat, but studies are small and inconsistent.",
+        "fr": "CD36 aide à détecter le gras dans la bouche. Un variant courant a été associé à la facilité avec laquelle certaines personnes perçoivent le gras, mais les études sont petites et contradictoires."
+      },
+      "detail": {
+        "en": "rs1761667 has been associated with oral fat detection thresholds and with ratings of creaminess or liking for fat in some studies. CD36 is also involved in fatty-acid transport and immune function, so a single taste test does not capture its whole role. Total dietary fat, texture and expectations influence what you taste.",
+        "fr": "rs1761667 a été associé aux seuils de détection orale du gras et, dans certaines études, à la perception de l’onctuosité ou à l’attrait pour le gras. CD36 participe aussi au transport des acides gras et à l’immunité ; un simple test gustatif ne résume donc pas son rôle. La quantité totale de gras, la texture et les attentes influencent ce que l’on perçoit."
+      },
+      "caveat": {
+        "en": "This is not a test for how much fat you should eat. Fat is an essential nutrient, and the right amount depends on your overall diet and health.",
+        "fr": "Ce n’est pas un test pour savoir quelle quantité de gras consommer. Le gras est un nutriment essentiel, et la bonne quantité dépend de l’alimentation globale et de la santé."
+      },
+      "evidence": "limited",
+      "genes": [
+        {
+          "symbol": "CD36",
+          "match": ["CD36"],
+          "rsids": ["rs1761667"],
+          "role": { "en": "Fat detection and transport", "fr": "Détection et transport des graisses" },
+          "note": {
+            "en": "Oral CD36 is one of several contributors to fat perception.",
+            "fr": "Le CD36 oral est l’un des plusieurs acteurs de la perception du gras."
+          }
+        }
+      ],
+      "sources": ["snpedia_cd36", "pubmed_fat"]
+    },
+    {
+      "key": "asparagus",
+      "category": "taste",
+      "title": { "en": "Asparagus smell", "fr": "Odeur de l’asperge" },
+      "summary": {
+        "en": "An olfactory receptor variant affects whether you can smell the sulfur compounds produced after eating asparagus. It does not affect whether your body makes them.",
+        "fr": "Un variant de récepteur olfactif influence la capacité à sentir les composés soufrés produits après avoir mangé de l’asperge. Il ne détermine pas leur production par l’organisme."
+      },
+      "detail": {
+        "en": "rs4481887 near OR2M7 has been associated with “asparagus anosmia” — the inability to detect the characteristic urine odor. Some people produce the metabolites but cannot smell them; others do not produce much. The trait is harmless.",
+        "fr": "rs4481887, proche d’OR2M7, a été associé à l’« anosmie de l’asperge » : l’incapacité à détecter l’odeur caractéristique des urines. Certaines personnes produisent les métabolites mais ne les sentent pas ; d’autres en produisent peu. Ce trait est sans danger."
+      },
+      "caveat": {
+        "en": "This is a sensory curiosity, not a health signal. There is no need to change what you eat.",
+        "fr": "C’est une curiosité sensorielle, pas un signal de santé. Il n’y a pas lieu de changer ton alimentation."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "OR2M7",
+          "match": ["OR2M7"],
+          "rsids": ["rs4481887"],
+          "role": { "en": "Olfactory receptor", "fr": "Récepteur olfactif" },
+          "note": {
+            "en": "The association is with the ability to smell asparagus metabolites, not with producing them.",
+            "fr": "L’association concerne la capacité à sentir les métabolites de l’asperge, pas leur production."
+          }
+        }
+      ],
+      "sources": ["snpedia_or2m7", "pubmed_asparagus"]
+    },
+    {
+      "key": "lactose",
+      "category": "digestion",
+      "title": { "en": "Lactose and dairy", "fr": "Lactose et produits laitiers" },
+      "summary": {
+        "en": "Variants near LCT influence whether lactase, the enzyme that digests milk sugar, stays active into adulthood. This is one reason dairy feels different from person to person.",
+        "fr": "Des variants proches de LCT influencent la persistance de la lactase, l’enzyme qui digère le sucre du lait, à l’âge adulte. C’est l’une des raisons pour lesquelles les produits laitiers sont vécus différemment selon les personnes."
+      },
+      "detail": {
+        "en": "The best-known variant, rs4988235 (-13910 C>T) in MCM6, is common in people of European descent. Other variants, including rs41380347 and rs145946881, are associated with lactase persistence in African, Middle Eastern and South Asian populations. Lactase non-persistence is the ancestral and normal pattern; symptoms depend on the amount and type of dairy, the gut microbiome and individual sensitivity.",
+        "fr": "Le variant le mieux connu, rs4988235 (-13910 C>T) dans MCM6, est courant chez les personnes d’ascendance européenne. D’autres variants, dont rs41380347 et rs145946881, sont associés à la persistance de la lactase dans des populations africaines, du Moyen-Orient et d’Asie du Sud. La non-persistance de la lactase est le modèle ancestral et normal ; les symptômes dépendent de la quantité et du type de produits laitiers, du microbiote intestinal et de la sensibilité individuelle."
+      },
+      "caveat": {
+        "en": "Lactose intolerance is not a milk allergy. Diagnosis can be clinical or use a breath test. Do not cut out dairy on the basis of a SNP alone; fortified dairy and fermented products may still be well tolerated, and calcium intake matters.",
+        "fr": "L’intolérance au lactose n’est pas une allergie au lait. Le diagnostic peut être clinique ou reposer sur un test respiratoire. Ne supprime pas les produits laitiers sur la seule base d’un SNP ; les produits enrichis et fermentés peuvent rester bien tolérés, et l’apport en calcium compte."
+      },
+      "evidence": "strong",
+      "genes": [
+        {
+          "symbol": "LCT / MCM6",
+          "match": ["LCT", "MCM6"],
+          "rsids": ["rs4988235", "rs182549", "rs41380347", "rs145946881"],
+          "role": { "en": "Lactase regulation", "fr": "Régulation de la lactase" },
+          "note": {
+            "en": "The persistence variants sit in MCM6 and regulate the neighboring LCT gene.",
+            "fr": "Les variants de persistance se trouvent dans MCM6 et régulent le gène voisin LCT."
+          }
+        }
+      ],
+      "sources": ["snpedia_lct", "pubmed_lactose", "niddk_lactose"]
+    },
+    {
+      "key": "celiac",
+      "category": "digestion",
+      "title": { "en": "Celiac disease risk", "fr": "Risque de maladie cœliaque" },
+      "summary": {
+        "en": "HLA variants that tag the DQ2.5 and DQ8 proteins are necessary for celiac disease risk, but most people who carry them never develop celiac disease.",
+        "fr": "Les variants HLA qui marquent les protéines DQ2.5 et DQ8 sont nécessaires au risque de maladie cœliaque, mais la plupart des personnes qui les portent ne développent jamais la maladie."
+      },
+      "detail": {
+        "en": "Celiac disease is an autoimmune reaction to gluten. The risk is strongly tied to HLA-DQA1 and HLA-DQB1 haplotypes. rs2187668 is a common tag for DQ2.5 and rs7454108 for DQ8, but tag SNPs are not a substitute for clinical HLA typing. About 30–40% of people carry DQ2 or DQ8, while celiac disease affects roughly 1%.",
+        "fr": "La maladie cœliaque est une réaction auto-immune au gluten. Le risque est fortement lié aux haplotypes HLA-DQA1 et HLA-DQB1. rs2187668 est un marqueur courant de DQ2.5 et rs7454108 de DQ8, mais ces SNP marqueurs ne remplacent pas un typage HLA clinique. Environ 30 à 40 % des personnes portent DQ2 ou DQ8, alors que la maladie cœliaque touche environ 1 % de la population."
+      },
+      "caveat": {
+        "en": "This is a risk marker, not a diagnosis. Do not start a gluten-free diet before testing, because it can make serology and biopsy unreliable. Non-celiac gluten sensitivity has no validated genetic test.",
+        "fr": "C’est un marqueur de risque, pas un diagnostic. Ne commence pas un régime sans gluten avant les tests, car cela peut fausser la sérologie et la biopsie. La sensibilité au gluten non cœliaque n’a pas de test génétique validé."
+      },
+      "evidence": "strong",
+      "genes": [
+        {
+          "symbol": "HLA-DQA1 / HLA-DQB1",
+          "match": ["HLA-DQA1", "HLA-DQB1", "HLA-DQ2.5", "HLA-DQ8"],
+          "rsids": ["rs2187668", "rs7454108"],
+          "role": { "en": "Immune recognition", "fr": "Reconnaissance immunitaire" },
+          "note": {
+            "en": "These SNPs are tags for common celiac-risk haplotypes, not a full HLA genotype.",
+            "fr": "Ces SNP sont des marqueurs d’haplotypes courants à risque de maladie cœliaque, pas un génotype HLA complet."
+          }
+        }
+      ],
+      "sources": ["snpedia_hla_dqa1", "snpedia_hla_dqb1", "pubmed_celiac", "niddk_celiac"]
+    },
+    {
+      "key": "histamine",
+      "category": "digestion",
+      "title": { "en": "Histamine breakdown", "fr": "Dégradation de l’histamine" },
+      "summary": {
+        "en": "DAO is an enzyme that breaks down histamine in the gut. Common AOC1 variants have been studied for lower activity, but histamine intolerance is not diagnosed by a gene test.",
+        "fr": "La DAO est une enzyme qui dégrade l’histamine dans l’intestin. Des variants courants d’AOC1 ont été étudiés pour une activité réduite, mais l’intolérance à l’histamine ne se diagnostique pas par un test génétique."
+      },
+      "detail": {
+        "en": "rs10156191 (Thr16Met) and rs1049793 (His664Asp) in AOC1/DAO have been associated with differences in enzyme activity in some studies. Symptoms attributed to histamine — flushing, headache, digestive upset — overlap with many other conditions. There is no validated genetic test or standard gene-based diet for histamine intolerance.",
+        "fr": "rs10156191 (Thr16Met) et rs1049793 (His664Asp) dans AOC1/DAO ont été associés à des différences d’activité enzymatique dans certaines études. Les symptômes attribués à l’histamine — bouffées vasomotrices, maux de tête, troubles digestifs — se retrouvent dans de nombreuses autres situations. Il n’existe ni test génétique validé ni régime standard fondé sur les gènes pour l’intolérance à l’histamine."
+      },
+      "caveat": {
+        "en": "Do not use this result to diagnose a histamine problem or to eliminate foods on your own. A clinician can assess symptoms, medications and other causes.",
+        "fr": "N’utilise pas ce résultat pour diagnostiquer un problème d’histamine ni pour éliminer des aliments par toi-même. Un professionnel de santé peut évaluer les symptômes, les médicaments et d’autres causes."
+      },
+      "evidence": "limited",
+      "genes": [
+        {
+          "symbol": "AOC1",
+          "match": ["AOC1", "ABP1"],
+          "rsids": ["rs10156191", "rs1049793"],
+          "role": { "en": "Histamine breakdown", "fr": "Dégradation de l’histamine" },
+          "note": {
+            "en": "AOC1 encodes diamine oxidase (DAO).",
+            "fr": "AOC1 code la diamine oxydase (DAO)."
+          }
+        }
+      ],
+      "sources": ["snpedia_aoc1", "pubmed_histamine"]
+    },
+    {
+      "key": "folate",
+      "category": "nutrients",
+      "title": { "en": "Folate and MTHFR", "fr": "Folates et MTHFR" },
+      "summary": {
+        "en": "MTHFR variants reduce the enzyme’s activity in the laboratory, but they are only one small influence on folate status and do not call for self-prescribed supplements.",
+        "fr": "Les variants de MTHFR réduisent l’activité de l’enzyme au laboratoire, mais ils n’ont qu’une petite influence sur le statut en folates et ne justifient pas de se supplémenter soi-même."
+      },
+      "detail": {
+        "en": "rs1801133 (C677T) and rs1801131 (A1298C) are common MTHFR variants. The 677T allele is associated with lower enzyme activity and, in some studies, slightly higher homocysteine. Folate status also depends on diet, fortification, absorption, alcohol and other genes. Professional guidelines do not recommend MTHFR genotyping to guide routine folic acid supplementation.",
+        "fr": "rs1801133 (C677T) et rs1801131 (A1298C) sont des variants courants de MTHFR. L’allèle 677T est associé à une activité enzymatique plus faible et, dans certaines études, à une homocystéine légèrement plus élevée. Le statut en folates dépend aussi de l’alimentation, de l’enrichissement des aliments, de l’absorption, de l’alcool et d’autres gènes. Les recommandations professionnelles ne préconisent pas le génotypage de MTHFR pour guider une supplémentation systématique en acide folique."
+      },
+      "caveat": {
+        "en": "Do not take high-dose folic acid or “methylfolate” based on a SNP result alone. Food folate and fortified foods are the usual first step; pregnancy and medication decisions belong with a clinician.",
+        "fr": "Ne prends pas d’acide folique à forte dose ni de « méthylfolate » sur la seule base d’un SNP. Les folates alimentaires et les aliments enrichis sont généralement la première étape ; la grossesse et les décisions médicamenteuses relèvent d’un professionnel de santé."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "MTHFR",
+          "match": ["MTHFR"],
+          "rsids": ["rs1801133", "rs1801131"],
+          "role": { "en": "Folate and homocysteine metabolism", "fr": "Métabolisme des folates et de l’homocystéine" },
+          "note": {
+            "en": "The C677T variant is a thermolabile form with reduced activity in vitro.",
+            "fr": "Le variant C677T est une forme thermolabile dont l’activité est réduite in vitro."
+          }
+        }
+      ],
+      "sources": ["snpedia_mthfr", "pubmed_folate", "ods_folate"]
+    },
+    {
+      "key": "vitamin-d",
+      "category": "nutrients",
+      "title": { "en": "Vitamin D levels", "fr": "Taux de vitamine D" },
+      "summary": {
+        "en": "Several common variants influence circulating vitamin D levels a little. They do not replace a blood test or predict who will benefit from supplements.",
+        "fr": "Plusieurs variants courants influencent légèrement le taux de vitamine D circulante. Ils ne remplacent pas une prise de sang et ne prédisent pas qui bénéficiera d’une supplémentation."
+      },
+      "detail": {
+        "en": "GWAS have linked variants in GC (rs2282679, rs7041/rs4588), DHCR7/NADSYN1 (rs12785878), CYP2R1 (rs10741657) and VDR to 25-hydroxyvitamin D levels. Each contributes a small amount. Sun exposure, diet, body weight, kidney function and age matter more for most people.",
+        "fr": "Des études d’association pangénomique ont relié des variants de GC (rs2282679, rs7041/rs4588), DHCR7/NADSYN1 (rs12785878), CYP2R1 (rs10741657) et VDR aux taux de 25-hydroxyvitamine D. Chacun contribue pour une petite part. L’exposition au soleil, l’alimentation, le poids, la fonction rénale et l’âge comptent davantage pour la plupart des gens."
+      },
+      "caveat": {
+        "en": "Vitamin D supplements should be guided by a blood level and clinical advice, not by genotype. Very high doses can be harmful.",
+        "fr": "La supplémentation en vitamine D doit être guidée par un dosage sanguin et un avis clinique, pas par le génotype. Des doses très élevées peuvent être nocives."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "GC",
+          "match": ["GC"],
+          "rsids": ["rs2282679", "rs7041", "rs4588"],
+          "role": { "en": "Vitamin D transport", "fr": "Transport de la vitamine D" },
+          "note": {
+            "en": "GC encodes vitamin D–binding protein; rs2282679 is a widely studied marker.",
+            "fr": "GC code la protéine de liaison de la vitamine D ; rs2282679 est un marqueur très étudié."
+          }
+        },
+        {
+          "symbol": "DHCR7 / NADSYN1",
+          "match": ["DHCR7", "NADSYN1"],
+          "rsids": ["rs12785878"],
+          "role": { "en": "Vitamin D synthesis pathway", "fr": "Voie de synthèse de la vitamine D" },
+          "note": {
+            "en": "rs12785878 sits near DHCR7 and NADSYN1 and has been linked to vitamin D levels.",
+            "fr": "rs12785878 se trouve près de DHCR7 et NADSYN1 et a été relié aux taux de vitamine D."
+          }
+        },
+        {
+          "symbol": "CYP2R1",
+          "match": ["CYP2R1"],
+          "rsids": ["rs10741657"],
+          "role": { "en": "Vitamin D activation", "fr": "Activation de la vitamine D" },
+          "note": {
+            "en": "CYP2R1 converts vitamin D to 25-hydroxyvitamin D in the liver.",
+            "fr": "CYP2R1 convertit la vitamine D en 25-hydroxyvitamine D dans le foie."
+          }
+        }
+      ],
+      "sources": ["snpedia_gc", "snpedia_dhcr7", "snpedia_cyp2r1", "pubmed_vitd", "ods_vitd"]
+    },
+    {
+      "key": "b12",
+      "category": "nutrients",
+      "title": { "en": "Vitamin B12", "fr": "Vitamine B12" },
+      "summary": {
+        "en": "FUT2 secretor status is linked to vitamin B12 levels and to the gut bacteria that help make B12. It is one small part of a complex picture.",
+        "fr": "Le statut sécréteur FUT2 est lié aux taux de vitamine B12 et aux bactéries intestinales qui participent à sa production. Ce n’est qu’une petite partie d’un tableau complexe."
+      },
+      "detail": {
+        "en": "rs601338 creates a stop codon in FUT2 (G428A). People with two copies are “non-secretors” and do not express ABO antigens in secretions; this changes gut microbial communities and has been associated with lower B12 levels in some studies. B12 status also depends on animal foods, intrinsic factor, stomach acid, metformin, proton-pump inhibitors and age.",
+        "fr": "rs601338 crée un codon stop dans FUT2 (G428A). Les personnes portant deux copies sont « non sécrétrices » et n’expriment pas les antigènes ABO dans les sécrétions ; cela modifie les communautés microbiennes intestinales et a été associé à des taux de B12 plus bas dans certaines études. Le statut en B12 dépend aussi des aliments d’origine animale, du facteur intrinsèque, de l’acidité gastrique, de la metformine, des inhibiteurs de la pompe à protons et de l’âge."
+      },
+      "caveat": {
+        "en": "A SNP does not replace a B12 blood test. Fatigue or tingling has many causes; do not self-treat with high-dose B12 without assessment.",
+        "fr": "Un SNP ne remplace pas un dosage sanguin de B12. La fatigue ou les fourmillements ont de nombreuses causes ; ne te supplémentes pas à forte dose en B12 sans évaluation."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "FUT2",
+          "match": ["FUT2"],
+          "rsids": ["rs601338"],
+          "role": { "en": "Secretor status and gut microbiota", "fr": "Statut sécréteur et microbiote intestinal" },
+          "note": {
+            "en": "The G428A stop variant is the main non-secretor allele in many populations.",
+            "fr": "Le variant stop G428A est le principal allèle non sécréteur dans de nombreuses populations."
+          }
+        }
+      ],
+      "sources": ["snpedia_fut2", "pubmed_b12", "ods_b12"]
+    },
+    {
+      "key": "iron",
+      "category": "nutrients",
+      "title": { "en": "Iron absorption", "fr": "Absorption du fer" },
+      "summary": {
+        "en": "HFE variants can increase iron absorption and are the main genetic cause of hereditary hemochromatosis, but most people who carry them never develop iron overload.",
+        "fr": "Les variants de HFE peuvent augmenter l’absorption du fer et constituent la principale cause génétique d’hémochromatose héréditaire, mais la plupart des personnes qui les portent ne développent jamais de surcharge en fer."
+      },
+      "detail": {
+        "en": "rs1800562 (C282Y) and rs1799945 (H63D) are the common HFE variants. C282Y homozygosity is the strongest risk genotype, especially in people of Northern European ancestry, but penetrance is low and varies with sex, age, alcohol, liver disease and blood loss. Diagnosis uses transferrin saturation and ferritin, not a consumer SNP array.",
+        "fr": "rs1800562 (C282Y) et rs1799945 (H63D) sont les variants courants de HFE. L’homozygotie C282Y est le génotype à risque le plus fort, surtout chez les personnes d’ascendance nord-européenne, mais la pénétrance est faible et varie selon le sexe, l’âge, l’alcool, les maladies du foie et les pertes de sang. Le diagnostic repose sur la saturation de la transferrine et la ferritine, pas sur une puce à SNP grand public."
+      },
+      "caveat": {
+        "en": "Do not take iron supplements or avoid iron-rich foods based on this result. If you have fatigue, joint pain, liver problems or a family history, ask a clinician about iron studies.",
+        "fr": "Ne prends pas de compléments de fer et ne supprime pas les aliments riches en fer sur la base de ce résultat. En cas de fatigue, douleurs articulaires, problèmes de foie ou antécédents familiaux, demande un bilan du fer à un professionnel de santé."
+      },
+      "evidence": "strong",
+      "genes": [
+        {
+          "symbol": "HFE",
+          "match": ["HFE"],
+          "rsids": ["rs1800562", "rs1799945"],
+          "role": { "en": "Iron absorption", "fr": "Absorption du fer" },
+          "note": {
+            "en": "C282Y and H63D are the most common HFE variants; other rare variants exist.",
+            "fr": "C282Y et H63D sont les variants de HFE les plus courants ; d’autres variants rares existent."
+          }
+        }
+      ],
+      "sources": ["snpedia_hfe", "pubmed_iron", "nhlbi_iron"]
+    },
+    {
+      "key": "omega3",
+      "category": "nutrients",
+      "title": { "en": "Omega-3 conversion", "fr": "Conversion des oméga-3" },
+      "summary": {
+        "en": "FADS variants influence how efficiently the body converts plant omega-3 into longer-chain forms, but they do not remove the need for dietary omega-3.",
+        "fr": "Les variants de FADS influencent l’efficacité avec laquelle l’organisme convertit les oméga-3 végétaux en formes à chaîne longue, mais ils ne suppriment pas le besoin d’oméga-3 alimentaires."
+      },
+      "detail": {
+        "en": "FADS1 and FADS2 encode desaturases that convert alpha-linolenic acid (ALA) from plants into EPA and DHA. rs174537 and rs174546 are among the variants associated with desaturase activity and blood fatty-acid levels. Conversion is generally low, and oily fish or algae oil provide preformed EPA/DHA directly.",
+        "fr": "FADS1 et FADS2 codent des désaturases qui convertissent l’acide alpha-linolénique (ALA) des plantes en EPA et DHA. rs174537 et rs174546 font partie des variants associés à l’activité désaturase et aux taux d’acides gras sanguins. La conversion est généralement faible, et les poissons gras ou l’huile d’algues apportent directement de l’EPA et du DHA préformés."
+      },
+      "caveat": {
+        "en": "A genotype does not tell you your omega-3 intake or your risk of heart disease. Food sources and overall diet matter more than a single SNP.",
+        "fr": "Un génotype ne renseigne ni sur ton apport en oméga-3 ni sur ton risque cardiovasculaire. Les sources alimentaires et l’alimentation globale comptent davantage qu’un seul SNP."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "FADS1 / FADS2",
+          "match": ["FADS1", "FADS2", "MYRF"],
+          "rsids": ["rs174537", "rs174546"],
+          "role": { "en": "Fatty-acid desaturation", "fr": "Désaturation des acides gras" },
+          "note": {
+            "en": "rs174537 is near FADS1 and is often reported with the MYRF locus.",
+            "fr": "rs174537 est proche de FADS1 et est souvent rapporté avec le locus MYRF."
+          }
+        }
+      ],
+      "sources": ["snpedia_fads1", "pubmed_omega3", "ods_omega3"]
+    },
+    {
+      "key": "vitamin-a",
+      "category": "nutrients",
+      "title": { "en": "Beta-carotene and vitamin A", "fr": "Bêta-carotène et vitamine A" },
+      "summary": {
+        "en": "BCO1 converts beta-carotene from plants into vitamin A. Common variants reduce conversion activity in the laboratory, but the health impact is modest and not fully established.",
+        "fr": "BCO1 convertit le bêta-carotène des plantes en vitamine A. Des variants courants réduisent l’activité de conversion au laboratoire, mais l’impact sur la santé est modeste et pas totalement établi."
+      },
+      "detail": {
+        "en": "rs12934922 (R267S) and rs7501331 (A379V) in BCO1 have been associated with lower beta-carotene conversion in some studies. Vitamin A also comes ready-made from liver, eggs, dairy and fortified foods. High-dose beta-carotene supplements have been linked to harm in smokers and should not be used for prevention.",
+        "fr": "rs12934922 (R267S) et rs7501331 (A379V) dans BCO1 ont été associés à une conversion plus faible du bêta-carotène dans certaines études. La vitamine A provient aussi directement du foie, des œufs, des produits laitiers et des aliments enrichis. Les compléments de bêta-carotène à forte dose ont été associés à des effets délétères chez les fumeurs et ne doivent pas être utilisés en prévention."
+      },
+      "caveat": {
+        "en": "Do not diagnose vitamin A deficiency or take high-dose supplements based on a SNP. Food sources and a clinician’s assessment are safer.",
+        "fr": "Ne diagnostique pas une carence en vitamine A et ne prends pas de compléments à forte dose sur la base d’un SNP. Les sources alimentaires et l’évaluation d’un professionnel de santé sont plus sûres."
+      },
+      "evidence": "limited",
+      "genes": [
+        {
+          "symbol": "BCO1",
+          "match": ["BCO1"],
+          "rsids": ["rs12934922", "rs7501331"],
+          "role": { "en": "Beta-carotene conversion", "fr": "Conversion du bêta-carotène" },
+          "note": {
+            "en": "BCO1 is also called BCMO1 in older literature.",
+            "fr": "BCO1 est aussi appelé BCMO1 dans la littérature plus ancienne."
+          }
+        }
+      ],
+      "sources": ["snpedia_bco1", "pubmed_vita", "ods_vita"]
+    },
+    {
+      "key": "appetite",
+      "category": "appetite",
+      "title": { "en": "Appetite and body weight", "fr": "Appétit et poids corporel" },
+      "summary": {
+        "en": "Common variants near FTO and MC4R are linked to appetite, energy intake and body weight at the population level, but each has a tiny effect.",
+        "fr": "Des variants courants proches de FTO et MC4R sont associés à l’appétit, à l’apport énergétique et au poids corporel à l’échelle des populations, mais chacun a un effet minime."
+      },
+      "detail": {
+        "en": "rs9939609 and rs1421085 near FTO, and rs17782313 near MC4R, are among the best-replicated obesity-associated variants. They do not determine weight. FTO is involved in appetite and food-choice behavior; MC4R is part of the melanocortin satiety pathway. Rare MC4R mutations can cause severe early-onset obesity, but common SNPs are not diagnostic.",
+        "fr": "rs9939609 et rs1421085 proches de FTO, ainsi que rs17782313 proche de MC4R, font partie des variants associés à l’obésité les mieux répliqués. Ils ne déterminent pas le poids. FTO participe à l’appétit et aux choix alimentaires ; MC4R fait partie de la voie mélanocortine de la satiété. Des mutations rares de MC4R peuvent causer une obésité sévère de début précoce, mais les SNP courants ne sont pas diagnostiques."
+      },
+      "caveat": {
+        "en": "Body weight is shaped by environment, sleep, stress, medication, income, culture and many genes. A common variant is not a personal prediction and is never a reason for blame.",
+        "fr": "Le poids corporel est façonné par l’environnement, le sommeil, le stress, les médicaments, les revenus, la culture et de nombreux gènes. Un variant courant n’est pas une prédiction personnelle et ne justifie jamais la culpabilisation."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "FTO",
+          "match": ["FTO"],
+          "rsids": ["rs9939609", "rs1421085"],
+          "role": { "en": "Appetite and energy intake", "fr": "Appétit et apport énergétique" },
+          "note": {
+            "en": "FTO variants are associated with body weight at the population level, not with a fixed individual outcome.",
+            "fr": "Les variants de FTO sont associés au poids à l’échelle des populations, pas à une issue individuelle fixée."
+          }
+        },
+        {
+          "symbol": "MC4R",
+          "match": ["MC4R"],
+          "rsids": ["rs17782313"],
+          "role": { "en": "Satiety signaling", "fr": "Signal de satiété" },
+          "note": {
+            "en": "MC4R is part of the melanocortin pathway that regulates appetite and energy balance.",
+            "fr": "MC4R fait partie de la voie mélanocortine qui régule l’appétit et l’équilibre énergétique."
+          }
+        }
+      ],
+      "sources": ["snpedia_fto", "snpedia_mc4r", "pubmed_appetite", "gwas_fto"]
+    },
+    {
+      "key": "reward",
+      "category": "appetite",
+      "title": { "en": "Food reward", "fr": "Récompense alimentaire" },
+      "summary": {
+        "en": "The Taq1A variant near DRD2/ANKK1 has been studied for dopamine signaling and food reward, but findings are inconsistent.",
+        "fr": "Le variant Taq1A proche de DRD2/ANKK1 a été étudié pour la signalisation dopaminergique et la récompense alimentaire, mais les résultats sont contradictoires."
+      },
+      "detail": {
+        "en": "rs1800497 changes an amino acid in ANKK1 and is often used as a marker for DRD2 function. Some studies link it to reward sensitivity, cravings or eating behavior; others do not. Dopamine is involved in learning and motivation, not just pleasure, and food reward is shaped by environment and habit.",
+        "fr": "rs1800497 modifie un acide aminé d’ANKK1 et est souvent utilisé comme marqueur de la fonction de DRD2. Certaines études le relient à la sensibilité à la récompense, aux envies ou au comportement alimentaire ; d’autres non. La dopamine participe à l’apprentissage et à la motivation, pas seulement au plaisir, et la récompense alimentaire est façonnée par l’environnement et les habitudes."
+      },
+      "caveat": {
+        "en": "There is no validated “food addiction gene”. This result should not be used to explain or judge eating behavior.",
+        "fr": "Il n’existe pas de « gène de l’addiction alimentaire » validé. Ce résultat ne doit pas servir à expliquer ou à juger le comportement alimentaire."
+      },
+      "evidence": "limited",
+      "genes": [
+        {
+          "symbol": "ANKK1 / DRD2",
+          "match": ["ANKK1", "DRD2"],
+          "rsids": ["rs1800497"],
+          "role": { "en": "Dopamine signaling marker", "fr": "Marqueur de signalisation dopaminergique" },
+          "note": {
+            "en": "Taq1A is in ANKK1 and is commonly used as a proxy for DRD2 availability.",
+            "fr": "Taq1A se trouve dans ANKK1 et sert souvent de proxy pour la disponibilité de DRD2."
+          }
+        }
+      ],
+      "sources": ["snpedia_ankk1", "pubmed_reward"]
+    },
+    {
+      "key": "alcohol",
+      "category": "drinks",
+      "title": { "en": "Alcohol and flushing", "fr": "Alcool et bouffées vasomotrices" },
+      "summary": {
+        "en": "Variants in alcohol dehydrogenase and aldehyde dehydrogenase change how quickly alcohol is converted and acetaldehyde is cleared. ALDH2 variants cause the classic alcohol flush.",
+        "fr": "Des variants de l’alcool déshydrogénase et de l’aldéhyde déshydrogénase modifient la vitesse de conversion de l’alcool et d’élimination de l’acétaldéhyde. Les variants d’ALDH2 causent la bouffée vasomotrice classique après l’alcool."
+      },
+      "detail": {
+        "en": "ADH1B rs1229984 speeds up the first step of alcohol metabolism in some people. ALDH2 rs671 (Glu504Lys) slows the second step, so acetaldehyde builds up and causes flushing, nausea and a rapid heartbeat. ADH1C rs698 also influences alcohol oxidation. The effect is strongest in people of East Asian ancestry.",
+        "fr": "ADH1B rs1229984 accélère la première étape du métabolisme de l’alcool chez certaines personnes. ALDH2 rs671 (Glu504Lys) ralentit la seconde étape : l’acétaldéhyde s’accumule et provoque une bouffée vasomotrice, des nausées et un rythme cardiaque rapide. ADH1C rs698 influence aussi l’oxydation de l’alcool. L’effet est le plus marqué chez les personnes d’ascendance est-asiatique."
+      },
+      "caveat": {
+        "en": "Flushing is a warning sign, not a party trick. Acetaldehyde is a carcinogen, and alcohol increases cancer risk regardless of genotype. Genetics is not a reason to drink more; not drinking is the safest option.",
+        "fr": "La bouffée vasomotrice est un signal d’alerte, pas un gadget de soirée. L’acétaldéhyde est cancérogène, et l’alcool augmente le risque de cancer quel que soit le génotype. La génétique n’est pas une raison de boire plus ; ne pas boire reste l’option la plus sûre."
+      },
+      "evidence": "strong",
+      "related": {
+        "href": "#metabolisme",
+        "label": { "en": "See the Metabolism tab for alcohol pathways", "fr": "Voir l’onglet Métabolisme pour les voies de l’alcool" }
+      },
+      "genes": [
+        {
+          "symbol": "ADH1B",
+          "match": ["ADH1B"],
+          "rsids": ["rs1229984"],
+          "role": { "en": "Alcohol oxidation", "fr": "Oxydation de l’alcool" },
+          "note": {
+            "en": "rs1229984 (Arg48His) changes how quickly ethanol is converted to acetaldehyde.",
+            "fr": "rs1229984 (Arg48His) modifie la vitesse de conversion de l’éthanol en acétaldéhyde."
+          }
+        },
+        {
+          "symbol": "ALDH2",
+          "match": ["ALDH2"],
+          "rsids": ["rs671"],
+          "role": { "en": "Acetaldehyde clearance", "fr": "Élimination de l’acétaldéhyde" },
+          "note": {
+            "en": "rs671 (Glu504Lys) reduces ALDH2 activity and is the main cause of the alcohol flush.",
+            "fr": "rs671 (Glu504Lys) réduit l’activité d’ALDH2 et est la principale cause de la bouffée vasomotrice."
+          }
+        },
+        {
+          "symbol": "ADH1C",
+          "match": ["ADH1C"],
+          "rsids": ["rs698"],
+          "role": { "en": "Alcohol oxidation", "fr": "Oxydation de l’alcool" },
+          "note": {
+            "en": "rs698 (Ile350Val) is one of the variants that influence alcohol oxidation rate.",
+            "fr": "rs698 (Ile350Val) est l’un des variants qui influencent la vitesse d’oxydation de l’alcool."
+          }
+        }
+      ],
+      "sources": ["snpedia_aldh2", "snpedia_adh1b", "snpedia_adh1c", "pubmed_alcohol", "who_alcohol"]
+    },
+    {
+      "key": "caffeine",
+      "category": "drinks",
+      "title": { "en": "Caffeine metabolism", "fr": "Métabolisme de la caféine" },
+      "summary": {
+        "en": "CYP1A2 metabolizes caffeine. A common variant affects enzyme activity and has been linked to coffee intake and, in some studies, cardiovascular outcomes.",
+        "fr": "CYP1A2 métabolise la caféine. Un variant courant influence l’activité de l’enzyme et a été associé à la consommation de café et, dans certaines études, à des effets cardiovasculaires."
+      },
+      "detail": {
+        "en": "rs762551 (-163C>A) is the best-known CYP1A2 variant; the A allele is associated with higher inducibility in some studies. AHR rs4410790 is part of the same regulatory pathway and has been linked to coffee consumption. Caffeine half-life also depends on smoking, oral contraceptives, pregnancy, liver function and other drugs.",
+        "fr": "rs762551 (-163C>A) est le variant de CYP1A2 le mieux connu ; l’allèle A est associé à une inductibilité plus élevée dans certaines études. AHR rs4410790 fait partie de la même voie de régulation et a été relié à la consommation de café. La demi-vie de la caféine dépend aussi du tabagisme, des contraceptifs oraux, de la grossesse, de la fonction hépatique et d’autres médicaments."
+      },
+      "caveat": {
+        "en": "Genetics does not override general limits. Pregnancy, heart rhythm problems, anxiety and sleep are reasons to moderate caffeine regardless of genotype.",
+        "fr": "La génétique ne dispense pas des limites générales. La grossesse, les troubles du rythme cardiaque, l’anxiété et le sommeil sont des raisons de modérer la caféine quel que soit le génotype."
+      },
+      "evidence": "moderate",
+      "related": {
+        "href": "#metabolisme",
+        "label": { "en": "See the Metabolism tab for caffeine pathways", "fr": "Voir l’onglet Métabolisme pour les voies de la caféine" }
+      },
+      "genes": [
+        {
+          "symbol": "CYP1A2",
+          "match": ["CYP1A2"],
+          "rsids": ["rs762551"],
+          "role": { "en": "Caffeine metabolism", "fr": "Métabolisme de la caféine" },
+          "note": {
+            "en": "CYP1A2 is the main enzyme that clears caffeine from the body.",
+            "fr": "CYP1A2 est la principale enzyme qui élimine la caféine de l’organisme."
+          }
+        },
+        {
+          "symbol": "AHR",
+          "match": ["AHR", "LOC101927609"],
+          "rsids": ["rs4410790"],
+          "role": { "en": "CYP1A2 regulation", "fr": "Régulation de CYP1A2" },
+          "note": {
+            "en": "AHR regulates CYP1A2 expression; rs4410790 has been linked to coffee intake.",
+            "fr": "AHR régule l’expression de CYP1A2 ; rs4410790 a été relié à la consommation de café."
+          }
+        }
+      ],
+      "sources": ["snpedia_cyp1a2", "snpedia_ahr", "pubmed_caffeine", "fda_caffeine"]
+    },
+    {
+      "key": "food-allergy",
+      "category": "allergy",
+      "title": { "en": "Eczema and food sensitization", "fr": "Eczéma et sensibilisation alimentaire" },
+      "summary": {
+        "en": "FLG loss-of-function variants weaken the skin barrier and are linked to eczema, which in turn is associated with food sensitization. This is not a food allergy test.",
+        "fr": "Les variants perte de fonction de FLG affaiblissent la barrière cutanée et sont associés à l’eczéma, lui-même associé à la sensibilisation alimentaire. Ce n’est pas un test d’allergie alimentaire."
+      },
+      "detail": {
+        "en": "rs61816761 (R501X) is one of several FLG loss-of-function variants. FLG variants are strongly associated with ichthyosis vulgaris and eczema. Eczema and a damaged skin barrier are associated with a higher chance of food sensitization, but sensitization (a positive IgE test) is not the same as a clinical food allergy.",
+        "fr": "rs61816761 (R501X) est l’un des plusieurs variants perte de fonction de FLG. Les variants de FLG sont fortement associés à l’ichtyose vulgaire et à l’eczéma. L’eczéma et une barrière cutanée altérée sont associés à une probabilité plus élevée de sensibilisation alimentaire, mais la sensibilisation (un test IgE positif) n’est pas la même chose qu’une allergie alimentaire clinique."
+      },
+      "caveat": {
+        "en": "Do not eliminate foods based on a genetic result. Food allergy diagnosis requires a clinical history, and often skin or IgE testing interpreted by an allergist. Unnecessary elimination can harm nutrition and growth.",
+        "fr": "N’élimine pas d’aliments sur la base d’un résultat génétique. Le diagnostic d’allergie alimentaire repose sur l’histoire clinique et souvent sur des tests cutanés ou IgE interprétés par un allergologue. Des évictions inutiles peuvent nuire à la nutrition et à la croissance."
+      },
+      "evidence": "moderate",
+      "genes": [
+        {
+          "symbol": "FLG",
+          "match": ["FLG"],
+          "rsids": ["rs61816761"],
+          "role": { "en": "Skin barrier", "fr": "Barrière cutanée" },
+          "note": {
+            "en": "R501X is one of several loss-of-function variants in FLG; a single SNP does not capture all of them.",
+            "fr": "R501X est l’un des plusieurs variants perte de fonction de FLG ; un seul SNP ne les capture pas tous."
+          }
+        }
+      ],
+      "sources": ["snpedia_flg", "pubmed_foodallergy", "niaid_foodallergy"]
+    }
+  ]
+}

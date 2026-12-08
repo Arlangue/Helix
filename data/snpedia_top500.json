@@ -1,0 +1,5502 @@
+[
+  {
+    "rsid": "rs104894073",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 7.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104894073%28A%3BG%29"
+  },
+  {
+    "rsid": "rs587776407",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 7.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs587776407%28T%3BT%29"
+  },
+  {
+    "rsid": "rs147195031",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 4.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs147195031%28A%3BA%29"
+  },
+  {
+    "rsid": "rs28940268",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 4.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs28940268%28A%3BA%29"
+  },
+  {
+    "rsid": "rs28940270",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 4.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs28940270%28A%3BA%29"
+  },
+  {
+    "rsid": "rs28940271",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 4.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs28940271%28A%3BA%29"
+  },
+  {
+    "rsid": "rs28940568",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 4.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs28940568%28A%3BA%29"
+  },
+  {
+    "rsid": "rs121918400",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 3.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs121918400%28G%3BG%29"
+  },
+  {
+    "rsid": "rs121918401",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 3.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs121918401%28T%3BT%29"
+  },
+  {
+    "rsid": "rs121918402",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 3.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs121918402%28A%3BA%29"
+  },
+  {
+    "rsid": "rs9264942",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 2.2,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs9264942%28C%3BC%29"
+  },
+  {
+    "rsid": "rs2987983",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 2.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs2987983%28C%3BT%29"
+  },
+  {
+    "rsid": "rs237025",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.5,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs237025%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1000113",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000113%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1000113",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000113%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1000113",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000113%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1000597",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000597%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1000597",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000597%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1000597",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000597%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1000735",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000735%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10008492",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10008492%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10008492",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10008492%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10008492",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10008492%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1000916",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1000916%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1001021",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001021%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1001153999",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001153999%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1001179",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001179%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1001179",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001179%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1001179",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001179%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10011796",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10011796%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10011796",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10011796%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10011796",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10011796%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10012",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10012%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1001298373",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001298373%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10019009",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10019009%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1001916923",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1001916923%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1002076",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1002076%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10026364",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10026364%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10027628",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10027628%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1002820022",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1002820022%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10029345",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10029345%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10033119",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10033119%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10033464",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10033464%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10033464",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10033464%28G%3BT%29"
+  },
+  {
+    "rsid": "rs10033464",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10033464%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10034228",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10034228%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10034228",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10034228%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10034228",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10034228%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1003483",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1003483%28G%3BT%29"
+  },
+  {
+    "rsid": "rs1003533",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1003533%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1003723",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1003723%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10044242",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10044242%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1004428835",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1004428835%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1004467",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1004467%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10046",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10046%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1004819",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1004819%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1004819",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1004819%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1004819",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1004819%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10050257",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10050257%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10050311",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10050311%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1005041",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1005041%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10050860",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10050860%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10050860",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10050860%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10050860",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10050860%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10053502",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10053502%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10055544",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10055544%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1005651",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1005651%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1005670966",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1005670966%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1005731602",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1005731602%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1006150317",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006150317%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1006246556",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006246556%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1006246556",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006246556%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10065172",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10065172%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1006615",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006615%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1006737",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006737%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1006737",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1006737%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10067427",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10067427%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1007160",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1007160%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1007371",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1007371%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1007371",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1007371%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10074645",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10074645%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10079250",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10079250%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1008240677",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1008240677%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1008642",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1008642%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10086908",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10086908%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10086908",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10086908%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10086908",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10086908%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1008708453",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1008708453%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1008708453",
+    "alleles": [
+      "A",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1008708453%28A%3BC%29"
+  },
+  {
+    "rsid": "rs10087163",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10087163%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10087163",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10087163%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10088218",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10088218%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10088218",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10088218%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10088218",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10088218%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10090154",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10090154%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10090154",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10090154%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10090154",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10090154%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10090288",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10090288%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1009153",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1009153%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10092658",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10092658%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1009388",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1009388%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10096097",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10096097%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10096097",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10096097%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10096097",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10096097%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1009668",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1009668%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1010",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1010%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1010",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1010%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1010",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1010%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1010078101",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1010078101%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10103355",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10103355%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10103355",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10103355%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10106137",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10106137%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10107366",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10107366%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10108954",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10108954%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10109700",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10109700%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10114038",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10114038%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1011490341",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1011490341%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1011490341",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1011490341%28C%3BG%29"
+  },
+  {
+    "rsid": "rs10116277",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10116277%28G%3BT%29"
+  },
+  {
+    "rsid": "rs10116682",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10116682%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1011970",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1011970%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1012053",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012053%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1012053",
+    "alleles": [
+      "A",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012053%28A%3BC%29"
+  },
+  {
+    "rsid": "rs1012053",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012053%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1012307",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012307%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1012472070",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012472070%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1012620",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012620%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1012672",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012672%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1012672",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012672%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1012729",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012729%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1012729",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012729%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1012729",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1012729%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10127939",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10127939%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10127939",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10127939%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10130695",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10130695%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1013075",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013075%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1013079991",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013079991%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10131",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10131%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10131",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10131%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10131",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10131%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1013147010",
+    "alleles": [
+      "A",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013147010%28A%3BC%29"
+  },
+  {
+    "rsid": "rs1013147010",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013147010%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10133111",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10133111%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10134944",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10134944%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10134944",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10134944%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10134944",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10134944%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1013579",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013579%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1013579",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1013579%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10141896",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10141896%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10141940",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10141940%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10143078",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10143078%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10145110",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10145110%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1014867",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1014867%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10151259",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10151259%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10151259",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10151259%28G%3BT%29"
+  },
+  {
+    "rsid": "rs10151259",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10151259%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10152591",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10152591%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1015362",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1015362%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1015362",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1015362%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1015362",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1015362%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1015537",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1015537%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10155917",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10155917%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10156191",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10156191%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10156191",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10156191%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10156191",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10156191%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10159302",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10159302%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10162002",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10162002%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10166942",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10166942%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10166942",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10166942%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10166942",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10166942%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10168266",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10168266%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10168266",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10168266%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10168266",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10168266%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10169372",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10169372%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1017182331",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1017182331%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1017583398",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1017583398%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1017700992",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1017700992%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10177833",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10177833%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10178458",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10178458%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10178458",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10178458%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10180496",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10180496%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1018140779",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1018140779%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10181656",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10181656%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10181656",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10181656%28C%3BG%29"
+  },
+  {
+    "rsid": "rs10181656",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10181656%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10183087",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10183087%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1018381",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1018381%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1018381",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1018381%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10187654",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10187654%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1019221239",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1019221239%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10192566",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10192566%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10192566",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10192566%28C%3BG%29"
+  },
+  {
+    "rsid": "rs10192566",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10192566%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10195263",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10195263%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10197862",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10197862%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10198552",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10198552%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10203166",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10203166%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1020621286",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1020621286%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10207654",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10207654%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10208407",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10208407%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10210302",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10210302%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10210302",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10210302%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10210302",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10210302%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1021737",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1021737%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1021737",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1021737%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10219495",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10219495%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10221833",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10221833%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10226930",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10226930%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10227893",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10227893%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10232743",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10232743%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10234329",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10234329%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1023835002",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1023835002%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10239794",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10239794%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10239794",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10239794%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10239794",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10239794%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1024152367",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1024152367%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1024279229",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1024279229%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10244329",
+    "alleles": [
+      "A",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10244329%28A%3BT%29"
+  },
+  {
+    "rsid": "rs10244810",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10244810%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10245124",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10245124%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1024611",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1024611%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1024611",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1024611%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1024611",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1024611%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10246256",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246256%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10246256",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246256%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10246256",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246256%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10246939",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246939%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10246939",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246939%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10246939",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10246939%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10248351",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10248351%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10248420",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10248420%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10248420",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10248420%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10248420",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10248420%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10250779",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10250779%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10250779",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10250779%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10258719",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10258719%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1025884753",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1025884753%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10260404",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10260404%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10260404",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10260404%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10260404",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10260404%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10262966",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10262966%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10264272",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10264272%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10264272",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10264272%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10264272",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10264272%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1026732",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1026732%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1026732",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1026732%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1026732",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1026732%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10267337",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10267337%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10270308",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10270308%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10270805",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10270805%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1027557",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1027557%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1027557",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1027557%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1027643",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1027643%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10281281",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10281281%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10282312",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10282312%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1028247729",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028247729%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1028250483",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028250483%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1028370381",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028370381%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1028534806",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028534806%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1028668536",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028668536%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1028668536",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028668536%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1028771",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1028771%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1029272",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1029272%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1030017847",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1030017847%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10306114",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10306114%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10306114",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10306114%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10306114",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10306114%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1031552",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1031552%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1031681",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1031681%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1031681",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1031681%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1031681",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1031681%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1032757",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1032757%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1033180",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1033180%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1034428",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1034428%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1034428",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1034428%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1034428",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1034428%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1034762",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1034762%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1034762",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1034762%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1035033641",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1035033641%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1035448844",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1035448844%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1035448844",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1035448844%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1035794099",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1035794099%28C%3BC%29"
+  },
+  {
+    "rsid": "rs103612",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs103612%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1036185928",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1036185928%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1036733598",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1036733598%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1036819",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1036819%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1037293795",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1037293795%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1037757",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1037757%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10380",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10380%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1038304",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1038304%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1038426",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1038426%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1039002",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1039002%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1039571136",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1039571136%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1039808",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1039808%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10401120",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10401120%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10401969",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10401969%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1040238147",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1040238147%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10402876",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10402876%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1040461",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1040461%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10407022",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10407022%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10407503",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10407503%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10411195",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10411195%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10411210",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10411210%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10411210",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10411210%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10411619",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10411619%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1041163",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041163%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10412199",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10412199%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10413089",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10413089%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10414689",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10414689%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1041740",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041740%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041740",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041740%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10417628",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10417628%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10418",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10418%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041951",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041951%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041981",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041981%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1041981",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041981%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041983",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041983%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041988",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041988%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1041988",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041988%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1041988",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1041988%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042031",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042031%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042031",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042031%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042031",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042031%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042034",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042034%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042034",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042034%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042077",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042077%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042173",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042173%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042173",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042173%28G%3BT%29"
+  },
+  {
+    "rsid": "rs1042173",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042173%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042229",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042229%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042391",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042391%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042393",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042393%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042395",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042395%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042503",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042503%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042503",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042503%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1042503",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042503%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042522",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042522%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042522",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042522%28C%3BG%29"
+  },
+  {
+    "rsid": "rs1042522",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042522%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042523",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042523%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042571",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042571%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042579",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042579%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042580",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042580%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042602",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042602%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042602",
+    "alleles": [
+      "A",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042602%28A%3BC%29"
+  },
+  {
+    "rsid": "rs1042602",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042602%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042636",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042636%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042638",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042638%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042640",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042640%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042640142",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042640142%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042695",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042695%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042713",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042713%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1042713",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042713%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1042713",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042713%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042714",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042714%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042714",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042714%28C%3BG%29"
+  },
+  {
+    "rsid": "rs1042714",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042714%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042725",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042725%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042725",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042725%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1042725",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042725%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10427255",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10427255%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10427255",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10427255%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042778",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042778%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042821",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042821%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042838",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042838%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1042838",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042838%28G%3BT%29"
+  },
+  {
+    "rsid": "rs1042838",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042838%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1042865",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042865%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10428959",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10428959%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1042917",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1042917%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10431397",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10431397%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1043384862",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043384862%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1043424",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043424%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1043679457",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043679457%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10437048",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10437048%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10437629",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10437629%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10438933",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10438933%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1043953",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043953%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1043994",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043994%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1043994",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043994%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1043994",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1043994%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1044",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1044009",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044009%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1044165",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044165%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1044291",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044291%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1044394",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044394%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1044394",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044394%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1044396",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044396%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1044516",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044516%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10446073",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10446073%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1044812718",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1044812718%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1045109000",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045109000%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1045385",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045385%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1045409136",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045409136%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1045485",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045485%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1045485",
+    "alleles": [
+      "C",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045485%28C%3BG%29"
+  },
+  {
+    "rsid": "rs1045485",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045485%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10455872",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10455872%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10455872",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10455872%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10455872",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10455872%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1045642",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045642%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1045642",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045642%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1045642",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045642%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1045643",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045643%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1045644",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045644%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1045644394",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045644394%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10456544",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10456544%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1045881",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1045881%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1046089",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046089%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1046089",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046089%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1046089",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046089%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10462020",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10462020%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10462021",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10462021%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10462021",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10462021%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1046276",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046276%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1046320",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046320%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10463833",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10463833%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10464059",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10464059%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10464059",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10464059%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10464059",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10464059%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10466033",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10466033%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10466868",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10466868%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10468017",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10468017%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10468017",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10468017%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1046974",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1046974%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1047016803",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047016803%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1047031",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047031%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1047031",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047031%28A%3BG%29"
+  },
+  {
+    "rsid": "rs1047031",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047031%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1047100",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047100%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1047254",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047254%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1047266",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047266%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1047286",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047286%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1047286",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047286%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1047286",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047286%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1047376",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047376%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1047376",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047376%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1047552",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047552%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1047552",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047552%28G%3BT%29"
+  },
+  {
+    "rsid": "rs1047552",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047552%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1047747",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047747%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1047768",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047768%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1047781",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047781%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1047781",
+    "alleles": [
+      "A",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047781%28A%3BT%29"
+  },
+  {
+    "rsid": "rs1047781",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047781%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10479334",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10479334%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1047964",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047964%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1047972",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1047972%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1048095",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048095%28C%3BT%29"
+  },
+  {
+    "rsid": "rs1048095",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048095%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1048108",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048108%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10481151",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10481151%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1048118",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048118%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10483639",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10483639%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10483774",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10483774%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10484128",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484128%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10484410",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484410%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10484554",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484554%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10484554",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484554%28C%3BT%29"
+  },
+  {
+    "rsid": "rs10484554",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484554%28T%3BT%29"
+  },
+  {
+    "rsid": "rs1048457038",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048457038%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10484854",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484854%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10484919",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10484919%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10485057",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10485057%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10485057",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10485057%28A%3BG%29"
+  },
+  {
+    "rsid": "rs10485057",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10485057%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10485165",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10485165%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10486003",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10486003%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1048609704",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048609704%28A%3BA%29"
+  },
+  {
+    "rsid": "rs1048612",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048612%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10486607",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10486607%28C%3BC%29"
+  },
+  {
+    "rsid": "rs1048661",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048661%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1048661",
+    "alleles": [
+      "G",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048661%28G%3BT%29"
+  },
+  {
+    "rsid": "rs1048661",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048661%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10486715",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10486715%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10486776",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10486776%28G%3BG%29"
+  },
+  {
+    "rsid": "rs1048709",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs1048709%28A%3BA%29"
+  },
+  {
+    "rsid": "rs10487372",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10487372%28C%3BC%29"
+  },
+  {
+    "rsid": "rs10487818",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10487818%28T%3BT%29"
+  },
+  {
+    "rsid": "rs10488",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10488%28G%3BG%29"
+  },
+  {
+    "rsid": "rs10488031",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs10488031%28G%3BG%29"
+  },
+  {
+    "rsid": "rs104886003",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886003%28G%3BG%29"
+  },
+  {
+    "rsid": "rs104886032",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886032%28A%3BA%29"
+  },
+  {
+    "rsid": "rs104886033",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886033%28A%3BA%29"
+  },
+  {
+    "rsid": "rs104886033",
+    "alleles": [
+      "A",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886033%28A%3BG%29"
+  },
+  {
+    "rsid": "rs104886034",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886034%28C%3BC%29"
+  },
+  {
+    "rsid": "rs104886035",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886035%28C%3BC%29"
+  },
+  {
+    "rsid": "rs104886035",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886035%28C%3BT%29"
+  },
+  {
+    "rsid": "rs104886036",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886036%28T%3BT%29"
+  },
+  {
+    "rsid": "rs104886037",
+    "alleles": [
+      "A",
+      "A"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886037%28A%3BA%29"
+  },
+  {
+    "rsid": "rs104886038",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886038%28C%3BT%29"
+  },
+  {
+    "rsid": "rs104886038",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886038%28T%3BT%29"
+  },
+  {
+    "rsid": "rs104886039",
+    "alleles": [
+      "C",
+      "C"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886039%28C%3BC%29"
+  },
+  {
+    "rsid": "rs104886039",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886039%28C%3BT%29"
+  },
+  {
+    "rsid": "rs104886040",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886040%28G%3BG%29"
+  },
+  {
+    "rsid": "rs104886041",
+    "alleles": [
+      "C",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886041%28C%3BT%29"
+  },
+  {
+    "rsid": "rs104886041",
+    "alleles": [
+      "T",
+      "T"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886041%28T%3BT%29"
+  },
+  {
+    "rsid": "rs104886042",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886042%28G%3BG%29"
+  },
+  {
+    "rsid": "rs104886043",
+    "alleles": [
+      "G",
+      "G"
+    ],
+    "magnitude": 0.0,
+    "repute": "",
+    "summary": "",
+    "source": "https://www.snpedia.com/index.php/Rs104886043%28G%3BG%29"
+  }
+]

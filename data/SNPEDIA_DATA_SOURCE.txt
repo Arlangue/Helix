@@ -1,0 +1,10 @@
+SNPedia full local reference snapshot
+
+Source: genomics-commons/snpedia snapshot, scraped 2026-05-20
+Original source: SNPedia (https://www.snpedia.com/)
+Snapshot card: https://huggingface.co/datasets/genomics-commons/snpedia
+License: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0)
+
+The downloaded SQLite snapshot contains 216,532 SNPedia pages, including 111,726 SNP pages and 104,806 genotype pages. data/genes contains 11,849 gene detail records grouped into alphabetical partitions, with 98,837 gene-linked variants and 88,586 gene-linked genotype annotations. data/snpedia_top500.json is retained as a compact high-magnitude shortlist.
+
+SNPedia magnitude is a community-curated measure of interest, not a medical risk score. This dated snapshot may be incomplete or superseded by current SNPedia content.

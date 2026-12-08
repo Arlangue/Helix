@@ -1,0 +1,1296 @@
+{
+  "sources": {
+    "cpic": {
+      "name": "Recommandations CPIC",
+      "url": "https://www.clinpgx.org/cpic/guidelines"
+    },
+    "fda": {
+      "name": "Substrats enzymatiques · FDA",
+      "url": "https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers"
+    },
+    "ethanol": {
+      "name": "Oxydation de l’éthanol · Reactome",
+      "url": "https://reactome.org/content/detail/R-HSA-71707"
+    },
+    "acetaldehyde": {
+      "name": "Voie de l’éthanol · Reactome",
+      "url": "https://reactome.org/content/detail/R-HSA-71384"
+    },
+    "aldh2": {
+      "name": "Étude sur ALDH2 et l’acétaldéhyde",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39075523/"
+    },
+    "nicotine": {
+      "name": "Étude sur CYP2A6 et la nicotine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17112802/"
+    },
+    "nicotine_metabolites": {
+      "name": "Étude sur les métabolites de la nicotine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36252563/"
+    },
+    "thc_human": {
+      "name": "Étude sur CYP2C9 et le THC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19005461/"
+    },
+    "thc_lab": {
+      "name": "Étude enzymatique sur le THC",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38583809/"
+    },
+    "mdma": {
+      "name": "Étude sur CYP2D6 et la MDMA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27253829/"
+    },
+    "lsd_human": {
+      "name": "Étude sur CYP2D6 et le LSD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34035391/"
+    },
+    "lsd_lab": {
+      "name": "Étude enzymatique sur le LSD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30981875/"
+    },
+    "psilocin": {
+      "name": "Étude sur la biotransformation de la psilocine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11089204/"
+    },
+    "ketamine": {
+      "name": "Étude enzymatique sur la kétamine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20609441/"
+    },
+    "por": {
+      "name": "Étude sur POR, CYP2B6 et la kétamine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30085944/"
+    },
+    "bche": {
+      "name": "Étude sur l’hydrolyse de la cocaïne dans le plasma",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9673783/"
+    },
+    "ces": {
+      "name": "Étude sur les carboxylestérases",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20649590/"
+    },
+    "ces1": {
+      "name": "Étude sur CES1 et ses substrats",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19022936/"
+    },
+    "oseltamivir": {
+      "name": "Étude clinique sur CES1 et l’oseltamivir",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22588607/"
+    },
+    "thiopurine": {
+      "name": "Étude enzymatique sur la mercaptopurine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24824603/"
+    },
+    "fluorouracile": {
+      "name": "Étude sur le catabolisme du 5-FU",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23238479/"
+    },
+    "busulfan_human": {
+      "name": "Étude sur GSTA1 et le busulfan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16448639/"
+    },
+    "busulfan_lab": {
+      "name": "Étude sur la conjugaison du busulfan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8886613/"
+    },
+    "morphine": {
+      "name": "Étude sur la glucuronidation de la morphine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28552915/"
+    },
+    "paracetamol": {
+      "name": "Étude sur la glucuronidation du paracétamol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11714888/"
+    },
+    "ethanol_cyp": {
+      "name": "Étude sur CYP2E1 et l’éthanol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16052683/"
+    },
+    "cbd": {
+      "name": "Notice du cannabidiol · DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bf27097-4870-43fb-94f0-f3d0871d1eec"
+    },
+    "dpwg": {
+      "name": "Recommandation du DPWG sur l’irinotécan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36443464/"
+    },
+    "fentanyl": {
+      "name": "Étude sur le métabolisme du fentanyl",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8886601/"
+    },
+    "amphetamine_cyp2d6": {
+      "name": "Étude sur CYP2D6 et l’amphétamine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10456690/"
+    },
+    "amphetamine_fmo3": {
+      "name": "Étude sur FMO3 et les amphétamines",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10027866/"
+    },
+    "mdma_cyp": {
+      "name": "Revue sur la MDMA, la méthamphétamine et CYP2D6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3495276/"
+    },
+    "mda": {
+      "name": "Étude sur CYP2D6 et la MDA",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4949007/"
+    },
+    "dmt": {
+      "name": "Étude sur la pharmacocinétique de la DMT",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10122081/"
+    },
+    "five_meo_dmt": {
+      "name": "Étude sur le métabolisme de la 5-MeO-DMT",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20942780/"
+    },
+    "dxm": {
+      "name": "Revue sur la pharmacologie du dextrométhorphane",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27139517/"
+    },
+    "pcp_cyp3a": {
+      "name": "Étude sur le métabolisme de la PCP",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9152594/"
+    },
+    "pcp_cyp2b6": {
+      "name": "Étude sur CYP2B6 et la PCP",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16782764/"
+    },
+    "two_cb": {
+      "name": "Étude sur le métabolisme de la 2C-B",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40408905/"
+    },
+    "mitragynine": {
+      "name": "Étude sur le métabolisme de la mitragynine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30547698/"
+    },
+    "nbome": {
+      "name": "Étude sur le métabolisme du 25I-NBOMe",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26108532/"
+    },
+    "salvinorin": {
+      "name": "Étude sur le métabolisme de la salvinorine A",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0939641109000137"
+    },
+    "psilocin_ugt": {
+      "name": "Étude sur la glucuronidation de la psilocine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20007669/"
+    },
+    "methadone": {
+      "name": "Revue sur le métabolisme de la méthadone",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6339814/"
+    },
+    "buprenorphine": {
+      "name": "Revue sur la pharmacogénomique de la buprénorphine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12427432/"
+    }
+  },
+  "genes": {
+    "ADH1A": {
+      "role": "Oxyde l’éthanol en acétaldéhyde",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ADH1B": {
+      "role": "Oxyde l’éthanol en acétaldéhyde",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ADH1C": {
+      "role": "Oxyde l’éthanol en acétaldéhyde",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ADH4": {
+      "role": "Participe à l’oxydation de l’éthanol",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ADH6": {
+      "role": "Participe à l’oxydation de l’éthanol",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ADH7": {
+      "role": "Participe à l’oxydation de l’éthanol",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "ethanol"
+        ]
+      ]
+    },
+    "ALDH1A1": {
+      "role": "Participe à l’oxydation de l’acétaldéhyde en acétate",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "acetaldehyde"
+        ]
+      ]
+    },
+    "ALDH1B1": {
+      "role": "Participe à l’oxydation de l’acétaldéhyde en acétate",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "voie",
+          "acetaldehyde"
+        ]
+      ]
+    },
+    "ALDH2": {
+      "role": "Oxyde l’acétaldéhyde issu de l’éthanol",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "humain",
+          "aldh2"
+        ]
+      ]
+    },
+    "AOX1": {
+      "role": "Aldéhyde oxydase impliquée dans l’oxydation des thiopurines",
+      "associations": [
+        [
+          "medicament",
+          "Mercaptopurine",
+          "laboratoire",
+          "thiopurine",
+          "6-MP"
+        ]
+      ]
+    },
+    "BCHE": {
+      "role": "Butyrylcholinestérase plasmatique",
+      "associations": [
+        [
+          "psychoactif",
+          "Cocaïne",
+          "laboratoire",
+          "bche",
+          "coke crack"
+        ]
+      ]
+    },
+    "CES1": {
+      "role": "Carboxylestérase impliquée dans l’hydrolyse d’esters",
+      "associations": [
+        [
+          "medicament",
+          "Méthylphénidate",
+          "laboratoire",
+          "ces1",
+          "Ritaline Concerta"
+        ],
+        [
+          "medicament",
+          "Oseltamivir",
+          "humain",
+          "oseltamivir",
+          "Tamiflu"
+        ],
+        [
+          "psychoactif",
+          "Cocaïne",
+          "laboratoire",
+          "ces1",
+          "coke crack"
+        ],
+        [
+          "psychoactif",
+          "Héroïne",
+          "laboratoire",
+          "ces1",
+          "diacétylmorphine diamorphine"
+        ]
+      ]
+    },
+    "CES2": {
+      "role": "Carboxylestérase impliquée dans l’hydrolyse d’esters",
+      "associations": [
+        [
+          "psychoactif",
+          "Cocaïne",
+          "laboratoire",
+          "ces",
+          "coke crack"
+        ],
+        [
+          "psychoactif",
+          "Héroïne",
+          "laboratoire",
+          "ces",
+          "diacétylmorphine diamorphine"
+        ]
+      ]
+    },
+    "CYP1A2": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "medicament",
+          "Tizanidine",
+          "voie",
+          "fda"
+        ],
+        [
+          "courant",
+          "Caféine",
+          "voie",
+          "fda",
+          "café coffee"
+        ],
+        [
+          "psychoactif",
+          "LSD",
+          "laboratoire",
+          "lsd_lab"
+        ],
+        [
+          "psychoactif",
+          "MDMA",
+          "laboratoire",
+          "mdma_cyp",
+          "ecstasy molly"
+        ],
+        [
+          "psychoactif",
+          "25I-NBOMe",
+          "laboratoire",
+          "nbome",
+          "25i-nbome nbome"
+        ]
+      ]
+    },
+    "CYP2A6": {
+      "role": "Principale enzyme d’oxydation de la nicotine",
+      "associations": [
+        [
+          "courant",
+          "Nicotine",
+          "humain",
+          "nicotine",
+          "tabac cotinine"
+        ],
+        [
+          "medicament",
+          "Kétamine",
+          "laboratoire",
+          "ketamine"
+        ]
+      ]
+    },
+    "CYP2B6": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "medicament",
+          "Éfavirenz",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "medicament",
+          "Kétamine",
+          "laboratoire",
+          "ketamine"
+        ],
+        [
+          "courant",
+          "Nicotine",
+          "humain",
+          "nicotine_metabolites",
+          "tabac cotinine"
+        ],
+        [
+          "psychoactif",
+          "MDMA",
+          "laboratoire",
+          "mdma_cyp",
+          "ecstasy molly"
+        ],
+        [
+          "psychoactif",
+          "MDA",
+          "humain",
+          "mda",
+          "methylenedioxyamphetamine"
+        ],
+        [
+          "psychoactif",
+          "PCP",
+          "laboratoire",
+          "pcp_cyp2b6",
+          "phencyclidine angel dust"
+        ],
+        [
+          "medicament",
+          "Méthadone",
+          "clinique",
+          "methadone",
+          "méthadone"
+        ]
+      ]
+    },
+    "CYP2C19": {
+      "role": "Cytochrome P450 qui oxyde des substrats et active certaines prodrogues",
+      "associations": [
+        [
+          "medicament",
+          "Clopidogrel",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "medicament",
+          "Voriconazole",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "medicament",
+          "Cannabidiol (CBD)",
+          "voie",
+          "cbd",
+          "cannabis Epidiolex"
+        ],
+        [
+          "psychoactif",
+          "THC (cannabis)",
+          "laboratoire",
+          "thc_lab",
+          "marijuana delta-9 tétrahydrocannabinol"
+        ],
+        [
+          "psychoactif",
+          "DMT (diméthyltryptamine)",
+          "laboratoire",
+          "dmt",
+          "ayahuasca dimethyltryptamine"
+        ],
+        [
+          "psychoactif",
+          "PCP",
+          "laboratoire",
+          "pcp_cyp2b6",
+          "phencyclidine angel dust"
+        ],
+        [
+          "psychoactif",
+          "25I-NBOMe",
+          "laboratoire",
+          "nbome",
+          "25i-nbome nbome"
+        ]
+      ]
+    },
+    "CYP2C8": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "medicament",
+          "Répaglinide",
+          "voie",
+          "fda"
+        ]
+      ]
+    },
+    "CYP2C9": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "medicament",
+          "Warfarine",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "medicament",
+          "Phénytoïne",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "psychoactif",
+          "THC (cannabis)",
+          "humain",
+          "thc_human",
+          "marijuana delta-9 tétrahydrocannabinol"
+        ],
+        [
+          "psychoactif",
+          "LSD",
+          "laboratoire",
+          "lsd_lab"
+        ],
+        [
+          "psychoactif",
+          "Mitragynine (kratom)",
+          "laboratoire",
+          "mitragynine",
+          "kratom"
+        ],
+        [
+          "psychoactif",
+          "25I-NBOMe",
+          "laboratoire",
+          "nbome",
+          "25i-nbome nbome"
+        ]
+      ]
+    },
+    "CYP2D6": {
+      "role": "Cytochrome P450 qui oxyde des substrats et active certaines prodrogues",
+      "associations": [
+        [
+          "medicament",
+          "Codéine",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "medicament",
+          "Tramadol",
+          "clinique",
+          "cpic"
+        ],
+        [
+          "psychoactif",
+          "MDMA",
+          "humain",
+          "mdma",
+          "ecstasy molly"
+        ],
+        [
+          "psychoactif",
+          "LSD",
+          "humain",
+          "lsd_human"
+        ],
+        [
+          "psychoactif",
+          "Psilocine",
+          "laboratoire",
+          "psilocin",
+          "psilocybine champignons"
+        ],
+        [
+          "psychoactif",
+          "Amphétamine",
+          "laboratoire",
+          "amphetamine_cyp2d6",
+          "speed amphétamine adderall"
+        ],
+        [
+          "psychoactif",
+          "Méthamphétamine",
+          "laboratoire",
+          "mdma_cyp",
+          "crystal meth ice méthamphétamine"
+        ],
+        [
+          "psychoactif",
+          "MDA",
+          "humain",
+          "mda",
+          "methylenedioxyamphetamine"
+        ],
+        [
+          "psychoactif",
+          "DMT (diméthyltryptamine)",
+          "laboratoire",
+          "dmt",
+          "ayahuasca dimethyltryptamine"
+        ],
+        [
+          "psychoactif",
+          "5-MeO-DMT",
+          "laboratoire",
+          "five_meo_dmt",
+          "bufoténine"
+        ],
+        [
+          "psychoactif",
+          "Dextrométhorphane",
+          "humain",
+          "dxm",
+          "dxm sirop toux"
+        ],
+        [
+          "psychoactif",
+          "2C-B",
+          "laboratoire",
+          "two_cb",
+          "2c-b nexus bromo"
+        ],
+        [
+          "psychoactif",
+          "Mitragynine (kratom)",
+          "laboratoire",
+          "mitragynine",
+          "kratom"
+        ],
+        [
+          "psychoactif",
+          "Salvinorine A",
+          "laboratoire",
+          "salvinorin",
+          "salvia divinorum salvinorine"
+        ],
+        [
+          "medicament",
+          "Méthadone",
+          "laboratoire",
+          "methadone",
+          "méthadone"
+        ]
+      ]
+    },
+    "CYP2E1": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "courant",
+          "Alcool (éthanol)",
+          "laboratoire",
+          "ethanol_cyp"
+        ],
+        [
+          "psychoactif",
+          "LSD",
+          "laboratoire",
+          "lsd_lab"
+        ]
+      ]
+    },
+    "CYP3A4": {
+      "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "associations": [
+        [
+          "medicament",
+          "Cannabidiol (CBD)",
+          "voie",
+          "cbd",
+          "cannabis Epidiolex"
+        ],
+        [
+          "medicament",
+          "Fentanyl",
+          "laboratoire",
+          "fentanyl"
+        ],
+        [
+          "medicament",
+          "Kétamine",
+          "laboratoire",
+          "ketamine"
+        ],
+        [
+          "psychoactif",
+          "LSD",
+          "laboratoire",
+          "lsd_lab"
+        ],
+        [
+          "psychoactif",
+          "Psilocine",
+          "laboratoire",
+          "psilocin",
+          "psilocybine champignons"
+        ],
+        [
+          "psychoactif",
+          "MDMA",
+          "laboratoire",
+          "mdma_cyp",
+          "ecstasy molly"
+        ],
+        [
+          "psychoactif",
+          "Dextrométhorphane",
+          "humain",
+          "dxm",
+          "dxm sirop toux"
+        ],
+        [
+          "psychoactif",
+          "PCP",
+          "laboratoire",
+          "pcp_cyp3a",
+          "phencyclidine angel dust"
+        ],
+        [
+          "psychoactif",
+          "25I-NBOMe",
+          "laboratoire",
+          "nbome",
+          "25i-nbome nbome"
+        ],
+        [
+          "psychoactif",
+          "Mitragynine (kratom)",
+          "laboratoire",
+          "mitragynine",
+          "kratom"
+        ],
+        [
+          "medicament",
+          "Méthadone",
+          "laboratoire",
+          "methadone",
+          "méthadone"
+        ],
+        [
+          "medicament",
+          "Buprénorphine",
+          "humain",
+          "buprenorphine",
+          "subutex suboxone"
+        ]
+      ]
+    },
+    "CYP3A5": {
+      "role": "Cytochrome P450 impliqué dans la clairance du tacrolimus",
+      "associations": [
+        [
+          "medicament",
+          "Tacrolimus",
+          "clinique",
+          "cpic"
+        ]
+      ]
+    },
+    "DPYD": {
+      "role": "Initie le catabolisme du 5-fluorouracile",
+      "associations": [
+        [
+          "medicament",
+          "Fluorouracile et capécitabine",
+          "clinique",
+          "cpic",
+          "5-FU fluoropyrimidines"
+        ]
+      ]
+    },
+    "FMO3": {
+      "role": "Flavine monooxygénase impliquée dans la N-oxydation",
+      "associations": [
+        [
+          "courant",
+          "Nicotine",
+          "humain",
+          "nicotine_metabolites",
+          "tabac"
+        ],
+        [
+          "psychoactif",
+          "Amphétamine",
+          "laboratoire",
+          "amphetamine_fmo3",
+          "speed amphétamine adderall"
+        ],
+        [
+          "psychoactif",
+          "Méthamphétamine",
+          "laboratoire",
+          "amphetamine_fmo3",
+          "crystal meth ice méthamphétamine"
+        ]
+      ]
+    },
+    "GSTA1": {
+      "role": "Glutathion S-transférase qui conjugue le busulfan",
+      "associations": [
+        [
+          "medicament",
+          "Busulfan",
+          "humain",
+          "busulfan_human"
+        ]
+      ]
+    },
+    "GSTA2": {
+      "role": "Glutathion S-transférase impliquée dans la conjugaison",
+      "associations": [
+        [
+          "medicament",
+          "Busulfan",
+          "laboratoire",
+          "busulfan_lab"
+        ]
+      ]
+    },
+    "GSTM1": {
+      "role": "Glutathion S-transférase impliquée dans la conjugaison",
+      "associations": [
+        [
+          "medicament",
+          "Busulfan",
+          "laboratoire",
+          "busulfan_lab"
+        ]
+      ]
+    },
+    "GSTP1": {
+      "role": "Glutathion S-transférase impliquée dans la conjugaison",
+      "associations": [
+        [
+          "medicament",
+          "Busulfan",
+          "laboratoire",
+          "busulfan_lab"
+        ]
+      ]
+    },
+    "MAOA": {
+      "role": "Monoamine oxydase impliquée dans la dégradation des amines",
+      "associations": [
+        [
+          "psychoactif",
+          "Psilocine",
+          "laboratoire",
+          "psilocin",
+          "psilocybine champignons"
+        ],
+        [
+          "psychoactif",
+          "DMT (diméthyltryptamine)",
+          "humain",
+          "dmt",
+          "ayahuasca dimethyltryptamine"
+        ],
+        [
+          "psychoactif",
+          "5-MeO-DMT",
+          "humain",
+          "five_meo_dmt",
+          "bufoténine"
+        ],
+        [
+          "psychoactif",
+          "2C-B",
+          "laboratoire",
+          "two_cb",
+          "2c-b nexus bromo"
+        ]
+      ]
+    },
+    "MAOB": {
+      "role": "Monoamine oxydase impliquée dans la dégradation des amines",
+      "associations": [
+        [
+          "psychoactif",
+          "2C-B",
+          "laboratoire",
+          "two_cb",
+          "2c-b nexus bromo"
+        ]
+      ]
+    },
+    "NAT2": {
+      "role": "Acétyle certains médicaments",
+      "associations": [
+        [
+          "medicament",
+          "Hydralazine",
+          "clinique",
+          "cpic"
+        ]
+      ]
+    },
+    "NUDT15": {
+      "role": "Hydrolyse des métabolites actifs des thiopurines",
+      "associations": [
+        [
+          "medicament",
+          "Mercaptopurine, azathioprine et thioguanine",
+          "clinique",
+          "cpic",
+          "6-MP thiopurines"
+        ]
+      ]
+    },
+    "POR": {
+      "role": "Transfère des électrons aux cytochromes P450 microsomaux",
+      "associations": [
+        [
+          "medicament",
+          "Kétamine",
+          "laboratoire",
+          "por"
+        ]
+      ]
+    },
+    "TPMT": {
+      "role": "Méthyle des métabolites des thiopurines",
+      "associations": [
+        [
+          "medicament",
+          "Mercaptopurine, azathioprine et thioguanine",
+          "clinique",
+          "cpic",
+          "6-MP thiopurines"
+        ]
+      ]
+    },
+    "UGT1A1": {
+      "role": "Conjugue certains composés avec l’acide glucuronique",
+      "associations": [
+        [
+          "medicament",
+          "Irinotécan (métabolite SN-38)",
+          "clinique",
+          "dpwg"
+        ],
+        [
+          "medicament",
+          "Morphine",
+          "laboratoire",
+          "morphine"
+        ],
+        [
+          "medicament",
+          "Paracétamol",
+          "laboratoire",
+          "paracetamol",
+          "acétaminophène"
+        ],
+        [
+          "medicament",
+          "Buprénorphine",
+          "laboratoire",
+          "buprenorphine",
+          "subutex suboxone"
+        ]
+      ]
+    },
+    "UGT1A10": {
+      "role": "Glucuronide la psilocine",
+      "associations": [
+        [
+          "psychoactif",
+          "Psilocine",
+          "laboratoire",
+          "psilocin_ugt",
+          "psilocybine champignons"
+        ]
+      ]
+    },
+    "UGT1A6": {
+      "role": "Participe à la glucuronidation du paracétamol",
+      "associations": [
+        [
+          "medicament",
+          "Paracétamol",
+          "laboratoire",
+          "paracetamol",
+          "acétaminophène"
+        ]
+      ]
+    },
+    "UGT1A7": {
+      "role": "Participe à la glucuronidation du cannabidiol",
+      "associations": [
+        [
+          "medicament",
+          "Cannabidiol (CBD)",
+          "voie",
+          "cbd",
+          "cannabis Epidiolex"
+        ]
+      ]
+    },
+    "UGT1A9": {
+      "role": "Conjugue certains composés avec l’acide glucuronique",
+      "associations": [
+        [
+          "medicament",
+          "Cannabidiol (CBD)",
+          "voie",
+          "cbd",
+          "cannabis Epidiolex"
+        ],
+        [
+          "medicament",
+          "Paracétamol",
+          "laboratoire",
+          "paracetamol",
+          "acétaminophène"
+        ],
+        [
+          "psychoactif",
+          "Psilocine",
+          "laboratoire",
+          "psilocin_ugt",
+          "psilocybine champignons"
+        ]
+      ]
+    },
+    "UGT2B10": {
+      "role": "Glucuronide la nicotine et la cotinine",
+      "associations": [
+        [
+          "courant",
+          "Nicotine",
+          "humain",
+          "nicotine_metabolites",
+          "tabac cotinine"
+        ]
+      ]
+    },
+    "UGT2B17": {
+      "role": "Participe à la glucuronidation de l’hydroxycotinine",
+      "associations": [
+        [
+          "courant",
+          "Nicotine",
+          "humain",
+          "nicotine_metabolites",
+          "tabac cotinine"
+        ]
+      ]
+    },
+    "UGT2B7": {
+      "role": "Conjugue certains composés avec l’acide glucuronique",
+      "associations": [
+        [
+          "medicament",
+          "Cannabidiol (CBD)",
+          "voie",
+          "cbd",
+          "cannabis Epidiolex"
+        ],
+        [
+          "medicament",
+          "Morphine",
+          "laboratoire",
+          "morphine"
+        ],
+        [
+          "psychoactif",
+          "Salvinorine A",
+          "laboratoire",
+          "salvinorin",
+          "salvia divinorum salvinorine"
+        ],
+        [
+          "medicament",
+          "Buprénorphine",
+          "laboratoire",
+          "buprenorphine",
+          "subutex suboxone"
+        ]
+      ]
+    },
+    "UPB1": {
+      "role": "Catalyse la dernière étape du catabolisme du 5-fluorouracile",
+      "associations": [
+        [
+          "medicament",
+          "Fluorouracile",
+          "voie",
+          "fluorouracile",
+          "5-FU fluoropyrimidines"
+        ]
+      ]
+    },
+    "XDH": {
+      "role": "Xanthine oxydoréductase impliquée dans l’oxydation des thiopurines",
+      "associations": [
+        [
+          "medicament",
+          "Mercaptopurine",
+          "laboratoire",
+          "thiopurine",
+          "6-MP"
+        ]
+      ]
+    }
+  },
+  "substancePurposes": {
+    "Busulfan": {
+      "en": "Cancer therapy",
+      "fr": "Chimiothérapie"
+    },
+    "Cannabidiol (CBD)": {
+      "en": "Seizure medicine",
+      "fr": "Antiépileptique"
+    },
+    "Fluorouracile et capécitabine": {
+      "en": "Cancer therapy",
+      "fr": "Chimiothérapie"
+    },
+    "Irinotécan (métabolite SN-38)": {
+      "en": "Cancer therapy",
+      "fr": "Chimiothérapie"
+    },
+    "Kétamine": {
+      "en": "Anesthesia and depression",
+      "fr": "Anesthésie, dépression"
+    },
+    "Mercaptopurine, azathioprine et thioguanine": {
+      "en": "Cancer and immunity",
+      "fr": "Cancer, immunité"
+    }
+  },
+  "en": {
+    "substances": {
+      "alcool (ethanol)": "Alcohol (ethanol)",
+      "busulfan": "Busulfan",
+      "cafeine": "Caffeine",
+      "cannabidiol (cbd)": "Cannabidiol (CBD)",
+      "clopidogrel": "Clopidogrel",
+      "cocaine": "Cocaine",
+      "codeine": "Codeine",
+      "fentanyl": "Fentanyl",
+      "fluorouracile": "Fluorouracil",
+      "fluorouracile et capecitabine": "Fluorouracil and capecitabine",
+      "hydralazine": "Hydralazine",
+      "heroine": "Heroin",
+      "irinotecan (metabolite sn-38)": "Irinotecan (SN-38 metabolite)",
+      "ketamine": "Ketamine",
+      "lsd": "LSD",
+      "mdma": "MDMA",
+      "mercaptopurine": "Mercaptopurine",
+      "mercaptopurine, azathioprine et thioguanine": "Mercaptopurine, azathioprine, and thioguanine",
+      "morphine": "Morphine",
+      "methylphenidate": "Methylphenidate",
+      "nicotine": "Nicotine",
+      "oseltamivir": "Oseltamivir",
+      "paracetamol": "Paracetamol (acetaminophen)",
+      "phenytoine": "Phenytoin",
+      "psilocine": "Psilocin",
+      "repaglinide": "Repaglinide",
+      "thc (cannabis)": "THC (cannabis)",
+      "tacrolimus": "Tacrolimus",
+      "tizanidine": "Tizanidine",
+      "tramadol": "Tramadol",
+      "voriconazole": "Voriconazole",
+      "warfarine": "Warfarin",
+      "efavirenz": "Efavirenz",
+      "amphetamine": "Amphetamine",
+      "methamphetamine": "Methamphetamine",
+      "mda": "MDA (methylenedioxyamphetamine)",
+      "dmt (dimethyltryptamine)": "DMT (dimethyltryptamine)",
+      "5-meo-dmt": "5-MeO-DMT",
+      "dextromethorphane": "Dextromethorphan",
+      "pcp": "PCP (phencyclidine)",
+      "2c-b": "2C-B",
+      "mitragynine (kratom)": "Mitragynine (kratom)",
+      "25i-nbome": "25I-NBOMe",
+      "salvinorine a": "Salvinorin A",
+      "methadone": "Methadone",
+      "buprenorphine": "Buprenorphine"
+    },
+    "roles": {
+      "acetyle certains medicaments": "Acetylates certain medicines",
+      "aldehyde oxydase impliquee dans l’oxydation des thiopurines": "Aldehyde oxidase involved in thiopurine oxidation",
+      "butyrylcholinesterase plasmatique": "Plasma butyrylcholinesterase",
+      "carboxylesterase impliquee dans l’hydrolyse d’esters": "Carboxylesterase involved in ester hydrolysis",
+      "catalyse la derniere etape du catabolisme du 5-fluorouracile": "Catalyses the final step of 5-fluorouracil catabolism",
+      "conjugue certains composes avec l’acide glucuronique": "Conjugates certain compounds with glucuronic acid",
+      "cytochrome p450 implique dans la clairance du tacrolimus": "Cytochrome P450 involved in tacrolimus clearance",
+      "cytochrome p450 implique dans l’oxydation": "Cytochrome P450 involved in oxidation",
+      "cytochrome p450 qui oxyde des substrats et active certaines prodrogues": "Cytochrome P450 that oxidises substrates and activates certain prodrugs",
+      "glucuronide la nicotine et la cotinine": "Glucuronidates nicotine and cotinine",
+      "glutathion s-transferase impliquee dans la conjugaison": "Glutathione S-transferase involved in conjugation",
+      "glutathion s-transferase qui conjugue le busulfan": "Glutathione S-transferase that conjugates busulfan",
+      "hydrolyse des metabolites actifs des thiopurines": "Hydrolyses active thiopurine metabolites",
+      "initie le catabolisme du 5-fluorouracile": "Initiates 5-fluorouracil catabolism",
+      "methyle des metabolites des thiopurines": "Methylates thiopurine metabolites",
+      "oxyde l’acetaldehyde issu de l’ethanol": "Oxidises acetaldehyde from ethanol",
+      "oxyde l’ethanol en acetaldehyde": "Oxidises ethanol to acetaldehyde",
+      "participe a la glucuronidation de l’hydroxycotinine": "Participates in hydroxycotinine glucuronidation",
+      "participe a la glucuronidation du cannabidiol": "Participates in cannabidiol glucuronidation",
+      "participe a la glucuronidation du paracetamol": "Participates in paracetamol glucuronidation",
+      "participe a l’oxydation de l’acetaldehyde en acetate": "Participates in oxidation of acetaldehyde to acetate",
+      "participe a l’oxydation de l’ethanol": "Participates in ethanol oxidation",
+      "principale enzyme d’oxydation de la nicotine": "Main nicotine-oxidising enzyme",
+      "transfere des electrons aux cytochromes p450 microsomaux": "Transfers electrons to microsomal cytochrome P450s",
+      "xanthine oxydoreductase impliquee dans l’oxydation des thiopurines": "Xanthine oxidoreductase involved in thiopurine oxidation",
+      "monoamine oxydase impliquee dans la degradation des amines": "Monoamine oxidase involved in amine breakdown",
+      "glucuronide la psilocine": "Glucuronidates psilocin",
+      "flavine monooxygenase impliquee dans la n-oxydation": "Flavin monooxygenase involved in N-oxidation"
+    },
+    "sources": {
+      "cpic": "CPIC guidelines",
+      "fda": "Enzyme substrates · FDA",
+      "ethanol": "Ethanol oxidation · Reactome",
+      "acetaldehyde": "Ethanol pathway · Reactome",
+      "aldh2": "Study of ALDH2 and acetaldehyde",
+      "nicotine": "Study of CYP2A6 and nicotine",
+      "nicotine_metabolites": "Study of nicotine metabolites",
+      "thc_human": "Study of CYP2C9 and THC",
+      "thc_lab": "Enzyme study of THC",
+      "mdma": "Study of CYP2D6 and MDMA",
+      "lsd_human": "Study of CYP2D6 and LSD",
+      "lsd_lab": "Enzyme study of LSD",
+      "psilocin": "Study of psilocin biotransformation",
+      "ketamine": "Enzyme study of ketamine",
+      "por": "Study of POR, CYP2B6 and ketamine",
+      "bche": "Study of plasma cocaine hydrolysis",
+      "ces": "Study of carboxylesterases",
+      "ces1": "Study of CES1 and its substrates",
+      "oseltamivir": "Clinical study of CES1 and oseltamivir",
+      "thiopurine": "Enzyme study of mercaptopurine",
+      "fluorouracile": "Study of 5-FU catabolism",
+      "busulfan_human": "Study of GSTA1 and busulfan",
+      "busulfan_lab": "Study of busulfan conjugation",
+      "morphine": "Study of morphine glucuronidation",
+      "paracetamol": "Study of paracetamol glucuronidation",
+      "ethanol_cyp": "Study of CYP2E1 and ethanol",
+      "cbd": "Cannabidiol label · DailyMed",
+      "dpwg": "DPWG recommendation on irinotecan",
+      "fentanyl": "Study of fentanyl metabolism",
+      "amphetamine_cyp2d6": "Study of CYP2D6 and amphetamine",
+      "amphetamine_fmo3": "Study of FMO3 and amphetamines",
+      "mdma_cyp": "Review of MDMA, methamphetamine and CYP2D6",
+      "mda": "Study of CYP2D6 and MDA",
+      "dmt": "Study of DMT pharmacokinetics",
+      "five_meo_dmt": "Study of 5-MeO-DMT metabolism",
+      "dxm": "Review of dextromethorphan pharmacology",
+      "pcp_cyp3a": "Study of PCP metabolism",
+      "pcp_cyp2b6": "Study of CYP2B6 and PCP",
+      "two_cb": "Study of 2C-B metabolism",
+      "mitragynine": "Study of mitragynine metabolism",
+      "nbome": "Study of 25I-NBOMe metabolism",
+      "salvinorin": "Study of salvinorin A metabolism",
+      "psilocin_ugt": "Study of psilocin glucuronidation",
+      "methadone": "Review of methadone metabolism",
+      "buprenorphine": "Review of buprenorphine pharmacogenomics"
+    }
+  }
+}

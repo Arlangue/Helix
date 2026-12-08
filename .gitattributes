@@ -1,0 +1,15 @@
+# Normalize text line endings to LF in the repository.
+* text=auto eol=lf
+
+# Windows launchers keep CRLF so they run correctly on checkout.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets.
+*.zip binary
+*.sqlite binary
+*.sqlite.gz binary
+*.png binary
+*.jpg binary
+*.ico binary

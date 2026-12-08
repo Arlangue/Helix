@@ -1,0 +1,1946 @@
+/* Helix theme layer.
+   Loaded after the report, metabolism and origins stylesheets.
+   Light stays the default; html[data-theme="dark"] switches the palette. */
+
+/* Theme picker in Settings (light defaults). */
+.settings-theme {
+  min-width: 0;
+  margin: 17px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-theme legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #52615c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.theme-option {
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1px solid #e1e9e4;
+  border-radius: 8px;
+  background: #fff;
+  color: #52635d;
+  font: 600 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.theme-option:hover {
+  border-color: #a9c4b8;
+  color: #315d52;
+}
+
+.theme-option[aria-pressed="true"] {
+  border-color: #9dbdaf;
+  background: #eaf3ef;
+  color: #244b3e;
+  box-shadow: inset 0 0 0 1px #9dbdaf;
+}
+
+.theme-option:focus-visible {
+  outline: 2px solid #407967;
+  outline-offset: 2px;
+}
+
+.settings-theme-note {
+  margin: 7px 0 0;
+  color: #899590;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Dark palette                                                              */
+/* ------------------------------------------------------------------------- */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e5efe9;
+  --muted: #93a59e;
+  --line: #23312c;
+  --teal: #82b9a9;
+  --green: #1d3a32;
+  color: #e5efe9;
+  background: #0b110f;
+  scrollbar-color: #2c4038 #0b110f;
+}
+
+html[data-theme="dark"] body {
+  background: #0b110f;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #2f5a4c;
+  color: #eef7f2;
+}
+
+html[data-theme="dark"] :is(button, a, summary, select, input):focus-visible {
+  outline-color: #7fb8a8;
+}
+
+/* Shell */
+html[data-theme="dark"] .rail {
+  background: #0f1714;
+  border-right-color: #1d2925;
+}
+
+html[data-theme="dark"] .brand-mark {
+  background: #b9ddcf;
+  color: #123027;
+}
+
+html[data-theme="dark"] .rail-item,
+html[data-theme="dark"] .icon-btn {
+  color: #8fa59d;
+}
+
+html[data-theme="dark"] .rail-item.active {
+  color: #c8e8dc;
+  background: #1a2c25;
+}
+
+html[data-theme="dark"] .rail-metabolism,
+html[data-theme="dark"] .rail-origins {
+  color: #7fa195;
+}
+
+html[data-theme="dark"] .rail-metabolism:hover,
+html[data-theme="dark"] .rail-origins:hover {
+  color: #c8e8dc;
+  background: #16251f;
+  border-color: #233a32;
+}
+
+html[data-theme="dark"] .rail-metabolism.active,
+html[data-theme="dark"] .rail-origins.active {
+  color: #c8e8dc;
+  background: #1b3029;
+  border-color: #2a463c;
+}
+
+html[data-theme="dark"] .topbar {
+  border-bottom-color: #1d2925;
+}
+
+html[data-theme="dark"] .crumb {
+  color: #7f928b;
+}
+
+html[data-theme="dark"] .crumb span {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .crumb span {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .crumb i {
+  color: #4d5f58;
+}
+
+html[data-theme="dark"] .crumb b {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .privacy {
+  background: #0f1714;
+  border-color: #22302b;
+  color: #a9bbb4;
+}
+
+html[data-theme="dark"] .lock {
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .language-picker {
+  background: #121c19;
+  border-color: #273830;
+}
+
+html[data-theme="dark"] .language-picker button {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .language-picker button[aria-pressed="true"] {
+  background: #1b3029;
+  color: #c8e8dc;
+}
+
+html[data-theme="dark"] .notification-popover {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 12px 32px #0009;
+}
+
+html[data-theme="dark"] .notification-popover h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .notification-popover p {
+  color: #a0b2ab;
+}
+
+/* Report intro */
+html[data-theme="dark"] .eyebrow {
+  color: #82b9a9;
+}
+
+html[data-theme="dark"] .eyebrow.muted,
+html[data-theme="dark"] .muted {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] h1 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] h1 em {
+  color: #8dc4b2;
+}
+
+html[data-theme="dark"] .lead {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .upload {
+  background: #121c19;
+  border-color: #273830;
+  color: #dbe9e2;
+  box-shadow: 0 4px 14px #0007;
+}
+
+html[data-theme="dark"] .upload:hover,
+html[data-theme="dark"] .outline-btn:hover {
+  border-color: #4f8375;
+}
+
+html[data-theme="dark"] .upload-plus {
+  background: #1b3029;
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .upload small {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .upload-key {
+  color: #93a59e;
+  border-color: #273830;
+}
+
+html[data-theme="dark"] .demo-note {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .demo-dot {
+  background: #c2a864;
+}
+
+html[data-theme="dark"] .note-sep {
+  color: #4d5f58;
+}
+
+/* Summary cards */
+html[data-theme="dark"] .stat-card {
+  background: #121c19;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .stat-card.stat-dark {
+  background: #1b3a32;
+  border-color: #2a5145;
+}
+
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .stat-foot {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .stat-value {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .stat-value span {
+  color: #9fb2aa;
+}
+
+html[data-theme="dark"] .stat-dark .stat-label,
+html[data-theme="dark"] .stat-dark .stat-foot {
+  color: #bcd8cc;
+}
+
+html[data-theme="dark"] .stat-dark .stat-value span {
+  color: #d0e6dc;
+}
+
+html[data-theme="dark"] .sparkline {
+  color: #93cbb7;
+}
+
+html[data-theme="dark"] .ref-pill {
+  color: #a9dcc9 !important;
+  background: #1b3029;
+}
+
+html[data-theme="dark"] .teal {
+  background: #7fb8a8;
+}
+
+html[data-theme="dark"] .amber {
+  background: #d2aa68;
+}
+
+/* Findings toolbar and rows */
+html[data-theme="dark"] .section-heading h2 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .text-action,
+html[data-theme="dark"] .learn-link {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .text-action span,
+html[data-theme="dark"] .learn-link span {
+  color: #8dc4b2;
+}
+
+html[data-theme="dark"] .search {
+  background: #0f1714;
+  border-color: #273830;
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .search:focus-within {
+  outline-color: #4f8375;
+}
+
+html[data-theme="dark"] .search input {
+  color: #e5efe9;
+}
+
+html[data-theme="dark"] .search input::placeholder {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .filter,
+html[data-theme="dark"] .sort {
+  background: #121c19;
+  border-color: #23312c;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .filter span {
+  background: #1b2925;
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .filter.active {
+  color: #bfe3d5;
+  background: #1b3029;
+  border-color: #2a463c;
+}
+
+html[data-theme="dark"] .filter.active span {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .repute-filter {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .repute-filter input {
+  accent-color: #7fb8a8;
+}
+
+html[data-theme="dark"] .finding {
+  background: #121c19;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .finding:hover {
+  border-color: #3f6f61;
+}
+
+html[data-theme="dark"] .gene-icon {
+  background: #1a2b25;
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .finding-title {
+  color: #e2ece7;
+}
+
+html[data-theme="dark"] .finding-sub {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .rsid {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .gene-label strong {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .gene-description {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .geno {
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .mag {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .mag strong {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .bookmark {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .bookmark.saved {
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .list-footer {
+  color: #8fa19a;
+}
+
+/* Side column and footer */
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .aside-card {
+  background: #121c19;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .profile-top h3,
+html[data-theme="dark"] .aside-card h3 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .more {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .file-icon {
+  background: #1a2b25;
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .file-name b {
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .file-name small {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .check {
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .profile-divider {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .profile-meta {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .profile-meta b {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .outline-btn {
+  background: #121c19;
+  border-color: #2a3a34;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .aside-card p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .source-icon {
+  background: #1a2b25;
+  color: #8fc4b2;
+}
+
+html[data-theme="dark"] .source-card b {
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] footer {
+  border-top-color: #23312c;
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .ambiguous {
+  color: #e0b070;
+}
+
+html[data-theme="dark"] .outline-btn.danger {
+  color: #e0a18c;
+  border-color: #4a302a;
+}
+
+html[data-theme="dark"] .outline-btn.danger:hover {
+  border-color: #8a5747;
+}
+
+/* Finding drawer */
+html[data-theme="dark"] .drawer-backdrop {
+  background: #00000080;
+}
+
+html[data-theme="dark"] .detail-drawer {
+  background: #0f1714;
+  box-shadow: -12px 0 45px #0009;
+}
+
+html[data-theme="dark"] .drawer-close {
+  background: #1b2925;
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .detail-drawer h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .drawer-rsid {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .drawer-geno {
+  background: #15231e;
+  border-color: #243830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .drawer-geno b {
+  color: #c8e8dc;
+}
+
+html[data-theme="dark"] .drawer-strand {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .detail-drawer h4 {
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .detail-drawer p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .source-link {
+  border-top-color: #23312c;
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .live-annotation {
+  background: #15231e;
+  border-color: #243830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .live-annotation b {
+  color: #bfe3d5;
+}
+
+html[data-theme="dark"] .live-annotation.unavailable {
+  background: #221f18;
+  border-color: #3a3528;
+}
+
+/* Import banner and dialogs */
+html[data-theme="dark"] .import-banner {
+  background: #121c19;
+  border-color: #273830;
+  box-shadow: 0 4px 14px #0007;
+}
+
+html[data-theme="dark"] .import-banner-copy b {
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .import-banner-detail {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .import-progress .progress-caption {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .import-progress .progress-caption span:last-child {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] #progressBar,
+html[data-theme="dark"] #importBannerBar {
+  background: #1b2925;
+}
+
+html[data-theme="dark"] #progressBar::-webkit-progress-bar,
+html[data-theme="dark"] #importBannerBar::-webkit-progress-bar {
+  background: #1b2925;
+}
+
+html[data-theme="dark"] #progressBar::-webkit-progress-value,
+html[data-theme="dark"] #importBannerBar::-webkit-progress-value,
+html[data-theme="dark"] #progressBar::-moz-progress-bar,
+html[data-theme="dark"] #importBannerBar::-moz-progress-bar {
+  background: #7fb8a8;
+}
+
+html[data-theme="dark"] .import-backdrop {
+  background: #00000080;
+}
+
+html[data-theme="dark"] .import-dialog {
+  background: #121c19;
+  box-shadow: 0 24px 80px #000c;
+}
+
+html[data-theme="dark"] .import-dialog h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .dialog-copy {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .dialog-label {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .dialog-select,
+html[data-theme="dark"] .dialog-input {
+  background: #0f1714;
+  border-color: #273830;
+  color: #e5efe9;
+}
+
+html[data-theme="dark"] .dialog-select:focus,
+html[data-theme="dark"] .dialog-input:focus {
+  outline-color: #4f8375;
+}
+
+html[data-theme="dark"] .dialog-status {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .analyze-button {
+  background: #7fb8a8;
+  color: #0c1712;
+}
+
+/* Settings dialog */
+html[data-theme="dark"] .settings-dialog {
+  background: #101916;
+  border-color: #24322d;
+  color: #e5efe9;
+  box-shadow: 0 20px 70px #000c;
+}
+
+html[data-theme="dark"] .settings-dialog::backdrop {
+  background: #000000a0;
+}
+
+html[data-theme="dark"] .settings-copy {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .settings-detail {
+  border-color: #23312c;
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .settings-detail strong {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .settings-source {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .settings-theme legend {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .theme-option {
+  background: #121c19;
+  border-color: #273830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .theme-option:hover {
+  border-color: #4f8375;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .theme-option[aria-pressed="true"] {
+  background: #1b3029;
+  border-color: #4f8375;
+  color: #d5efe6;
+  box-shadow: inset 0 0 0 1px #4f8375;
+}
+
+html[data-theme="dark"] .settings-theme-note {
+  color: #8fa19a;
+}
+
+/* Metabolism tab */
+html[data-theme="dark"] .metabolism-hero,
+html[data-theme="dark"] .origins-hero {
+  background: linear-gradient(135deg, #1a3a31 0%, #234a3f 58%, #2c5b4d 100%);
+  box-shadow: 0 16px 40px #0008;
+}
+
+html[data-theme="dark"] .metabolism-header p,
+html[data-theme="dark"] .origins-header p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-hero-action {
+  background: #eaf3ef;
+  color: #1d3a32;
+}
+
+html[data-theme="dark"] .metabolism-hero-action:hover {
+  background: #fff;
+}
+
+html[data-theme="dark"] .metabolism-explorer {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 6px 24px #0006;
+}
+
+html[data-theme="dark"] .metabolism-explorer-head h2,
+html[data-theme="dark"] .origins-card h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .metabolism-count {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-search {
+  background: #0f1714;
+  border-color: #273830;
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .metabolism-search:focus-within {
+  border-color: #4f8375;
+  box-shadow: 0 0 0 3px #1d332b;
+}
+
+html[data-theme="dark"] .metabolism-search input {
+  color: #e5efe9;
+}
+
+html[data-theme="dark"] .metabolism-search input::placeholder {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .metabolism-sort {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-sort select,
+html[data-theme="dark"] .metabolism-advanced-body select {
+  background: #0f1714;
+  border-color: #273830;
+  color: #c8e8dc;
+}
+
+html[data-theme="dark"] .metabolism-tabs {
+  background: #0f1714;
+}
+
+html[data-theme="dark"] .metabolism-tab {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-tab b {
+  background: #1b2925;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-tab:hover {
+  background: #18251f;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .metabolism-tab.active {
+  background: #1b3029;
+  color: #e2f1ea;
+  box-shadow: 0 1px 4px #0007;
+}
+
+html[data-theme="dark"] .metabolism-tab.active b {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .metabolism-switch {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-switch-track {
+  background: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-switch-track::after {
+  background: #c3d4cd;
+  box-shadow: 0 1px 2px #0009;
+}
+
+html[data-theme="dark"] .metabolism-switch input:checked + .metabolism-switch-track {
+  background: #4f8375;
+}
+
+html[data-theme="dark"] .metabolism-switch:has(input:disabled) {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .metabolism-advanced {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-advanced > summary,
+html[data-theme="dark"] .metabolism-details > summary,
+html[data-theme="dark"] .metabolism-coverage > summary,
+html[data-theme="dark"] .metabolism-legacy > summary {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-advanced > summary::after,
+html[data-theme="dark"] .metabolism-details > summary::after,
+html[data-theme="dark"] .metabolism-coverage > summary::after,
+html[data-theme="dark"] .metabolism-legacy > summary::after {
+  border-color: #8fc4b2;
+}
+
+html[data-theme="dark"] .metabolism-advanced-count {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .metabolism-advanced-body label {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-reset {
+  background: #121c19;
+  border-color: #273830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-reset:hover {
+  border-color: #4f8375;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .metabolism-card {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 4px 14px #0006;
+}
+
+html[data-theme="dark"] .metabolism-card.has-personal-data {
+  border-color: #35604f;
+  box-shadow: 0 8px 22px #0007;
+}
+
+html[data-theme="dark"] .metabolism-mark {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-mark.courant {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .metabolism-mark.psychoactif {
+  background: #261f31;
+  color: #b9a6d6;
+}
+
+html[data-theme="dark"] .metabolism-mark.medicament {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark {
+  background: #234338;
+}
+
+html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark.courant {
+  background: #3a3018;
+}
+
+html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark.psychoactif {
+  background: #332941;
+}
+
+html[data-theme="dark"] .metabolism-card h3 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .metabolism-purpose {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-tag {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-tag.courant {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .metabolism-tag.psychoactif {
+  background: #261f31;
+  color: #b9a6d6;
+}
+
+html[data-theme="dark"] .metabolism-tag.otc {
+  background: #182633;
+  color: #93b6d6;
+}
+
+html[data-theme="dark"] .metabolism-signal {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-signal strong {
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .metabolism-signal.has-data span {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-summary {
+  border-left-color: #35604f;
+  background: #15231e;
+  color: #a9bbb4;
+}
+
+html[data-theme="dark"] .metabolism-summary-label {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-genes {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-gene-group {
+  background: #0f1815;
+  border-color: #22302b;
+}
+
+html[data-theme="dark"] .metabolism-gene-group.has-data {
+  border-color: #2c4a40;
+  background: #14211c;
+}
+
+html[data-theme="dark"] .gene-role {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .gene-symbol {
+  background: #121c19;
+  border-color: #273830;
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .gene-symbol.has-data {
+  border-color: #35604f;
+  background: #1b3029;
+}
+
+html[data-theme="dark"] .gene-symbol b {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .gene-count {
+  background: #1b2925;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .gene-variant-name {
+  background: #1b2925;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .variant-chip {
+  background: #121c19;
+  border-color: #273830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .variant-chip.notable {
+  border-color: #35604f;
+  background: #16241f;
+}
+
+html[data-theme="dark"] .variant-chip.high {
+  border-color: #5a4a2a;
+  background: #221d12;
+}
+
+html[data-theme="dark"] .variant-chip.bad {
+  border-color: #4a302a;
+}
+
+html[data-theme="dark"] .variant-rsid {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .variant-genotype {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .variant-match {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .variant-mag {
+  background: #1b2925;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .variant-chip.high .variant-mag {
+  background: #3a2f1a;
+  color: #e6c98b;
+}
+
+html[data-theme="dark"] .variant-warning {
+  color: #e0b070;
+}
+
+html[data-theme="dark"] .gene-more {
+  background: #1b2925;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .evidence-badge {
+  background: #17231f;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .evidence-clinique,
+html[data-theme="dark"] .claim-guideline,
+html[data-theme="dark"] .evidence-voie,
+html[data-theme="dark"] .claim-metabolism {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .evidence-humain,
+html[data-theme="dark"] .claim-transport {
+  background: #182633;
+  color: #93b6d6;
+}
+
+html[data-theme="dark"] .evidence-laboratoire,
+html[data-theme="dark"] .claim-research {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .claim-regulator {
+  background: #261f31;
+  color: #b9a6d6;
+}
+
+html[data-theme="dark"] .metabolism-ranks {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-ranks a {
+  background: #0f1815;
+  border-color: #22302b;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-ranks a span:last-child {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .metabolism-ranks a b {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .metabolism-ranks a:hover {
+  border-color: #35604f;
+  background: #16241f;
+}
+
+html[data-theme="dark"] .metabolism-impact {
+  background: #14211c;
+  border-color: #2c4a40;
+}
+
+html[data-theme="dark"] .metabolism-impact-head h4,
+html[data-theme="dark"] .metabolism-impact-head > span {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-impact-row {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-impact-row.is-altered {
+  border-top-color: #4a3c22;
+}
+
+html[data-theme="dark"] .metabolism-impact-flag {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .metabolism-impact-gene {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .metabolism-impact-variant {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-impact-text {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .metabolism-impact-genotype {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .metabolism-impact-genotype > span:first-child,
+html[data-theme="dark"] .metabolism-impact-note {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .metabolism-details {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-details-body h4 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .medication-claims li {
+  background: #0f1815;
+  border-color: #22302b;
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .medication-claims li.claim-missing {
+  background: #221d13;
+  border-color: #3a3220;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .medication-claims li.claim-source {
+  background: #121c19;
+}
+
+html[data-theme="dark"] .claim-meta {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .claim-meta b {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .claim-meta a,
+html[data-theme="dark"] .claim-source a {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .claim-level {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-aliases {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-legacy {
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-card-foot {
+  border-top-color: #23312c;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-card-foot a {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .metabolism-card-foot a:hover {
+  background: #1b3029;
+}
+
+html[data-theme="dark"] .metabolism-empty {
+  background: #0f1815;
+  border-color: #2a3a34;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-empty strong {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-page {
+  background: #121c19;
+  border-color: #273830;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .metabolism-page:hover:not(:disabled) {
+  border-color: #35604f;
+  background: #16241f;
+}
+
+html[data-theme="dark"] #metabolismPageNumber {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .metabolism-coverage {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-coverage p,
+html[data-theme="dark"] .metabolism-note {
+  color: #a0b2ab;
+}
+
+/* Origins tab */
+html[data-theme="dark"] .origins-card {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 5px 18px #0006;
+}
+
+html[data-theme="dark"] .origins-method {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-map {
+  background: #0e1613;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .origins-map-grid path {
+  stroke: #1d2925;
+}
+
+html[data-theme="dark"] .origins-map-land path {
+  fill: #22302b;
+  stroke: #2c3c36;
+}
+
+html[data-theme="dark"] .origins-map-label {
+  fill: #dfe9e4;
+  stroke: #0e1613;
+}
+
+html[data-theme="dark"] .origins-map-label.is-zero {
+  fill: #93a59e;
+}
+
+html[data-theme="dark"] .origins-map-caption {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-region-head {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .origins-percent {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-track {
+  background: #1b2925;
+}
+
+html[data-theme="dark"] .origins-ci {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-nearest {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .origins-nearest-item {
+  background: #0f1815;
+  border-color: #22302b;
+}
+
+html[data-theme="dark"] .origins-nearest-item.is-top {
+  border-color: #35604f;
+  background: #16241f;
+}
+
+html[data-theme="dark"] .origins-nearest-item strong,
+html[data-theme="dark"] .origins-nearest-item em {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-nearest-item span {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-nearest-scale,
+html[data-theme="dark"] .origins-nearest-label small {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-nearest-score {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-nearest-meter {
+  background: #22302b;
+}
+
+html[data-theme="dark"] .origins-flag {
+  box-shadow: 0 0 0 1px #2a3b34;
+}
+
+html[data-theme="dark"] .origins-flag-empty {
+  background: #22302b;
+}
+
+html[data-theme="dark"] .origins-components,
+html[data-theme="dark"] .origins-stability {
+  background: #14211c;
+  border-color: #243830;
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .origins-components strong {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-stability {
+  background: #0f1815;
+}
+
+html[data-theme="dark"] .origins-nearest-stability,
+html[data-theme="dark"] .origins-nearest-note,
+html[data-theme="dark"] .origins-caveat,
+html[data-theme="dark"] .origins-unavailable p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-details {
+  background: #121c19;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .origins-details summary {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-details summary::after {
+  border-color: #8fc4b2;
+}
+
+html[data-theme="dark"] .origins-details-body {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .origins-source-line {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-source-line a,
+html[data-theme="dark"] .origins-table a {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .origins-source-note {
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .origins-table-wrap {
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .origins-table caption {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-table th,
+html[data-theme="dark"] .origins-table td {
+  border-bottom-color: #23312c;
+}
+
+html[data-theme="dark"] .origins-table thead th {
+  background: #16221e;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-table tbody th {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-table .origins-genotype {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .origins-table td:last-child {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-row-used td:last-child {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .origins-row-palindromic td:last-child,
+html[data-theme="dark"] .origins-row-unmapped td:last-child {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .origins-row-missing {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .origins-row-missing th {
+  color: #a0b2ab !important;
+}
+
+html[data-theme="dark"] .origins-footnote {
+  color: #93a59e;
+}
+
+/* Food tab */
+html[data-theme="dark"] .rail-food {
+  color: #7fa195;
+}
+
+html[data-theme="dark"] .rail-food:hover {
+  color: #c8e8dc;
+  background: #16251f;
+  border-color: #233a32;
+}
+
+html[data-theme="dark"] .rail-food.active {
+  color: #c8e8dc;
+  background: #1b3029;
+  border-color: #2a463c;
+}
+
+html[data-theme="dark"] .food-header p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-hero {
+  background: linear-gradient(135deg, #1a3a31 0%, #234a3f 58%, #2c5b4d 100%);
+  box-shadow: 0 16px 40px #0008;
+}
+
+html[data-theme="dark"] .food-hero-action {
+  background: #eaf3ef;
+  color: #1d3a32;
+}
+
+html[data-theme="dark"] .food-hero-action:hover {
+  background: #fff;
+}
+
+html[data-theme="dark"] .food-explorer {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 6px 24px #0006;
+}
+
+html[data-theme="dark"] .food-explorer-head h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .food-count {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-search {
+  background: #0f1714;
+  border-color: #273830;
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .food-search:focus-within {
+  border-color: #4f8375;
+  box-shadow: 0 0 0 3px #1d332b;
+}
+
+html[data-theme="dark"] .food-search input {
+  color: #e5efe9;
+}
+
+html[data-theme="dark"] .food-search input::placeholder {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .food-reset {
+  background: #121c19;
+  border-color: #273830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-reset:hover {
+  border-color: #4f8375;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-tabs {
+  background: #0f1714;
+}
+
+html[data-theme="dark"] .food-tab {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-tab b {
+  background: #1b2925;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-tab:hover {
+  background: #18251f;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-tab.active {
+  background: #1b3029;
+  color: #e2f1ea;
+  box-shadow: 0 1px 4px #0007;
+}
+
+html[data-theme="dark"] .food-tab.active b {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-switch {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-switch-track {
+  background: #23312c;
+}
+
+html[data-theme="dark"] .food-switch-track::after {
+  background: #c3d4cd;
+  box-shadow: 0 1px 2px #0009;
+}
+
+html[data-theme="dark"] .food-switch input:checked + .food-switch-track {
+  background: #4f8375;
+}
+
+html[data-theme="dark"] .food-switch:has(input:disabled) {
+  color: #7b8d86;
+}
+
+html[data-theme="dark"] .food-legend {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .food-legend > summary,
+html[data-theme="dark"] .food-details > summary {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-legend > summary::after,
+html[data-theme="dark"] .food-details > summary::after {
+  border-color: #8fc4b2;
+}
+
+html[data-theme="dark"] .food-legend-body li p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-legend-body > p {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .food-card {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 4px 14px #0006;
+}
+
+html[data-theme="dark"] .food-card.has-personal-data {
+  border-color: #35604f;
+  box-shadow: 0 8px 22px #0007;
+}
+
+html[data-theme="dark"] .food-mark {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-card.has-personal-data .food-mark {
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+
+html[data-theme="dark"] .food-mark.taste {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .food-mark.digestion {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-mark.nutrients {
+  background: #1f2d1b;
+  color: #b6d39f;
+}
+
+html[data-theme="dark"] .food-mark.appetite {
+  background: #182633;
+  color: #93b6d6;
+}
+
+html[data-theme="dark"] .food-mark.drinks {
+  background: #2a1e1e;
+  color: #d6a3a3;
+}
+
+html[data-theme="dark"] .food-mark.allergy {
+  background: #261f31;
+  color: #b9a6d6;
+}
+
+html[data-theme="dark"] .food-category {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .food-card h3 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .food-evidence {
+  background: #17231f;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-evidence.strong {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-evidence.moderate {
+  background: #182633;
+  color: #93b6d6;
+}
+
+html[data-theme="dark"] .food-evidence.limited {
+  background: #2a2418;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .food-signal {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-signal strong {
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-signal.has-data span {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-summary {
+  border-left-color: #35604f;
+  background: #15231e;
+  color: #a9bbb4;
+}
+
+html[data-theme="dark"] .food-gene-chip {
+  background: #121c19;
+  border-color: #273830;
+  color: #dbe9e2;
+}
+
+html[data-theme="dark"] .food-gene-chip.has-data {
+  border-color: #35604f;
+  background: #1b3029;
+}
+
+html[data-theme="dark"] .food-gene-chip b {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-details {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .food-detail {
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .food-details-body h4 {
+  color: #e7f0eb;
+}
+
+html[data-theme="dark"] .food-gene {
+  background: #0f1815;
+  border-color: #22302b;
+}
+
+html[data-theme="dark"] .food-gene.has-data {
+  border-color: #2c4a40;
+  background: #14211c;
+}
+
+html[data-theme="dark"] .food-gene-symbol {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .food-gene-role,
+html[data-theme="dark"] .food-gene-note {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-gene-count {
+  background: #234338;
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .food-gene-none {
+  background: #1b2925;
+  color: #93a59e;
+}
+
+html[data-theme="dark"] .food-variant {
+  background: #121c19;
+  border-color: #273830;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-variant.notable {
+  border-color: #35604f;
+  background: #16241f;
+}
+
+html[data-theme="dark"] .food-variant.high {
+  border-color: #5a4a2a;
+  background: #221d12;
+}
+
+html[data-theme="dark"] .food-variant.bad {
+  border-color: #4a302a;
+}
+
+html[data-theme="dark"] .food-variant-rsid {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-variant-genotype {
+  color: #e2f1ea;
+}
+
+html[data-theme="dark"] .food-variant-match {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .food-variant-mag {
+  background: #1b2925;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-variant.high .food-variant-mag {
+  background: #3a2f1a;
+  color: #e6c98b;
+}
+
+html[data-theme="dark"] .food-variant-warning {
+  color: #e0b070;
+}
+
+html[data-theme="dark"] .food-more {
+  background: #1b2925;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-missing {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .food-caveat {
+  background: #221d13;
+  border-color: #3a3220;
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .food-caveat b {
+  color: #e6c98b;
+}
+
+html[data-theme="dark"] .food-related {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-related:hover {
+  background: #234338;
+}
+
+html[data-theme="dark"] .food-sources {
+  border-top-color: #23312c;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-sources a {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .food-sources a:hover {
+  background: #1b3029;
+}
+
+html[data-theme="dark"] .food-empty {
+  background: #0f1815;
+  border-color: #2a3a34;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-empty strong {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-loading strong,
+html[data-theme="dark"] .food-error strong {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-loading p,
+html[data-theme="dark"] .food-error p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-retry {
+  background: #121c19;
+  border-color: #273830;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .food-retry:hover {
+  border-color: #4f8375;
+  background: #16241f;
+}
+
+html[data-theme="dark"] .food-note {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .food-note-sub {
+  color: #8fa19a;
+}
+
+/* Printing always uses the light palette. */
+@media print {
+  html[data-theme="dark"] {
+    color-scheme: light;
+    background: #fff;
+  }
+
+  html[data-theme="dark"] body {
+    background: #fff;
+    color: #202b2a;
+  }
+
+  html[data-theme="dark"] .finding,
+  html[data-theme="dark"] .stat-card,
+  html[data-theme="dark"] .stat-card.stat-dark {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .finding-title,
+  html[data-theme="dark"] .stat-value,
+  html[data-theme="dark"] .stat-label,
+  html[data-theme="dark"] .stat-foot,
+  html[data-theme="dark"] .stat-value span,
+  html[data-theme="dark"] .stat-dark .stat-value,
+  html[data-theme="dark"] .stat-dark .stat-value span,
+  html[data-theme="dark"] .stat-dark .stat-label,
+  html[data-theme="dark"] .stat-dark .stat-foot,
+  html[data-theme="dark"] .finding-sub,
+  html[data-theme="dark"] .geno,
+  html[data-theme="dark"] .mag,
+  html[data-theme="dark"] .list-footer,
+  html[data-theme="dark"] .section-heading h2 {
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .food-hero {
+    background: #fff !important;
+    box-shadow: none !important;
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .food-hero :is(.eyebrow, h2, p, strong, span) {
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .food-explorer,
+  html[data-theme="dark"] .food-card,
+  html[data-theme="dark"] .food-gene,
+  html[data-theme="dark"] .food-caveat,
+  html[data-theme="dark"] .food-empty {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .food-card h3,
+  html[data-theme="dark"] .food-gene-symbol,
+  html[data-theme="dark"] .food-category,
+  html[data-theme="dark"] .food-summary,
+  html[data-theme="dark"] .food-detail,
+  html[data-theme="dark"] .food-gene-role,
+  html[data-theme="dark"] .food-gene-note,
+  html[data-theme="dark"] .food-sources,
+  html[data-theme="dark"] .food-note {
+    color: #202b2a !important;
+  }
+}

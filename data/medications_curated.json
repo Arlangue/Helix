@@ -1,0 +1,861 @@
+{
+  "claims": {
+    "acetaminophen": [
+      {
+        "en": "Laboratory data show that UGT1A6 can glucuronidate acetaminophen.",
+        "fr": "Des données de laboratoire montrent qu’UGT1A6 peut glucuronider le paracétamol.",
+        "gene": "UGT1A6",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/11714888/",
+        "type": "research"
+      },
+      {
+        "en": "Laboratory data show that UGT1A9 can glucuronidate acetaminophen.",
+        "fr": "Des données de laboratoire montrent qu’UGT1A9 peut glucuronider le paracétamol.",
+        "gene": "UGT1A9",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/11714888/",
+        "type": "research"
+      },
+      {
+        "en": "Most metabolism occurs through glucuronidation and sulfation. CYP2E1 is the principal enzyme in a separate oxidative route that forms NAPQI.",
+        "fr": "Le métabolisme se fait surtout par glucuronidation et sulfoconjugaison. CYP2E1 est la principale enzyme d’une autre voie, qui forme le NAPQI par oxydation.",
+        "gene": "CYP2E1",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+        "type": "metabolism"
+      }
+    ],
+    "allopurinol": [
+      {
+        "en": "Allopurinol forms the active metabolite oxypurinol. Both compounds are eliminated by the kidneys.",
+        "fr": "L’allopurinol forme un métabolite actif, l’oxypurinol. Les deux composés sont éliminés par les reins.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005048dd-844f-468c-bf56-1a09727e3477",
+        "type": "metabolism"
+      }
+    ],
+    "amlodipine": [
+      {
+        "en": "Most oral amlodipine is converted in the liver to inactive metabolites. Urine contains both metabolites and some unchanged drug.",
+        "fr": "Après administration orale, la majeure partie de l’amlodipine est transformée dans le foie en métabolites inactifs. Les urines contiennent des métabolites et une fraction du médicament inchangé.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00a037f6-b17f-4d21-9a9a-0e682f68d483",
+        "type": "metabolism"
+      }
+    ],
+    "apixaban": [
+      {
+        "en": "CYP3A4 contributes most to apixaban metabolism. O-demethylation and hydroxylation are major transformations, with smaller contributions from several other CYP enzymes.",
+        "fr": "CYP3A4 contribue principalement au métabolisme de l’apixaban. L’O-déméthylation et l’hydroxylation sont des transformations majeures. Plusieurs autres CYP contribuent dans une moindre mesure.",
+        "gene": "CYP3A4",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=095a08ac-cf0e-497e-a682-ddef38d6b29c",
+        "type": "metabolism"
+      }
+    ],
+    "bisoprolol": [
+      {
+        "en": "Renal excretion accounts for both unchanged bisoprolol and inactive metabolites formed in the liver.",
+        "fr": "Le rein élimine le bisoprolol inchangé et les métabolites inactifs formés dans le foie.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66428496/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "cetirizine": [
+      {
+        "en": "A human mass-balance study found that much of a dose reached the urine, with about half of total administered radioactivity recovered as unchanged drug.",
+        "fr": "Une étude de bilan de masse chez l’humain a montré une élimination principalement urinaire, avec environ la moitié de la radioactivité administrée récupérée sous forme de médicament inchangé.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05324e41-ee3f-0e4b-e063-6294a90a102c",
+        "type": "metabolism"
+      }
+    ],
+    "clopidogrel": [
+      {
+        "en": "Clopidogrel is a prodrug. CYP2C19 contributes to formation of its active thiol metabolite.",
+        "fr": "Le clopidogrel est une prodrogue. CYP2C19 contribue à la formation de son métabolite thiol actif.",
+        "gene": "CYP2C19",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de8b0b67-eb25-4684-83b5-7ad785314227",
+        "type": "metabolism"
+      },
+      {
+        "en": "Intermediate and poor metabolizer phenotypes are associated with lower active-metabolite exposure and reduced antiplatelet response.",
+        "fr": "Les phénotypes métaboliseurs intermédiaires et lents sont associés à une exposition plus faible au métabolite actif et à une réponse antiplaquettaire réduite.",
+        "gene": "CYP2C19",
+        "source": "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+        "type": "regulator"
+      }
+    ],
+    "desloratadine": [
+      {
+        "en": "Desloratadine forms active 3-hydroxydesloratadine, which then undergoes glucuronidation.",
+        "fr": "La desloratadine forme la 3-hydroxydesloratadine active, ensuite glucuronidée.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fe374d0-c14b-4102-b568-eb79165fc7ef",
+        "type": "metabolism"
+      }
+    ],
+    "diosmectite": [
+      {
+        "en": "Diosmectite stays in the gastrointestinal lumen, with no absorption or metabolism described in the French product information.",
+        "fr": "La diosmectite reste dans la lumière digestive. Le résumé français indique une absence d’absorption et de métabolisme.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66221405/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "empagliflozin": [
+      {
+        "en": "Glucuronide conjugates are the most abundant metabolites reported in the product label. Each represents a small fraction of total circulating drug-related material.",
+        "fr": "Les glucuronides sont les métabolites les plus abondants signalés dans la notice. Chacun représente une faible fraction des composés circulants issus du médicament.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1782b947-4a72-4feb-a488-1469d9af82bd",
+        "type": "metabolism"
+      }
+    ],
+    "escitalopram": [
+      {
+        "en": "CYP2C19 accounts for most demethylation of escitalopram. The French product information describes higher escitalopram exposure in CYP2C19 poor metabolizers.",
+        "fr": "CYP2C19 assure l’essentiel de la déméthylation de l’escitalopram. Le résumé français décrit une exposition accrue chez les métaboliseurs lents CYP2C19.",
+        "gene": "CYP2C19",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60068002/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "famotidine": [
+      {
+        "en": "Famotidine undergoes little first-pass metabolism. The kidney clears much of the drug, and an S-oxide metabolite has been identified in humans.",
+        "fr": "La famotidine subit peu de métabolisme de premier passage. Le rein élimine une grande partie du médicament, et un métabolite S-oxyde a été identifié chez l’humain.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=002875d2-8c30-2d2e-e063-6294a90ae01e",
+        "type": "metabolism"
+      }
+    ],
+    "furosemide": [
+      {
+        "en": "Glucuronide formation is a major transformation. The label reports more urinary drug excretion after intravenous administration than after oral administration.",
+        "fr": "La glucuronidation est une transformation majeure. La notice rapporte une excrétion urinaire du médicament plus importante après administration intraveineuse qu’après administration orale.",
+        "route": [
+          "INTRAMUSCULAR",
+          "INTRAVENOUS"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08a44bdd-028d-41af-9d4e-70971b0bcc4e",
+        "type": "metabolism"
+      }
+    ],
+    "hydrochlorothiazide": [
+      {
+        "en": "Most urinary recovery after oral hydrochlorothiazide consists of the unchanged drug.",
+        "fr": "Après administration orale, la majeure partie de l’hydrochlorothiazide retrouvé dans les urines est sous forme inchangée.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66058837/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "insulin glargine": [
+      {
+        "en": "After subcutaneous injection, cleavage of the beta chain forms the active metabolites M1 and M2.",
+        "fr": "Après injection sous-cutanée, le clivage de la chaîne bêta forme les métabolites actifs M1 et M2.",
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae",
+        "type": "metabolism"
+      }
+    ],
+    "ketamine": [
+      {
+        "en": "In vitro research implicates CYP2B6 in conversion of ketamine to norketamine.",
+        "fr": "La recherche in vitro implique CYP2B6 dans la transformation de la kétamine en norkétamine.",
+        "gene": "CYP2B6",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20609441/",
+        "type": "research"
+      }
+    ],
+    "ketoprofen": [
+      {
+        "en": "Glucuronidation is the predominant pathway, with a smaller contribution from hydroxylation. Urine contains mostly conjugated ketoprofen.",
+        "fr": "La glucuroconjugaison est la voie prédominante, avec une contribution moindre de l’hydroxylation. Le kétoprofène urinaire est principalement sous forme conjuguée.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60870244/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "lamotrigine": [
+      {
+        "en": "Glucuronidation is the main metabolic route. The predominant metabolite is an inactive N-glucuronide, and urine accounts for most recovery in a mass-balance study.",
+        "fr": "La glucuronidation est la voie métabolique principale. Le métabolite prédominant est un N-glucuronide inactif, et une étude de bilan de masse indique une élimination essentiellement urinaire.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003663e5-c0c7-4fc1-a64d-313f2a5b10d2",
+        "type": "metabolism"
+      }
+    ],
+    "latanoprost": [
+      {
+        "en": "The cornea hydrolyzes the isopropyl ester prodrug to active latanoprost acid.",
+        "fr": "La cornée hydrolyse la prodrogue de type ester isopropylique en acide de latanoprost actif.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67303969/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "levothyroxine": [
+      {
+        "en": "Deiodination converts T4 to T3 and other iodothyronines. This occurs in the liver and also in other tissues, including the kidney.",
+        "fr": "La désiodation convertit la T4 en T3 et en d’autres iodothyronines. Elle a lieu dans le foie et dans d’autres tissus, dont le rein.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=008de8fd-150f-4022-8ccb-c8bfa94875c7",
+        "type": "metabolism"
+      }
+    ],
+    "lisinopril": [
+      {
+        "en": "Lisinopril undergoes no metabolism. It is cleared unchanged in the urine.",
+        "fr": "Le lisinopril ne subit aucun métabolisme. Il est éliminé inchangé dans les urines.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021831ab-dfeb-40fc-aede-4aa1fbb8d918",
+        "type": "metabolism"
+      }
+    ],
+    "losartan": [
+      {
+        "en": "Losartan is converted in part to an active carboxylic acid metabolite. In vivo interaction data implicate CYP2C9 as the principal enzyme for this conversion.",
+        "fr": "Le losartan est en partie converti en un métabolite actif à fonction acide carboxylique. Les données d’interaction in vivo indiquent que CYP2C9 intervient principalement dans cette conversion.",
+        "gene": "CYP2C9",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9949448f-c3b9-44ee-94ed-c1aca8c90f39",
+        "type": "metabolism"
+      }
+    ],
+    "metformin": [
+      {
+        "en": "Metformin is eliminated unchanged in urine, largely by renal tubular secretion. Human studies identified no metabolites.",
+        "fr": "La metformine est éliminée inchangée dans les urines, principalement par sécrétion tubulaire rénale. Les études chez l’humain n’ont identifié aucun métabolite.",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=911fd451-8eb5-df72-e053-2995a90a676a",
+        "type": "metabolism"
+      },
+      {
+        "en": "OCT2 participates in uptake of metformin into renal tubular cells.",
+        "fr": "OCT2 participe à la captation de la metformine par les cellules tubulaires rénales.",
+        "gene": "SLC22A2",
+        "source": "https://www.clinpgx.org/pathway/PA165948259/overview",
+        "type": "transport"
+      },
+      {
+        "en": "MATE1 participates in renal secretion of metformin.",
+        "fr": "MATE1 participe à la sécrétion rénale de la metformine.",
+        "gene": "SLC47A1",
+        "source": "https://www.clinpgx.org/pathway/PA165948259/overview",
+        "type": "transport"
+      }
+    ],
+    "methylphenidate": [
+      {
+        "en": "Reduced-function CES1 variants have been studied for changes in methylphenidate exposure.",
+        "fr": "Des variants de CES1 à fonction réduite ont été étudiés pour leurs effets sur l’exposition au méthylphénidate.",
+        "gene": "CES1",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/19022936/",
+        "type": "research"
+      }
+    ],
+    "oxazepam": [
+      {
+        "en": "Hepatic metabolism accounts for most oxazepam clearance. Very little unchanged oxazepam reaches the urine.",
+        "fr": "Le métabolisme hépatique explique la majeure partie de l’élimination de l’oxazépam. Très peu d’oxazépam inchangé est retrouvé dans les urines.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68269975/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "phloroglucinol": [
+      {
+        "en": "Phloroglucinol undergoes hepatic glucuronidation. Glucuronides are excreted in urine, and bile carries both free and conjugated drug.",
+        "fr": "Le phloroglucinol subit une glucuroconjugaison hépatique. Les glucuronides sont éliminés dans les urines, tandis que la bile contient des formes libres et conjuguées.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62944693/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "prednisone": [
+      {
+        "en": "Prednisone is converted to active prednisolone. Further metabolism of prednisolone occurs mainly in the liver, and its sulfate and glucuronide conjugates are excreted in urine.",
+        "fr": "La prednisone est convertie en prednisolone active. La prednisolone est ensuite métabolisée surtout dans le foie, puis ses sulfoconjugués et glucuronides sont éliminés dans les urines.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a",
+        "type": "metabolism"
+      }
+    ],
+    "racecadotril": [
+      {
+        "en": "Hydrolysis activates racecadotril to thiorphan, which then forms several inactive metabolites.",
+        "fr": "L’hydrolyse active le racécadotril en thiorphan, ensuite transformé en plusieurs métabolites inactifs.",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65348773/extrait",
+        "type": "metabolism"
+      }
+    ],
+    "ramipril": [
+      {
+        "en": "Ramipril is converted to the active ACE inhibitor ramiprilat, alongside inactive metabolites and conjugates.",
+        "fr": "Le ramipril est converti en ramiprilate, inhibiteur actif de l’enzyme de conversion de l’angiotensine, ainsi qu’en métabolites et conjugués inactifs.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01da05d8-e72e-4208-bf92-a5cd929f15ab",
+        "type": "metabolism"
+      }
+    ],
+    "rosuvastatin": [
+      {
+        "en": "Most rosuvastatin remains unchanged. CYP2C9 forms its principal metabolite, N-desmethyl rosuvastatin.",
+        "fr": "La rosuvastatine reste majoritairement inchangée. CYP2C9 forme son principal métabolite, la N-desméthylrosuvastatine.",
+        "gene": "CYP2C9",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02797697-300a-43db-92cf-9b78f08626be",
+        "type": "metabolism"
+      }
+    ],
+    "semaglutide": [
+      {
+        "en": "The oral product label describes proteolytic cleavage of the peptide and beta-oxidation of the fatty-acid side chain. Drug-related material is recovered in urine and feces.",
+        "fr": "La notice de la forme orale décrit une coupure protéolytique du peptide et une bêta-oxydation de sa chaîne d’acide gras. Le médicament et ses produits de dégradation sont retrouvés dans les urines et les selles.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+        "type": "metabolism"
+      }
+    ],
+    "spironolactone": [
+      {
+        "en": "Spironolactone is transformed rapidly and extensively into several metabolites, including canrenone and sulfur-containing metabolites.",
+        "fr": "La spironolactone est rapidement et largement transformée en plusieurs métabolites, dont la canrénone et des métabolites contenant du soufre.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08738ad4-1607-4d55-af71-6790477353bd",
+        "type": "metabolism"
+      }
+    ],
+    "tirzepatide": [
+      {
+        "en": "Tirzepatide undergoes peptide cleavage, beta-oxidation of its fatty-acid side chain and amide hydrolysis. Its metabolites leave in urine and feces.",
+        "fr": "Le tirzépatide subit un clivage peptidique, une bêta-oxydation de sa chaîne d’acide gras et une hydrolyse des amides. Ses métabolites sont éliminés dans les urines et les selles.",
+        "route": [
+          "SUBCUTANEOUS"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964",
+        "type": "metabolism"
+      }
+    ],
+    "venlafaxine": [
+      {
+        "en": "The liver converts venlafaxine to its major active metabolite, O-desmethylvenlafaxine. Urine contains parent drug, metabolites and their conjugates.",
+        "fr": "Le foie transforme la venlafaxine en son principal métabolite actif, l’O-desméthylvenlafaxine. Les urines contiennent la molécule mère, des métabolites et leurs conjugués.",
+        "route": [
+          "ORAL"
+        ],
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=017a84aa-0e1f-f560-e063-6294a90a9069",
+        "type": "metabolism"
+      }
+    ],
+    "warfarin": [
+      {
+        "en": "CYP2C9 is the primary enzyme for metabolism of S-warfarin. R-warfarin follows several pathways, including CYP3A4.",
+        "fr": "CYP2C9 est la principale enzyme du métabolisme de la S-warfarine. La R-warfarine emprunte plusieurs voies, dont celle de CYP3A4.",
+        "gene": "CYP2C9",
+        "source": "https://www.clinpgx.org/pathway/PA145011113",
+        "type": "metabolism"
+      },
+      {
+        "en": "VKORC1 encodes warfarin’s target. The −1639G>A variant is associated with altered warfarin sensitivity.",
+        "fr": "VKORC1 code la cible de la warfarine. Le variant −1639G>A est associé à une sensibilité différente à la warfarine.",
+        "gene": "VKORC1",
+        "source": "https://www.fda.gov/medical-devices/precision-medicine/table-pharmacogenetic-associations",
+        "type": "regulator"
+      }
+    ],
+    "zopiclone": [
+      {
+        "en": "Hepatic metabolism accounts for most of the clearance of zopiclone. CYP3A4 participates in its transformation.",
+        "fr": "Le métabolisme hépatique explique la majeure partie de l’élimination de la zopiclone. CYP3A4 participe à sa transformation.",
+        "gene": "CYP3A4",
+        "source": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60642949/extrait",
+        "type": "metabolism"
+      }
+    ]
+  },
+  "frNames": {
+    "acetate de flecainide": "flecainide",
+    "acetylcysteine": "acetylcysteine",
+    "acetylsalicylate de dl lysine": "aspirin",
+    "acide acetylsalicylique": "aspirin",
+    "acide alendronique": "alendronate",
+    "acide ascorbique": "ascorbic acid",
+    "acide borique": "boric acid",
+    "acide clavulanique": "clavulanate",
+    "acide folique": "folic acid",
+    "acide fusidique": "fusidic acid",
+    "acide risedronique": "risedronate",
+    "acide salicylique": "salicylic acid",
+    "acide tranexamique": "tranexamic acid",
+    "acide valproique": "valproic acid",
+    "acide zoledronique": "zoledronic acid",
+    "adrenaline": "epinephrine",
+    "alginate de sodium": "sodium alginate",
+    "amoxicilline": "amoxicillin",
+    "amoxicilline trihydratee": "amoxicillin",
+    "atorvastatine calcique": "atorvastatin",
+    "atorvastatine calcique trihydratee": "atorvastatin",
+    "besilate d amlodipine": "amlodipine",
+    "bicarbonate de sodium": "sodium bicarbonate",
+    "bromure d ipratropium monohydrate": "ipratropium",
+    "cafeine": "caffeine",
+    "calcium carbonate de": "calcium carbonate",
+    "carbonate de calcium": "calcium carbonate",
+    "cefalexine": "cephalexin",
+    "charbon active": "activated charcoal",
+    "chlorhydrate de metformine": "metformin",
+    "chlorhydrate de sitagliptine monohydrate": "sitagliptin",
+    "chlorhydrate de valaciclovir": "valacyclovir",
+    "chlorure de potassium": "potassium chloride",
+    "chlorure de sodium": "sodium chloride",
+    "cholecalciferol": "cholecalciferol",
+    "clavulanate de potassium": "clavulanate",
+    "codeine phosphate de": "codeine",
+    "codeine phosphate de hemihydrate": "codeine",
+    "complexe sodique sacubitril valsartan hemipentahydrate": "sacubitril / valsartan",
+    "concentrat de cholecalciferol forme pulverulente": "cholecalciferol",
+    "dichlorhydrate de cetirizine": "cetirizine",
+    "dichlorhydrate de levocetirizine": "levocetirizine",
+    "diclofenac de diethylamine": "diclofenac",
+    "dihydrogene phosphate de sitagliptine monohydrate": "sitagliptin",
+    "diosmectite": "diosmectite",
+    "dipropionate de beclometasone": "beclomethasone dipropionate",
+    "dipropionate de beclometasone anhydre": "beclomethasone dipropionate",
+    "divalproate de sodium": "divalproex sodium",
+    "dl lysine acetylsalicylate de": "aspirin",
+    "enoxaparine sodique": "enoxaparin",
+    "epolamine de diclofenac": "diclofenac",
+    "escitalopram oxalate d": "escitalopram",
+    "esomeprazole magnesique dihydrate": "esomeprazole",
+    "ethinylestradiol": "ethinyl estradiol",
+    "ferreux sulfate desseche": "ferrous sulfate",
+    "fosfomycine trometamol": "fosfomycin",
+    "furoate de fluticasone": "fluticasone furoate",
+    "fusidate de sodium": "fusidic acid",
+    "glibenclamide": "glyburide",
+    "glucose monohydrate": "dextrose",
+    "hyaluronate de sodium": "sodium hyaluronate",
+    "hydrogenocarbonate de sodium": "sodium bicarbonate",
+    "hydrogenosulfate de clopidogrel": "clopidogrel",
+    "hydroxyde d aluminium": "aluminum hydroxide",
+    "hydroxyde de magnesium": "magnesium hydroxide",
+    "insuline asparte": "insulin aspart",
+    "insuline glargine": "insulin glargine",
+    "insuline lispro": "insulin lispro",
+    "insuline lispro recombinante": "insulin lispro",
+    "ipratropium bromure d monohydrate": "ipratropium",
+    "isoprenaline": "isoproterenol",
+    "lactulose": "lactulose",
+    "lactulose liquide": "lactulose",
+    "levocetirizine dichlorhydrate de": "levocetirizine",
+    "levothyroxine sodique": "levothyroxine",
+    "levothyroxine sodique hydratee": "levothyroxine",
+    "liraglutide": "liraglutide",
+    "macrogol 3350": "polyethylene glycol 3350",
+    "macrogol 4000": "polyethylene glycol 4000",
+    "mesalazine": "mesalamine",
+    "metasulfobenzoate sodique de prednisolone": "prednisolone",
+    "metformine chlorhydrate de": "metformin",
+    "nicardipine chlorhydrate de": "nicardipine",
+    "nitroglycerine": "nitroglycerin",
+    "noradrenaline": "norepinephrine",
+    "oxalate d escitalopram": "escitalopram",
+    "pantoprazole sodique sesquihydrate": "pantoprazole",
+    "paracetamol": "acetaminophen",
+    "pethidine": "meperidine",
+    "phenoxymethylpenicilline": "penicillin v",
+    "phloroglucinol dihydrate": "phloroglucinol",
+    "phloroglucinol hydrate": "phloroglucinol",
+    "phosphate de codeine hemihydrate": "codeine",
+    "poudre d opium": "opium",
+    "prednisolone metasulfobenzoate sodique de": "prednisolone",
+    "propionate de fluticasone": "fluticasone propionate",
+    "racecadotril": "racecadotril",
+    "rifampicine": "rifampin",
+    "salbutamol": "albuterol",
+    "solution de digluconate de chlorhexidine": "chlorhexidine",
+    "sulfamethoxazole": "sulfamethoxazole",
+    "sulfate de salbutamol": "albuterol",
+    "sulfate ferreux desseche": "ferrous sulfate",
+    "tamsulosine": "tamsulosin",
+    "tramadol chlorhydrate de": "tramadol",
+    "trifenatate de vilanterol": "vilanterol",
+    "trimethylphloroglucinol": "trimethylphloroglucinol",
+    "trinitrine": "nitroglycerin",
+    "valaciclovir": "valacyclovir",
+    "valproate de sodium": "valproic acid",
+    "vitamine a": "vitamin a",
+    "warfarine": "warfarin",
+    "xinafoate de salmeterol": "salmeterol"
+  },
+  "frPackages": {
+    "colchicine mys": [
+      "colchicine"
+    ],
+    "euthyrox": [
+      "levothyroxine"
+    ],
+    "furosemide rtp": [
+      "furosemide"
+    ],
+    "solumedrol": [
+      "methylprednisolone"
+    ],
+    "venlafaxine mdv": [
+      "venlafaxine"
+    ]
+  },
+  "names": {
+    "acetaminophen": {
+      "en": "Acetaminophen",
+      "fr": "Paracétamol"
+    },
+    "acetylcysteine": {
+      "en": "Acetylcysteine",
+      "fr": "Acétylcystéine"
+    },
+    "activated charcoal": {
+      "en": "Activated charcoal",
+      "fr": "Charbon activé"
+    },
+    "albuterol": {
+      "en": "Albuterol",
+      "fr": "Salbutamol"
+    },
+    "alendronate": {
+      "en": "Alendronate",
+      "fr": "Acide alendronique"
+    },
+    "aluminum hydroxide": {
+      "en": "Aluminum hydroxide",
+      "fr": "Hydroxyde d’aluminium"
+    },
+    "amitriptyline": {
+      "en": "Amitriptyline",
+      "fr": "Amitriptyline"
+    },
+    "amlodipine": {
+      "en": "Amlodipine",
+      "fr": "Amlodipine"
+    },
+    "amoxicillin": {
+      "en": "Amoxicillin",
+      "fr": "Amoxicilline"
+    },
+    "ascorbic acid": {
+      "en": "Ascorbic acid",
+      "fr": "Acide ascorbique"
+    },
+    "aspirin": {
+      "en": "Aspirin",
+      "fr": "Acide acétylsalicylique"
+    },
+    "atorvastatin": {
+      "en": "Atorvastatin",
+      "fr": "Atorvastatine"
+    },
+    "calcium carbonate": {
+      "en": "Calcium carbonate",
+      "fr": "Carbonate de calcium"
+    },
+    "cefuroxime": {
+      "en": "Cefuroxime",
+      "fr": "Céfuroxime"
+    },
+    "cephalexin": {
+      "en": "Cephalexin",
+      "fr": "Céfalexine"
+    },
+    "cholecalciferol": {
+      "en": "Cholecalciferol",
+      "fr": "Cholécalciférol"
+    },
+    "clavulanate": {
+      "en": "Clavulanate",
+      "fr": "Acide clavulanique"
+    },
+    "clopidogrel": {
+      "en": "Clopidogrel",
+      "fr": "Clopidogrel"
+    },
+    "diosmectite": {
+      "en": "Diosmectite",
+      "fr": "Diosmectite"
+    },
+    "divalproex sodium": {
+      "en": "Divalproex sodium",
+      "fr": "Divalproate de sodium"
+    },
+    "duloxetine": {
+      "en": "Duloxetine",
+      "fr": "Duloxétine"
+    },
+    "epinephrine": {
+      "en": "Epinephrine",
+      "fr": "Adrénaline"
+    },
+    "escitalopram": {
+      "en": "Escitalopram",
+      "fr": "Escitalopram"
+    },
+    "esomeprazole": {
+      "en": "Esomeprazole",
+      "fr": "Ésoméprazole"
+    },
+    "ethinyl estradiol": {
+      "en": "Ethinyl estradiol",
+      "fr": "Éthinylestradiol"
+    },
+    "fluorouracil": {
+      "en": "Fluorouracil",
+      "fr": "Fluorouracile"
+    },
+    "fluticasone furoate": {
+      "en": "Fluticasone furoate",
+      "fr": "Furoate de fluticasone"
+    },
+    "fluticasone propionate": {
+      "en": "Fluticasone propionate",
+      "fr": "Propionate de fluticasone"
+    },
+    "folic acid": {
+      "en": "Folic acid",
+      "fr": "Acide folique"
+    },
+    "glyburide": {
+      "en": "Glyburide",
+      "fr": "Glibenclamide"
+    },
+    "hydrochlorothiazide": {
+      "en": "Hydrochlorothiazide",
+      "fr": "Hydrochlorothiazide"
+    },
+    "insulin aspart": {
+      "en": "Insulin aspart",
+      "fr": "Insuline asparte"
+    },
+    "insulin glargine": {
+      "en": "Insulin glargine",
+      "fr": "Insuline glargine"
+    },
+    "insulin lispro": {
+      "en": "Insulin lispro",
+      "fr": "Insuline lispro"
+    },
+    "isoproterenol": {
+      "en": "Isoproterenol",
+      "fr": "Isoprénaline"
+    },
+    "lactulose": {
+      "en": "Lactulose",
+      "fr": "Lactulose"
+    },
+    "levonorgestrel": {
+      "en": "Levonorgestrel",
+      "fr": "Lévonorgestrel"
+    },
+    "levothyroxine": {
+      "en": "Levothyroxine",
+      "fr": "Lévothyroxine"
+    },
+    "losartan": {
+      "en": "Losartan",
+      "fr": "Losartan"
+    },
+    "magnesium hydroxide": {
+      "en": "Magnesium hydroxide",
+      "fr": "Hydroxyde de magnésium"
+    },
+    "meperidine": {
+      "en": "Meperidine",
+      "fr": "Péthidine"
+    },
+    "mesalamine": {
+      "en": "Mesalamine",
+      "fr": "Mésalazine"
+    },
+    "metformin": {
+      "en": "Metformin",
+      "fr": "Metformine"
+    },
+    "methylphenidate": {
+      "en": "Methylphenidate",
+      "fr": "Méthylphénidate"
+    },
+    "nitroglycerin": {
+      "en": "Nitroglycerin",
+      "fr": "Trinitrine"
+    },
+    "norepinephrine": {
+      "en": "Norepinephrine",
+      "fr": "Noradrénaline"
+    },
+    "omeprazole": {
+      "en": "Omeprazole",
+      "fr": "Oméprazole"
+    },
+    "pantoprazole": {
+      "en": "Pantoprazole",
+      "fr": "Pantoprazole"
+    },
+    "phloroglucinol": {
+      "en": "Phloroglucinol",
+      "fr": "Phloroglucinol"
+    },
+    "polyethylene glycol 3350": {
+      "en": "Polyethylene glycol 3350",
+      "fr": "Macrogol 3350"
+    },
+    "polyethylene glycol 4000": {
+      "en": "Polyethylene glycol 4000",
+      "fr": "Macrogol 4000"
+    },
+    "potassium chloride": {
+      "en": "Potassium chloride",
+      "fr": "Chlorure de potassium"
+    },
+    "racecadotril": {
+      "en": "Racecadotril",
+      "fr": "Racécadotril"
+    },
+    "rifampin": {
+      "en": "Rifampin",
+      "fr": "Rifampicine"
+    },
+    "risedronate": {
+      "en": "Risedronate",
+      "fr": "Acide risédronique"
+    },
+    "rosuvastatin": {
+      "en": "Rosuvastatin",
+      "fr": "Rosuvastatine"
+    },
+    "salicylic acid": {
+      "en": "Salicylic acid",
+      "fr": "Acide salicylique"
+    },
+    "semaglutide": {
+      "en": "Semaglutide",
+      "fr": "Sémaglutide"
+    },
+    "sertraline": {
+      "en": "Sertraline",
+      "fr": "Sertraline"
+    },
+    "sodium alginate": {
+      "en": "Sodium alginate",
+      "fr": "Alginate de sodium"
+    },
+    "sodium bicarbonate": {
+      "en": "Sodium bicarbonate",
+      "fr": "Bicarbonate de sodium"
+    },
+    "sodium chloride": {
+      "en": "Sodium chloride",
+      "fr": "Chlorure de sodium"
+    },
+    "sodium hyaluronate": {
+      "en": "Sodium hyaluronate",
+      "fr": "Hyaluronate de sodium"
+    },
+    "sulfamethoxazole": {
+      "en": "Sulfamethoxazole",
+      "fr": "Sulfaméthoxazole"
+    },
+    "tamsulosin": {
+      "en": "Tamsulosin",
+      "fr": "Tamsulosine"
+    },
+    "tirzepatide": {
+      "en": "Tirzepatide",
+      "fr": "Tirzépatide"
+    },
+    "tranexamic acid": {
+      "en": "Tranexamic acid",
+      "fr": "Acide tranexamique"
+    },
+    "trimethylphloroglucinol": {
+      "en": "Trimethylphloroglucinol",
+      "fr": "Triméthylphloroglucinol"
+    },
+    "valproic acid": {
+      "en": "Valproic acid",
+      "fr": "Acide valproïque"
+    },
+    "vitamin a": {
+      "en": "Vitamin A",
+      "fr": "Vitamine A"
+    },
+    "warfarin": {
+      "en": "Warfarin",
+      "fr": "Warfarine"
+    },
+    "zoledronic acid": {
+      "en": "Zoledronic acid",
+      "fr": "Acide zolédronique"
+    }
+  },
+  "otc": [
+    "acetaminophen",
+    "ibuprofen",
+    "aspirin",
+    "cetirizine",
+    "loratadine",
+    "fexofenadine",
+    "diphenhydramine",
+    "dextromethorphan",
+    "guaifenesin",
+    "loperamide",
+    "famotidine",
+    "omeprazole",
+    "naproxen"
+  ],
+  "preciseRxNormNames": [
+    "fluticasone furoate",
+    "fluticasone propionate"
+  ],
+  "usNames": {
+    "acetaminophen hydrocodone": [
+      "acetaminophen",
+      "hydrocodone"
+    ],
+    "acetaminophen oxycodone": [
+      "acetaminophen",
+      "oxycodone"
+    ],
+    "amoxicillin clavulanate": [
+      "amoxicillin",
+      "clavulanate"
+    ],
+    "sulfamethoxazole trimethoprim": [
+      "sulfamethoxazole",
+      "trimethoprim"
+    ]
+  }
+}

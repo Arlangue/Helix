@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <meta name="description" content="Helix is a local-only genome explorer that compares an imported DNA file with a local SNPedia snapshot without sending data to an AI service." />
+  <link rel="icon" href="data:," />
+  <title>Helix — Personal genome, thoughtfully explored</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="metabolism.css" />
+  <link rel="stylesheet" href="origins.css" />
+  <link rel="stylesheet" href="food.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="#" aria-label="Helix home"><span class="brand-mark">h</span></a>
+    <nav aria-label="Primary navigation">
+      <button class="rail-item active" id="navOverview" aria-label="Overview" title="Overview" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+      <a class="rail-item rail-metabolism" id="navMetabolism" href="#metabolisme" aria-label="Metabolism" aria-controls="metabolismView" title="Metabolism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5.2 8.6A3 3 0 0 0 7.4 21h9.2a3 3 0 0 0 2.6-4.4L14 8V3M7.4 16h9.2M9 12h6"/></svg></a>
+      <a class="rail-item rail-food" id="navFood" href="#alimentation" aria-label="Food" aria-controls="foodView" title="Food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2c-1.4-1.2-3.4-1.4-5-.2-2.3 1.8-2.2 6 .2 9.1 1.2 1.5 2.6 2.2 4.8 2.2s3.6-.7 4.8-2.2c2.4-3.1 2.5-7.3.2-9.1-1.6-1.2-3.6-1-5 .2Z"/><path d="M12 7.2c.1-1.9 1.4-3.4 3.2-3.9"/></svg></a>
+      <a class="rail-item rail-origins" id="navOrigins" href="#origines" aria-label="Origins" aria-controls="originsView" title="Origins"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.7 2.6 2.7 14.4 0 17M12 3.5c-2.7 2.6-2.7 14.4 0 17"/></svg></a>
+    </nav>
+    <div class="rail-bottom"><button class="rail-item" id="navSettings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.4 15 .1.1 1.2 1-.9 1.6-1.5-.6a8 8 0 0 1-1.8 1l-.2 1.6h-1.9l-.3-1.6a8 8 0 0 1-1.9-1l-1.5.6-.9-1.6 1.2-1a7 7 0 0 1 0-2l-1.2-1 .9-1.6 1.5.6a8 8 0 0 1 1.9-1l.3-1.6h1.9l.2 1.6a8 8 0 0 1 1.8 1l1.5-.6.9 1.6-1.2 1a7 7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg></button></div>
+  </aside>
+  <main class="app">
+    <header class="topbar"><div class="crumb"><span>Workspace</span><i>/</i><b>Overview</b></div><div class="top-actions"><div class="language-picker" role="group" aria-label="Language / Langue"><button type="button" data-language="en" aria-label="EN, English" aria-pressed="true"><svg class="language-flag" viewBox="0 0 19 12" aria-hidden="true" focusable="false"><rect width="19" height="12" fill="#fff"/><path fill="#c84040" d="M0 0h19v1.7H0zm0 3.4h19v1.7H0zm0 3.4h19v1.7H0zm0 3.4h19V12H0z"/><path fill="#31518a" d="M0 0h8v6H0z"/><g fill="#fff"><circle cx="1.3" cy="1.1" r=".35"/><circle cx="3" cy="1.1" r=".35"/><circle cx="4.7" cy="1.1" r=".35"/><circle cx="6.4" cy="1.1" r=".35"/><circle cx="2.15" cy="2.5" r=".35"/><circle cx="3.85" cy="2.5" r=".35"/><circle cx="5.55" cy="2.5" r=".35"/><circle cx="1.3" cy="4" r=".35"/><circle cx="3" cy="4" r=".35"/><circle cx="4.7" cy="4" r=".35"/><circle cx="6.4" cy="4" r=".35"/><circle cx="2.15" cy="5.2" r=".35"/><circle cx="3.85" cy="5.2" r=".35"/><circle cx="5.55" cy="5.2" r=".35"/></g></svg><span>EN</span></button><button type="button" data-language="fr" aria-label="FR, français" aria-pressed="false"><svg class="language-flag" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path fill="#263f86" d="M0 0h6v12H0z"/><path fill="#fff" d="M6 0h6v12H6z"/><path fill="#e44747" d="M12 0h6v12h-6z"/></svg><span>FR</span></button></div><span class="privacy"><span class="lock" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><rect x="3.25" y="7" width="9.5" height="7" rx="1.5"/><path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2"/></svg></span> Local</span><div class="notification-wrap"><button class="icon-btn" id="notificationsButton" type="button" aria-label="Notifications" aria-controls="notificationPopover" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><section class="notification-popover" id="notificationPopover" aria-labelledby="notificationTitle" hidden><h2 id="notificationTitle">Notifications</h2><p id="notificationMessage">No notifications yet.</p></section></div></div></header>
+    <div class="import-banner" id="importBanner" role="status" aria-live="polite" hidden>
+      <div class="import-banner-copy">
+        <b id="importBannerTitle">Importing your DNA file…</b>
+        <span class="import-banner-detail" id="importBannerDetail"></span>
+        <progress id="importBannerBar" max="100" value="0" aria-label="DNA file upload progress"></progress>
+      </div>
+      <button class="outline-btn" id="importBannerCancel" type="button">Cancel</button>
+    </div>
+    <div id="reportView">
+    <section class="intro"><div><div class="eyebrow"><span class="spark">✳</span> YOUR GENOME, IN CONTEXT</div><h1>A little more insight.<br><em>A lot more you.</em></h1><p class="lead">Aperçu de quelques correspondances du rapport. Objectif final : comparer tous les marqueurs du test ADN à SNPedia.</p></div><button class="upload" id="upload"><span class="upload-plus">＋</span><span><b>Open DNA file</b><small>Choose a raw DNA file to get started</small></span><span class="upload-key">Ctrl + O</span></button></section>
+    <div class="demo-note"><span class="demo-dot"></span> Aucun fichier chargé <span class="note-sep">·</span> Importe un fichier ADN pour lancer le croisement local complet</div>
+    <section class="stats" aria-label="Report summary"><article class="stat-card stat-dark"><div class="stat-label">GENETIC MARKERS</div><div class="stat-value">— <span>en attente du fichier</span></div><div class="stat-foot"><span class="sparkline">▂▃▃▅▄▆▅▇▆</span> Traitement local sur ce PC</div></article><article class="stat-card"><div class="stat-label">RESEARCH MATCHES</div><div class="stat-value">—</div><div class="stat-foot"><span class="tiny-dot teal"></span> Annotations SNPedia trouvées</div></article><article class="stat-card"><div class="stat-label">WORTH A CLOSER LOOK</div><div class="stat-value">—</div><div class="stat-foot"><span class="tiny-dot amber"></span> Magnitude ≥ 3</div></article><article class="stat-card"><div class="stat-label">REFERENCE LIBRARY</div><div class="stat-value">SNPedia <span class="ref-pill">LOCAL · 104K GÉNOTYPES</span></div><div class="stat-foot">Snapshot SNPedia du 20 mai 2026</div></article></section>
+    <section class="content-grid"><div class="findings-area"><div class="section-heading"><div><div class="eyebrow muted">YOUR REPORT</div><h2>Popular SNPedia findings</h2></div><button class="text-action" id="export">Print report <span>↗</span></button></div><div class="toolbar"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="search" placeholder="Search genes, rsIDs, or topics" aria-label="Search findings" /></label><div class="filters"><button class="filter active" data-filter="all" aria-pressed="true">All findings <span>0</span></button><button class="filter" data-filter="high" aria-pressed="false">Higher magnitude <span>0</span></button><button class="filter" data-filter="saved" aria-pressed="false">Saved <span>0</span></button></div><button class="sort" id="sort">Magnitude <span>⌄</span></button></div>
+      <label class="repute-filter"><input type="checkbox" id="hideNegative" /> Masquer les r&eacute;sultats d&eacute;favorables</label>
+      <div class="finding-list" id="findingList"></div><div class="list-footer" aria-live="polite">Les résultats apparaîtront ici après l’analyse locale <span>·</span> Reference snapshot May 2026</div></div>
+      <aside class="side-column"><section class="profile-card"><div class="profile-top"><div><div class="eyebrow muted">CURRENT FILE</div><h3>Aucun profil</h3></div></div><div class="file-name"><span class="file-icon">⌁</span><span><b>En attente</b><small>Aucune donnée ADN importée</small></span><span class="check" hidden>✓</span></div><div class="profile-divider"></div><div class="profile-meta"><span>File format</span><b>—</b><span>Marqueurs lus</span><b>—</b><span>Non rapprochés</span><b>—</b></div><button class="outline-btn" id="changeFile">Change sample</button></section>
+        <section class="aside-card"><div class="eyebrow muted">A NOTE ON RESEARCH</div><h3>Curiosity, with context.</h3><p>Genetic findings describe research associations. They are one small piece of a much bigger picture, not a diagnosis or medical advice.</p></section>
+        <section class="aside-card source-card"><div class="source-icon">S</div><div><b>Powered by SNPedia</b><p>Community-curated genetic research, with sources linked at every finding.</p></div></section>
+      </aside>
+    </section><footer>Made for curious minds <span>·</span> Your DNA stays yours</footer>
+    </div>
+    <section id="metabolismView" class="metabolism" hidden aria-labelledby="metabolismTitle">
+      <header class="metabolism-header">
+        <div class="eyebrow">YOUR METABOLISM</div>
+        <h1 id="metabolismTitle" tabindex="-1">Metabolism</h1>
+        <p>Explore how medicines, alcohol, nicotine, caffeine and other substances are processed, and which genes the local catalog associates with each one.</p>
+      </header>
+      <div id="metabolismProfile" class="metabolism-profile"></div>
+      <section class="metabolism-explorer" aria-labelledby="metabolismExplorerTitle">
+        <div class="metabolism-explorer-head">
+          <div>
+            <div class="eyebrow muted">SUBSTANCE CATALOG</div>
+            <h2 id="metabolismExplorerTitle">Explore substances</h2>
+          </div>
+          <p class="metabolism-count" id="metabolismStatus" role="status"></p>
+        </div>
+        <div class="metabolism-toolbar">
+          <label class="metabolism-search" for="metabolismSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+            <span class="visually-hidden">Search substances</span>
+            <input type="search" id="metabolismSearch" placeholder="Search a substance, medicine, brand or gene" autocomplete="off" />
+          </label>
+          <label class="metabolism-sort" for="metabolismSort">
+            <span>Sort</span>
+            <select id="metabolismSort">
+              <option value="relevance">Best match</option>
+              <option value="impact">Gene impact</option>
+              <option value="name">Name A–Z</option>
+              <option value="usage">Most used</option>
+            </select>
+          </label>
+        </div>
+        <div class="metabolism-filterbar">
+          <div class="metabolism-tabs" id="metabolismTabs" role="group" aria-label="Substance categories"></div>
+          <label class="metabolism-switch">
+            <input type="checkbox" id="metabolismOnlyMine" />
+            <span class="metabolism-switch-track" aria-hidden="true"></span>
+            <span class="metabolism-switch-label">Only my variants</span>
+          </label>
+        </div>
+        <details class="metabolism-advanced" id="metabolismAdvanced">
+          <summary><span>Medicine filters</span> <span class="metabolism-advanced-count" id="metabolismAdvancedCount" hidden></span></summary>
+          <div class="metabolism-advanced-body">
+            <label for="metabolismMarket">Country ranking
+              <select id="metabolismMarket">
+                <option value="">All</option>
+                <option value="FR">France</option>
+                <option value="US">United States</option>
+              </select>
+            </label>
+            <label for="metabolismEvidence">Evidence type
+              <select id="metabolismEvidence">
+                <option value="">All</option>
+                <option value="metabolism">Metabolism and elimination</option>
+                <option value="transport">Transport</option>
+                <option value="guideline">Clinical guideline</option>
+                <option value="regulator">Regulatory association</option>
+                <option value="research">Research</option>
+              </select>
+            </label>
+            <button class="metabolism-reset" id="metabolismReset" type="button" hidden>Reset filters</button>
+          </div>
+        </details>
+        <button class="outline-btn metabolism-retry" id="retryMetabolism" type="button" hidden>Retry</button>
+        <div class="metabolism-results" id="metabolismResults" tabindex="-1"></div>
+        <nav class="metabolism-pages" id="metabolismPages" aria-label="Results pages" hidden>
+          <button class="metabolism-page" type="button" id="metabolismPrevious">Previous</button>
+          <span id="metabolismPageNumber"></span>
+          <button class="metabolism-page" type="button" id="metabolismNext">Next</button>
+        </nav>
+        <details class="metabolism-coverage" id="medicationCoverage" hidden>
+          <summary id="medicationCoverageTitle">About this catalog</summary>
+          <p id="medicationCoverageInfo"></p>
+        </details>
+      </section>
+      <p class="metabolism-note">This reference catalog covers the associations listed here. An enzyme’s role alone cannot determine your personal metabolism.</p>
+    </section>
+    <section id="originsView" class="origins" hidden></section>
+    <section id="foodView" class="food" hidden aria-labelledby="foodTitle"></section>
+  </main>
+  <div class="drawer-backdrop" id="backdrop"></div><aside class="detail-drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Finding details" aria-hidden="true" inert><button class="drawer-close" id="closeDrawer" aria-label="Close details" type="button">×</button><div id="drawerContent"></div></aside>
+  <input type="file" id="fileInput" hidden accept=".txt,.zip,.csv,.tsv" />
+  <script src="language.js"></script>
+  <script src="app.js"></script>
+  <script src="metabolism.js"></script>
+  <script src="worldmap.js"></script>
+  <script src="origins.js"></script>
+  <script src="food.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Local DNA uploads and extracted PLINK data
+/data/sessions/
+/data/profiles/
+/AncestryDNA.zip
+/FamilyTreeDNA.zip
+*.zip
+
+# Large / generated reference data (ship separately or with LFS)
+/data/snpedia.sqlite
+/data/snpedia.sqlite.gz
+/data/snpedia.sqlite-journal
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+/scripts/.cache/
+
+# Runtime output
+*.log
+server.stdout.log
+server.stderr.log
+
+# Local scratch and one-off developer scripts
+/tmp_*.py
+/_tmp_*.py
+/purposes_source.txt
