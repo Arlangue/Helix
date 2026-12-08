@@ -15,7 +15,7 @@
     ['#navSettings', 'Settings', 'Paramètres', 'title'],
     ['#navSettings', 'Settings', 'Paramètres', 'aria-label'],
     ['.eyebrow:not(.muted)', 'YOUR GENOME, IN CONTEXT', 'TON GÉNOME, EN CONTEXTE'],
-    ['.intro h1', 'A little more insight.<br><em>A lot more you.</em>', 'Un peu plus de réponses.<br><em>Beaucoup plus de toi.</em>', 'html'],
+    ['.intro h1', 'Your DNA.<br><em>Read locally, kept local.</em>', 'Ton ADN.<br><em>Lu en local, gardé en local.</em>', 'html'],
     ['.lead', 'A preview of a few report matches. The goal: compare every DNA test marker with SNPedia.', 'Aperçu de quelques correspondances du rapport. Objectif : comparer tous les marqueurs ADN à SNPedia.'],
     ['#upload b', 'Open DNA file', 'Ouvrir un fichier ADN'],
     ['#upload small', 'Choose a raw DNA file to get started', 'Choisis un fichier ADN brut pour commencer'],
