@@ -51,6 +51,12 @@ class DemoAssetTests(unittest.TestCase):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn("window.helixLoadDemo", app)
 
+    def test_demo_hides_import_controls(self):
+        css = (ROOT / "demo.css").read_text(encoding="utf-8")
+        # .upload sets display:flex, which otherwise beats the hidden attribute.
+        self.assertIn(".helix-demo .upload[hidden]", css)
+        self.assertIn(".helix-demo .outline-btn[hidden]", css)
+
     def test_nojekyll_marker_exists(self):
         self.assertTrue((ROOT / ".nojekyll").is_file())
 

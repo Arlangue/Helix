@@ -15,6 +15,13 @@ html[data-theme="dark"] .demo-banner {
   color: #f0d7a0;
 }
 
+/* demo.js hides the import controls, but `.upload` sets display:flex, which
+   overrides the hidden attribute's user-agent rule. */
+.helix-demo .upload[hidden],
+.helix-demo .outline-btn[hidden] {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .demo-banner {
     margin: 10px 16px 0;

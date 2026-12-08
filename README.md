@@ -116,6 +116,19 @@ To publish it on GitHub Pages, enable **Settings → Pages → Deploy from a bra
 <https://arlangue.github.io/Helix/demo.html>. GitHub Pages serves static files only; the
 real analysis API is not available there.
 
+Pages only publishes from a **public** repository on the Free plan; a private repository
+needs a paid plan (Pro, Team or Enterprise) before a Pages site can exist. The demo is
+synthetic, and `data/snpedia.sqlite*`, `data/sessions/`, `data/profiles/` and the provider
+archives stay gitignored, so making the repository public does not expose DNA data.
+
+To preview the published layout before enabling Pages, serve the repository root and open
+`demo.html`:
+
+```powershell
+python -m http.server 8899 --bind 127.0.0.1
+# http://127.0.0.1:8899/demo.html
+```
+
 ## Theme
 
 **Settings → Theme** switches between **Auto**, **Light** and **Dark**. Auto follows the
