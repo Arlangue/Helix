@@ -11,6 +11,9 @@
   They are provided for non-commercial use with attribution and share-alike terms.
   Review the license before redistribution, especially if the app is offered as a
   service or sold.
+- `data/demo-profile.json` is a precomputed report built from synthetic calls and
+  SNPedia reference annotations. It contains no personal genotype, but the derived
+  annotations remain subject to the SNPedia terms above.
 
 ## HGNC gene names
 

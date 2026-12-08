@@ -451,6 +451,24 @@ async function analyzeProfile(datasetId,sampleIndex,ui={}){
     if(ui.button?.isConnected)ui.button.disabled=false;
   }
 }
+window.helixLoadDemo = async payload => {
+  if (!payload || !payload.report) throw new Error('Invalid demo payload.');
+  const reference = await geneReference;
+  const demoFindings = Array.isArray(payload.findings) ? payload.findings : [];
+  findings = demoFindings.map(finding => ({
+    ...finding,
+    genes: getGenes(finding.gene, reference),
+    title: finding.title || finding.summary || finding.rsid,
+    topic: finding.topic || 'SNPedia',
+  }));
+  lastReport = payload.report;
+  currentSession = null;
+  currentDatasets = [];
+  pendingSession = null;
+  updateReport(lastReport);
+  render();
+  window.helixShowView?.({focus: false});
+};
 function updateReport(result){
   lastReport=result;
   const summary=result.summary;

@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Python syntax
-        run: python -m py_compile server.py scripts/build_gene_reference.py scripts/build_origins.py scripts/build_world_map.py scripts/build_medications.py scripts/collect_medication_labels.py scripts/medication_label_facts.py scripts/extract_plink_profiles.py
+        run: python -m py_compile server.py scripts/build_gene_reference.py scripts/build_origins.py scripts/build_world_map.py scripts/build_medications.py scripts/collect_medication_labels.py scripts/medication_label_facts.py scripts/extract_plink_profiles.py scripts/build_demo_profile.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
@@ -25,6 +25,7 @@ jobs:
       - name: JavaScript syntax
         run: |
           node --check app.js
+          node --check demo.js
           node --check language.js
           node --check theme.js
           node --check metabolism.js

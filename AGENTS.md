@@ -59,6 +59,10 @@ non-loopback bind requires the explicit `--allow-remote` flag and a clear warnin
 
 ```text
 index.html              single-page shell (report, summary, metabolism, food, origins, drawer, dialogs)
+demo.html               redirects to index.html?demo=1 for the static synthetic demo
+demo.js                 demo-only loader; disables upload/session controls and loads
+                        data/demo-profile.json through window.helixLoadDemo()
+demo.css                synthetic-demo banner styling
 app.js                  analysis UI, report state, upload/analyze, i18n bridge,
                         profile bridge via window.getHelixProfile(), view router
 language.js             EN/FR copy table and applyHelixLanguage()
@@ -90,7 +94,10 @@ scripts/build_world_map.py
 scripts/extract_plink_profiles.py
                         streams single-sample BED/BIM/FAM triplets out of a large
                         multi-sample PLINK archive (data/profiles/, ignored)
+scripts/build_demo_profile.py
+                        rebuilds the synthetic demo fixture and data/demo-profile.json
 tests/test_parsers.py   parser, orientation, origins, validation and data tests
+tests/test_demo.py      demo payload, static assets, redirect and no-storage checks
 tests/test_food.py      food catalog integrity, bilingual copy and static wiring tests
 tests/test_summary.py   summary static wiring, router, language and dark/print tests
 tests/test_profile_extraction.py
@@ -105,6 +112,9 @@ data/medications.json   generated bilingual medication/rank/evidence snapshot
 data/medication_purposes.json
                         short bilingual "what it does" label per ingredient
 data/origins.json       168 AISNP markers + super-population and 1000 Genomes frequencies
+data/demo-profile.json  precomputed synthetic report served by the GitHub Pages demo
+tests/fixtures/demo-profile.txt
+                        synthetic raw calls used to build data/demo-profile.json
 data/snpedia_top500.json
                         compact fallback annotation sample
 data/sessions/          runtime uploads (ignored, sensitive)
@@ -269,6 +279,7 @@ python server.py --port 4175
 python -m unittest discover -s tests -v
 python -m py_compile server.py
 node --check app.js
+node --check demo.js
 node --check language.js
 node --check theme.js
 node --check metabolism.js
@@ -288,6 +299,9 @@ python scripts/build_origins.py
 
 # Rebuild the world outline used by the origins map (network only on first run)
 python scripts/build_world_map.py
+
+# Rebuild the synthetic GitHub Pages demo payload
+python scripts/build_demo_profile.py
 
 # Extract one profile from a large multi-sample PLINK ZIP (writes data/profiles/)
 python scripts/extract_plink_profiles.py PATH.zip --list-samples

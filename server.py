@@ -39,10 +39,10 @@ EXTRACTION_HINT = (
 LOOPBACK_HOSTNAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 CSRF_HEADER = "X-Helix-Request"
 STATIC_FILES = {
-    "index.html", "app.js", "language.js", "theme.js", "metabolism.js", "food.js", "origins.js", "summary.js", "worldmap.js",
-    "styles.css", "theme.css", "metabolism.css", "food.css", "origins.css", "summary.css",
+    "index.html", "demo.html", "app.js", "demo.js", "language.js", "theme.js", "metabolism.js", "food.js", "origins.js", "summary.js", "worldmap.js",
+    "styles.css", "theme.css", "demo.css", "metabolism.css", "food.css", "origins.css", "summary.css",
     "data/snpedia_top500.json", "data/metabolism.json", "data/food.json", "data/medications.json", "data/origins.json",
-    "data/SNPEDIA_DATA_SOURCE.txt", "data/genes/README.txt",
+    "data/demo-profile.json", "data/SNPEDIA_DATA_SOURCE.txt", "data/genes/README.txt",
 }
 FLAG_CODES = (
     "bb", "bd", "cn", "co", "es", "eu", "fi", "gb", "gm", "in", "it", "jp",

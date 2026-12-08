@@ -84,6 +84,26 @@ extracted `.fam` is rewritten to an anonymous `profile-N` label, the files land 
 genotypes or the original sample identifiers. `--bundle` produces one ZIP with every
 extracted profile so the profile chooser can pick between them.
 
+## Static synthetic demo
+
+`demo.html` opens the read-only synthetic demo at `index.html?demo=1`. It loads
+`data/demo-profile.json`, a precomputed report generated from public reference alleles
+and the synthetic Food fixture. It does not start `server.py`, does not upload or store
+DNA, and disables the file picker and session controls. The banner and report label the
+profile as synthetic.
+
+Regenerate the demo fixture and payload after changing the reference data or annotation
+logic:
+
+```powershell
+python scripts/build_demo_profile.py
+```
+
+To publish it on GitHub Pages, enable **Settings → Pages → Deploy from a branch**, choose
+`main` and `/ (root)`. The repository includes `.nojekyll`. The demo URL is then
+<https://arlangue.github.io/Helix/demo.html>. GitHub Pages serves static files only; the
+real analysis API is not available there.
+
 ## Theme
 
 **Settings → Theme** switches between **Auto**, **Light** and **Dark**. Auto follows the
