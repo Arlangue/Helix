@@ -8,6 +8,7 @@ import server
 
 ROOT = Path(__file__).resolve().parents[1]
 FOOD_PATH = ROOT / "data" / "food.json"
+SNPEDIA_DB = ROOT / "data" / "snpedia.sqlite"
 
 
 def bilingual(value, path, testcase):
@@ -100,10 +101,11 @@ class FoodCatalogTests(unittest.TestCase):
         for marker in ("inputgenotype", "dataset", "session", "sampleindex", "genes with variants in your"):
             self.assertNotIn(marker, text)
 
+    @unittest.skipUnless(SNPEDIA_DB.exists(), "requires the local SNPedia snapshot")
     def test_catalog_rsids_exist_in_the_snpedia_snapshot(self):
         import sqlite3
 
-        connection = sqlite3.connect(ROOT / "data" / "snpedia.sqlite")
+        connection = sqlite3.connect(SNPEDIA_DB)
         try:
             for topic in self.data["topics"]:
                 for gene in topic["genes"]:
@@ -114,6 +116,34 @@ class FoodCatalogTests(unittest.TestCase):
                         self.assertIsNotNone(row, f"{rsid} is missing from the SNPedia snapshot")
         finally:
             connection.close()
+
+
+class FoodFixtureTests(unittest.TestCase):
+    @unittest.skipUnless(SNPEDIA_DB.exists(), "requires the local SNPedia snapshot")
+    def test_synthetic_panel_parses_and_reaches_food_topics(self):
+        fixture = ROOT / "tests" / "fixtures" / "food-panel.txt"
+        calls, counts = server.parse_raw_calls(fixture)
+        self.assertGreaterEqual(len(calls), 25)
+        result = server.analyze_calls(calls, counts)
+        self.assertGreaterEqual(len(result["findings"]), 20)
+        genes = set()
+        rsids = set()
+        for finding in result["findings"]:
+            rsids.add(finding["rsid"].lower())
+            for symbol in re.split(r"[,/]", finding.get("gene") or ""):
+                if symbol.strip():
+                    genes.add(symbol.strip().upper())
+        data = json.loads(FOOD_PATH.read_text(encoding="utf-8"))
+        matched = 0
+        for topic in data["topics"]:
+            if any(
+                rsid.lower() in rsids
+                or any(symbol.upper() in genes for symbol in gene["match"])
+                for gene in topic["genes"]
+                for rsid in gene["rsids"]
+            ):
+                matched += 1
+        self.assertGreaterEqual(matched, 15)
 
 
 class FoodStaticAssetTests(unittest.TestCase):

@@ -36,7 +36,12 @@ python server.py
 # optional: python server.py --port 4175
 ```
 
-Open <http://127.0.0.1:4173>. The server binds loopback only.
+Open <http://127.0.0.1:4173>. The server binds loopback only by default.
+Binding to a non-loopback address is refused unless you pass `--allow-remote`; that
+exposes the unauthenticated app and its unencrypted uploads to the network, so use it
+only on a trusted network and with OS-level access controls. Prefer the machine's
+explicit LAN IP over `0.0.0.0`, because the Host check only accepts the configured bind
+address (or loopback).
 
 Choose **Open DNA file** (or press Ctrl+O). A file with a single profile is uploaded,
 analyzed immediately and shown in the report, without an extra confirmation step. A
@@ -60,6 +65,25 @@ report footer. Both raw and PLINK inputs are treated as plus-strand; SNPedia's
 `StabilizedOrientation` is used to complement minus-strand variants. Findings with both
 orientation pages are marked ambiguous in the UI.
 
+A merged PLINK export with thousands of samples (some 23andMe-style archives bundle
+several people in one set) is larger than those local limits, and Helix should not
+expand it only to analyze one person. Pull profiles out locally instead:
+
+```powershell
+# See the available sets and their sample counts (no genotypes are printed)
+python scripts/extract_plink_profiles.py 23andme.zip --list-samples
+
+# Write one single-sample BED/BIM/FAM triplet per profile, plus uploadable ZIPs
+python scripts/extract_plink_profiles.py 23andme.zip --dataset 23andme --samples 1,3,4 `
+    --per-profile-zips --bundle data/profiles/three-profiles.zip
+```
+
+The extractor streams the BED, so it never writes the multi-gigabyte file to disk. Each
+extracted `.fam` is rewritten to an anonymous `profile-N` label, the files land in
+`data/profiles/` (ignored by git), and the script prints counts and paths only — never
+genotypes or the original sample identifiers. `--bundle` produces one ZIP with every
+extracted profile so the profile chooser can pick between them.
+
 ## Theme
 
 **Settings → Theme** switches between **Auto**, **Light** and **Dark**. Auto follows the
@@ -77,17 +101,34 @@ reports stay light.
   long-running process. Delete them manually if you need immediate removal.
 - The local API validates the `Host` and (for writes) `Origin` headers against the
   loopback address and requires an `X-Helix-Request: 1` header on POST requests. This
-  blocks DNS-rebinding and cross-site form posts without adding a dependency.
+  blocks DNS-rebinding and cross-site form posts without adding a dependency. A
+  non-loopback bind requires the explicit `--allow-remote` flag; the Host check alone is
+  not an authentication layer.
 - Upload sizes and ZIP expansion are capped before and during extraction.
 - The app stores DNA data unencrypted on disk. Use OS full-disk encryption and
   appropriate file permissions on shared machines.
 - The only browser storage is non-DNA UI preference data: the selected language, the
   light/dark/auto theme and the "hide unfavorable results" toggle. Genotypes and report
   state stay in memory.
-- The provider archives in the project root and `data/profiles/` are sensitive test or
-  benchmark artifacts. They are ignored by `.gitignore`; do not commit or share them
-  without documented consent and a license.
+- The provider archives in the project root (`23andme.zip`, `AncestryDNA.zip`,
+  `FamilyTreeDNA.zip`) and `data/profiles/` are sensitive test or benchmark artifacts.
+  They are ignored by `.gitignore`; do not commit or share them without documented
+  consent and a license.
 - No analytics, telemetry or remote model calls are made.
+
+## Summary tab
+
+The **Summary** tab recaps the main points of the other tabs after a file is analyzed:
+
+- the report counts and the highest-reported SNPedia magnitudes;
+- substances and medicines with matched variants, plus the most matched catalog entries;
+- food topics with annotated variants and their evidence labels;
+- the leading continental-affinity group, its 95% interval, the top regions and panel
+  coverage.
+
+It shows highlights only, with links to each tab for the full findings, sources and
+caveats. It reuses the feature views' own matching through their summary providers, in
+memory, and does not run a second analysis or store any DNA data.
 
 ## Metabolism tab
 
@@ -274,9 +315,10 @@ Tests cover raw 4/5-column and CSV parsing, zero-call rejection, missing versus
 unsupported (non-SNV) calls, PLINK structural validation, duplicate counting, the
 minus-strand complement path, the origins admixture estimator, chromosome-block
 bootstrap intervals and stability, BIC component selection, nearest-reference ranking
-and panel integrity, the generated world outline, the static `language.js` and origins
-allowlist entries, session cleanup and pruning, Host/Origin validation, ZIP expansion
-limits, and the metabolism English-label coverage.
+and panel integrity, the generated world outline, the static `language.js`, origins and
+summary allowlist entries, session cleanup and pruning, Host/Origin validation, ZIP
+expansion limits, streaming PLINK profile extraction, and the metabolism English-label
+coverage.
 
 A GitHub Actions workflow in `.github/workflows/ci.yml` runs the unit tests, Python
 compilation and JavaScript syntax checks on push and pull request.
@@ -284,12 +326,14 @@ compilation and JavaScript syntax checks on push and pull request.
 ## Project layout
 
 ```text
-index.html              SPA shell: report, metabolism, origins, drawer, dialogs
+index.html              SPA shell: report, summary, metabolism, food, origins, drawer, dialogs
 app.js                  report state, upload/import/analyze, i18n bridge, view router
 language.js             English/French copy table
 theme.js                early light/dark/auto theme bootstrap and preference
 theme.css               theme picker, dark palette and print overrides
-metabolism.js           personalized substance/medication catalog UI
+summary.js              summary tab: recap cards for report, metabolism, food and origins
+summary.css             summary hero, recap cards, stats and origin bars
+metabolism.js           personalized substance/medication catalog UI + summary provider
 metabolism.css          metabolism/medication cards, controls, variant chips
 food.js                 food/nutrition topic cards, evidence and personalized variants
 food.css                food hero, filters, topic cards and optional details
@@ -301,7 +345,8 @@ assets/flags/           flag-icons SVGs for the medication ranking view
 styles.css              shell/report styles
 server.py               local HTTP server, parsers, analysis, origins estimate, sessions
 start-helix.bat         Windows launcher with DB restore + health poll
-scripts/                reference-data generators (gene reference, medications, origins, world map)
+scripts/                reference-data generators (gene reference, medications, origins,
+                        world map) and extract_plink_profiles.py for multi-sample PLINK sets
 tests/                  parser, orientation, validation, security and data tests
 .github/workflows/      CI: unit tests, Python compile, JS syntax
 data/                   SNPedia snapshot, gene reference, metabolism/medication, food and origins data
@@ -317,7 +362,8 @@ AGENTS.md                invariants and instructions for coding agents
 - Only simple SNVs are analyzed; indels and non-rs markers are not, and are counted as
   unsupported rather than missing.
 - Very large provider archives can take time and disk space to import; ZIP limits may
-  reject a multi-sample provider archive. Extract one dataset to import it.
+  reject a multi-sample provider archive. Run `scripts/extract_plink_profiles.py` to
+  pull out the profile you need, then import that ZIP.
 - Host/Origin checks assume the browser talks to Helix directly on loopback. A local
   reverse proxy or a custom DNS name would be rejected until the allowlist is extended.
 - The metabolism view personalizes gene-level associations with your matched variants;

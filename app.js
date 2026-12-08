@@ -494,12 +494,14 @@ document.addEventListener('languagechange',updateNotificationLanguage);
 updateNotificationLanguage();
 const HELIX_VIEWS = {
   overview: {root: '#reportView', nav: '#navOverview', crumb: ['Overview', 'Vue d’ensemble']},
+  summary: {root: '#summaryView', nav: '#navSummary', crumb: ['Summary', 'Synthèse']},
   metabolism: {root: '#metabolismView', nav: '#navMetabolism', crumb: ['Metabolism', 'Métabolisme']},
   food: {root: '#foodView', nav: '#navFood', crumb: ['Food', 'Alimentation']},
   origins: {root: '#originsView', nav: '#navOrigins', crumb: ['Origins', 'Origines']},
 };
 window.helixActiveView = 'overview';
 function helixViewFromHash() {
+  if (location.hash === '#synthese') return 'summary';
   if (location.hash === '#metabolisme') return 'metabolism';
   if (location.hash === '#alimentation') return 'food';
   if (location.hash === '#origines') return 'origins';

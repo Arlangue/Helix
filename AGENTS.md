@@ -12,23 +12,26 @@ variants. The food tab explains food-related gene associations with optional det
 The origins tab estimates broad continental affinity from the combined
 Kidd + Seldin ancestry panel and static reference frequencies.
 
-Default URL: <http://127.0.0.1:4173>. The server binds loopback only.
+Default URL: <http://127.0.0.1:4173>. The server binds loopback only by default; any
+non-loopback bind requires the explicit `--allow-remote` flag and a clear warning.
 
 ## Non-negotiable constraints
 
 1. **DNA data is sensitive.**
    - Never print, log, commit, upload, or expose genotypes, sample IDs, session
      contents, or the provider archives.
-   - `AncestryDNA.zip`, `FamilyTreeDNA.zip`, `data/profiles/`, and `data/sessions/`
-     contain sensitive data. Do not add them to version control or copy them into
-     responses.
+   - `23andme.zip`, `AncestryDNA.zip`, `FamilyTreeDNA.zip`, `data/profiles/`, and
+     `data/sessions/` contain sensitive data. Do not add them to version control or copy
+     them into responses.
    - Prefer a synthetic fixture in `tests/fixtures/` for demos and tests.
 
 2. **Keep the app local.**
    - No analytics, telemetry, remote AI calls, CDNs, or third-party runtime scripts.
    - The only external requests are user-clicked source links (SNPedia, CPIC, FDA,
      PubMed, Reactome, etc.).
-   - Do not weaken the loopback bind without an explicit user request.
+   - Do not weaken the loopback bind without an explicit user request. Non-loopback
+     binds require `--allow-remote`; keep the warning about unauthenticated, unencrypted
+     data exposure.
 
 3. **Do not silently change scientific meaning.**
    - Raw text and PLINK inputs are treated as plus-strand.
@@ -55,17 +58,22 @@ Default URL: <http://127.0.0.1:4173>. The server binds loopback only.
 ## Architecture
 
 ```text
-index.html              single-page shell (report, metabolism, food, origins, drawer, dialogs)
+index.html              single-page shell (report, summary, metabolism, food, origins, drawer, dialogs)
 app.js                  analysis UI, report state, upload/analyze, i18n bridge,
                         profile bridge via window.getHelixProfile(), view router
 language.js             EN/FR copy table and applyHelixLanguage()
 theme.js                early auto/light/dark bootstrap and persisted UI preference
 theme.css               theme picker, dark palette and print overrides
+summary.js              summary tab: recap cards for report, metabolism, food, origins
+summary.css             summary hero, recap cards, stats and origin bars
 metabolism.js           personalized substance/catalog UI
+metabolism.js also exposes window.helixMetabolismSummary() for the summary tab
 metabolism.css          metabolism hero, substance cards, variant chips
-food.js                 food/nutrition topic cards, evidence and optional details
+food.js                 food/nutrition topic cards, evidence and optional details;
+                        exposes window.helixFoodSummary() for the summary tab
 food.css                food hero, category filters, topic cards and details
-origins.js              origins tab: world outline, region bars, model check, panel table
+origins.js              origins tab: world outline, region bars, model check, panel table;
+                        exposes window.helixOriginsSummary() for the summary tab
 origins.css             origins hero, map, region bars and panel table
 worldmap.js             generated Natural Earth world outline consumed by origins.js
 assets/population-flags/  circle-flags SVGs for reference-population labels
@@ -79,8 +87,14 @@ scripts/build_origins.py
                         rebuilds data/origins.json from Ensembl REST frequencies
 scripts/build_world_map.py
                         rebuilds worldmap.js from public-domain Natural Earth outlines
+scripts/extract_plink_profiles.py
+                        streams single-sample BED/BIM/FAM triplets out of a large
+                        multi-sample PLINK archive (data/profiles/, ignored)
 tests/test_parsers.py   parser, orientation, origins, validation and data tests
 tests/test_food.py      food catalog integrity, bilingual copy and static wiring tests
+tests/test_summary.py   summary static wiring, router, language and dark/print tests
+tests/test_profile_extraction.py
+                        PLINK profile extraction, anonymous FAM labels and bundle import
 audit/2026-12-08-AUDIT.md          current audit, remediation status and residual risks
 data/snpedia.sqlite     216k-page SNPedia snapshot (large)
 data/snpedia.sqlite.gz  compressed restore copy
@@ -114,7 +128,11 @@ data/profiles/          local sample fixture (ignored, sensitive)
    substance cards. `food.js` reads the same profile and renders the food topics.
    `origins.js` reads the same profile and renders the map, region bars and marker
    table.
-8. `/api/reset` removes one session; `/api/reset-all` removes all sessions; server exit,
+8. `summary.js` reads the same profile and the feature summary providers
+   (`window.helixMetabolismSummary`, `window.helixFoodSummary`,
+   `window.helixOriginsSummary`) to recap each tab. The providers reuse the feature
+   views' matching logic; the summary tab must not reimplement or reinterpret it.
+9. `/api/reset` removes one session; `/api/reset-all` removes all sessions; server exit,
    a startup prune and an hourly retention check clean up stale sessions.
 
 ### API
@@ -138,6 +156,8 @@ CLI:
 python server.py
 python server.py --port 4175
 python server.py --host 127.0.0.1 --port 4173
+# Non-loopback binds require the explicit --allow-remote flag.
+python server.py --host 192.168.1.5 --allow-remote
 ```
 
 ## Important invariants
@@ -161,9 +181,15 @@ python server.py --host 127.0.0.1 --port 4173
   summaries (`missingCalls`, `unsupportedMarkers`). Keep that distinction so indels do
   not look like absent data.
 - Every request is checked against the loopback `Host`; POSTs also require a same-origin
-  `Origin` and the `X-Helix-Request: 1` header. Do not remove these guards.
+  `Origin` and the `X-Helix-Request: 1` header. Do not remove these guards. A
+  non-loopback `--host` is refused unless `--allow-remote` is passed; the Host header is
+  not a peer-address check or an authentication layer.
 - ZIP imports enforce the entry-count, total-size, per-member and raw-candidate limits in
   `server.py`; extraction must keep using the shared byte budget.
+- An archive larger than those limits is not silently expanded. Send the user to
+  `scripts/extract_plink_profiles.py`, which streams the BED into single-sample
+  triplets, writes anonymous `profile-N` FAM labels, and prints only counts and paths —
+  never sample identifiers or genotypes.
 - A single-profile upload is analyzed and shown immediately in the report; do not put a
   modal chooser in front of it. Keep the profile chooser for archives that contain more
   than one dataset or sample, and never auto-select a profile among several.
@@ -210,6 +236,9 @@ python server.py --host 127.0.0.1 --port 4173
 - `origins.js`, `origins.css`, `worldmap.js` and `data/origins.json` must stay in
   `STATIC_FILES`. `worldmap.js` is generated from public-domain Natural Earth outlines;
   keep its schematic, non-political presentation.
+- `summary.js` and `summary.css` must stay in `STATIC_FILES`. The summary tab is a
+  recap only: it consumes the feature providers and the analyzed report in memory, and
+  must not run a second analysis, add new claims, or persist DNA data.
 - The nearest-reference flags are served through `FLAG_ASSETS` from
   `assets/population-flags/`. They label the 1000 Genomes reference populations, never
   the user's country, nationality or precise origin. Medication-country flags remain in
@@ -218,9 +247,9 @@ python server.py --host 127.0.0.1 --port 4173
   focus. Feature scripts react to `helix-view-changed` and must not toggle other views.
 - Analysis keeps the view it started from: `analyzeProfile` must not rewrite
   `location.hash` or force Overview. Only the Overview view scrolls to the new findings
-  after analysis; the Metabolism, Food and Origins views refresh in place.
-- The report card, the Metabolism, Food and Origins heroes show the dataset name only.
-  Sample identifiers appear solely in the multi-profile chooser via
+  after analysis; the Summary, Metabolism, Food and Origins views refresh in place.
+- The report card, the Summary, Metabolism, Food and Origins heroes show the dataset
+  name only. Sample identifiers appear solely in the multi-profile chooser via
   `window.helixProfileLabel()`, which hides PLINK placeholder family IDs (`0`, `-9`).
 - The origins estimate uses the raw plus-strand calls, consistent with the rest of the
   app; palindromic A/T and C/G markers are skipped because orientation is ambiguous.
@@ -245,6 +274,7 @@ node --check theme.js
 node --check metabolism.js
 node --check food.js
 node --check origins.js
+node --check summary.js
 node --check worldmap.js
 
 # Restore the reference database if only the .gz is present
@@ -258,6 +288,11 @@ python scripts/build_origins.py
 
 # Rebuild the world outline used by the origins map (network only on first run)
 python scripts/build_world_map.py
+
+# Extract one profile from a large multi-sample PLINK ZIP (writes data/profiles/)
+python scripts/extract_plink_profiles.py PATH.zip --list-samples
+python scripts/extract_plink_profiles.py PATH.zip --dataset NAME --samples 1,3,4 \
+    --per-profile-zips --bundle data/profiles/profiles.zip
 ```
 
 ## Testing expectations
@@ -267,15 +302,15 @@ Before finishing a change:
 1. Run `python -m unittest discover -s tests -v`.
 2. Run the JS syntax checks.
 3. Exercise the browser page with no profile, then import a synthetic fixture, analyze,
-   open a finding drawer, switch language, open Settings, and check the metabolism,
-   food (search, category, optional details and “Only my variants”) and origins tabs
-   (map, percentages and marker table).
+   open a finding drawer, switch language, open Settings, and check the summary recap,
+   the metabolism, food (search, category, optional details and “Only my variants”) and
+   origins tabs (map, percentages and marker table).
 4. Switch Settings → Theme through Auto, Light and Dark, reload, and confirm the choice
-   persists with no theme flash; check the report, drawer, metabolism cards, food cards
-   and origins map/table in dark, and confirm print preview stays light.
+   persists with no theme flash; check the report, drawer, summary cards, metabolism
+   cards, food cards and origins map/table in dark, and confirm print preview stays light.
 5. Confirm no console errors and no unexpected network requests.
 6. Re-run Lighthouse if accessibility/layout changed; the target is 1.0 on the initial
-   page, the personalized metabolism and food pages and the origins page.
+   page, the summary, the personalized metabolism and food pages and the origins page.
 
 Add tests for:
 - changes to raw 4/5-column or CSV parsing;
@@ -286,9 +321,13 @@ Add tests for:
 - new metabolism data fields or labels;
 - food catalog integrity (topic keys, categories, evidence levels, bilingual fields,
   gene/rsID matching and HTTPS source links) and the food static/router wiring;
+- PLINK profile extraction: sample selection, streamed BED rows, anonymous FAM labels,
+  per-profile and combined bundles, and truncated-set rejection;
 - origins panel integrity, estimator behavior (palindromic/missing/unmapped markers,
   probability normalization, chromosome-block intervals, bootstrap stability, BIC
   component selection) and new origins data fields;
+- summary static/router/language wiring and its feature summary providers, so the recap
+  cannot drift from the full tabs;
 - the generated world outline regions, the `worldmap.js` static allowlist entry and the
   vendored flag assets in `FLAG_ASSETS`;
 - session cleanup/reset/prune behavior;
@@ -340,6 +379,10 @@ Add tests for:
   Admixed American reference is a mixture.
 - Forgetting `origins.js`/`origins.css`/`worldmap.js`/`data/origins.json` in
   `STATIC_FILES`, or toggling views from a feature script instead of the shared router.
+- Duplicating feature matching in `summary.js` instead of using the summary providers, or
+  letting the summary add claims the source tab does not make.
+- Emitting inline `style` attributes in generated HTML; the CSP blocks them. Set widths
+  through the CSSOM (as `origins.js` and `summary.js` do).
 - Adding a 1000 Genomes reference flag without registering its code in `FLAG_CODES`
   (`server.py`) and `referencePlaces` (`origins.js`) → a 404 or missing icon.
 - Sending a personal genotype through `scripts/build_origins.py` or

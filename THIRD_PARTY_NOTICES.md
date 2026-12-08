@@ -83,9 +83,9 @@
 
 ## Provider DNA archives
 
-- `AncestryDNA.zip`, `FamilyTreeDNA.zip` and files under `data/profiles/` are sensitive
-  genetic data. Their provenance, consent basis and redistribution license are not
-  documented in this repository.
+- `23andme.zip`, `AncestryDNA.zip`, `FamilyTreeDNA.zip` and files under `data/profiles/`
+  are sensitive genetic data. Their provenance, consent basis and redistribution license
+  are not documented in this repository.
 - Do not commit, publish or redistribute them without documented consent and a
   compatible license. Prefer a synthetic fixture for demos and tests.
 

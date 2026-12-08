@@ -196,10 +196,10 @@
     </div>`;
   }
 
-  function renderRegion(region) {
-    const low = barWidth(region.low ?? region.probability);
-    const high = barWidth(region.high ?? region.probability);
-    const interval = ciLabel(region);
+  function renderRegion(region, reliable = true) {
+    const low = reliable ? barWidth(region.low ?? region.probability) : barWidth(region.probability);
+    const high = reliable ? barWidth(region.high ?? region.probability) : barWidth(region.probability);
+    const interval = reliable ? ciLabel(region) : '';
     return `<div class="origins-region" data-region="${escapeHtml(region.key)}">
       <div class="origins-region-head">
         <span class="origins-swatch" aria-hidden="true"></span>
@@ -215,6 +215,7 @@
   }
 
   function renderNearest(origins) {
+    if (origins.coverage?.reliable === false) return '';
     const nearest = (origins.nearest || []).slice(0, 5);
     if (!nearest.length) return '';
     const top = origins.regions[0];
@@ -337,6 +338,7 @@
   }
 
   function componentsNote(origins) {
+    if (origins.coverage?.reliable === false) return '';
     const components = origins.components;
     if (!components || !Number.isFinite(Number(components.selected))) return '';
     const selected = Number(components.selected);
@@ -351,6 +353,7 @@
   }
 
   function stabilityNote(origins) {
+    if (origins.coverage?.reliable === false) return '';
     const stability = Number(origins.stability);
     const resamples = Number(origins.bootstrap?.resamples) || 0;
     if (!Number.isFinite(stability) || resamples <= 0) return '';
@@ -374,12 +377,20 @@
       ));
     }
     const top = origins.regions[0];
-    const used = origins.coverage.used;
-    const skipped = origins.coverage.missing + origins.coverage.palindromic + origins.coverage.unmapped;
+    const coverage = origins.coverage || {};
+    const reliable = coverage.reliable !== false;
+    const used = coverage.used;
+    const skipped = coverage.missing + coverage.palindromic + coverage.unmapped;
     const segments = origins.regions
       .filter(region => Number(region.probability) > 0)
       .map(region => `<span class="origins-bar-segment" data-region="${escapeHtml(region.key)}" data-value="${barWidth(region.probability)}"></span>`)
       .join('');
+    const lowCoverageNotice = !reliable
+      ? `<p class="origins-caveat origins-low-coverage" role="status"><strong>${t('Low coverage.', 'Couverture faible.')}</strong> ${t(
+        `Only ${used} of ${coverage.panel} panel markers were usable. Treat these percentages as a rough indication, not a stable estimate.`,
+        `Seulement ${used} marqueurs du panneau sur ${coverage.panel} étaient utilisables. Considère ces pourcentages comme une indication approximative, pas une estimation stable.`
+      )}</p>`
+      : '';
     return `${header()}
       <section class="origins-hero">
         <div class="origins-hero-top">
@@ -388,18 +399,23 @@
             <h2>${escapeHtml(regionName(top))}</h2>
             <p>${escapeHtml(datasetLabel(report))}</p>
           </div>
-          <span class="origins-badge">${origins.coverage.panel} ${t('MARKERS · 95% CI', 'MARQUEURS · IC 95 %')}</span>
+          <span class="origins-badge">${reliable
+            ? `${coverage.panel} ${t('MARKERS · 95% CI', 'MARQUEURS · IC 95 %')}`
+            : `${used}/${coverage.panel} ${t('MARKERS · LOW COVERAGE', 'MARQUEURS · COUVERTURE FAIBLE')}`}</span>
         </div>
         <div class="origins-bar" aria-hidden="true">${segments}</div>
         <div class="origins-hero-stats">
-          <div><strong>${used}<small>/${origins.coverage.panel}</small></strong><span>${t('panel markers used', 'marqueurs du panneau utilisés')}</span></div>
-          <div><strong>${percent(top.probability)}</strong><span>${t('top affinity', 'affinité principale')}${ciLabel(top) ? ` · ${ciLabel(top)}` : ''}</span></div>
+          <div><strong>${used}<small>/${coverage.panel}</small></strong><span>${t('panel markers used', 'marqueurs du panneau utilisés')}</span></div>
+          <div><strong>${percent(top.probability)}</strong><span>${reliable
+            ? `${t('top affinity', 'affinité principale')}${ciLabel(top) ? ` · ${ciLabel(top)}` : ''}`
+            : t('rough affinity · low coverage', 'affinité approximative · couverture faible')}</span></div>
           <div><strong>${origins.components ? origins.components.selected : '—'}<small>/${origins.regions.length}</small></strong><span>${t('components supported', 'composantes soutenues')}</span></div>
-          <div><strong>${origins.coverage.missing}</strong><span>${t('not in this file', 'absents de ce fichier')}</span></div>
+          <div><strong>${coverage.missing}</strong><span>${t('not in this file', 'absents de ce fichier')}</span></div>
           <div><strong>${skipped}</strong><span>${t('skipped or unmapped', 'ignorés ou non mappés')}</span></div>
         </div>
         <p class="origins-hero-note">${t('Calculated locally from your imported file. These are broad research reference groups, not a prediction of family history, nationality or health.', 'Calculé localement à partir de ton fichier importé. Ce sont de vastes groupes de référence de recherche, pas une prédiction de ton histoire familiale, de ta nationalité ou de ta santé.')}</p>
       </section>
+      ${lowCoverageNotice}
       <section class="origins-card" aria-labelledby="originsRegionsTitle">
         <div class="origins-card-head">
           <div>
@@ -410,7 +426,7 @@
         </div>
         <div class="origins-map-layout">
           ${mapSvg(origins)}
-          <div class="origins-regions">${origins.regions.map(renderRegion).join('')}</div>
+          <div class="origins-regions">${origins.regions.map(region => renderRegion(region, reliable)).join('')}</div>
         </div>
         <p class="origins-caveat">${t('The Admixed American reference is itself a mixture; an American profile can split across European, African and Indigenous American groups. Treat small percentages as noise.', 'La référence américaine mixte est elle-même un mélange ; un profil américain peut se répartir entre les groupes européen, africain et autochtone américain. Considère les petits pourcentages comme du bruit.')}</p>
         ${componentsNote(origins)}
@@ -447,6 +463,38 @@
       group.style.setProperty('--map-strength', String(0.12 + 0.8 * probability));
     }
   }
+
+  // Compact recap consumed by the Summary tab.
+  window.helixOriginsSummary = () => {
+    const state = window.getHelixProfile?.() || {};
+    const origins = state.report?.origins;
+    if (!origins) return null;
+    if (!origins.available || !origins.regions?.length) {
+      return {available: false, coverage: origins.coverage || null};
+    }
+    const top = origins.regions[0];
+    return {
+      available: true,
+      top: {
+        key: top.key,
+        name: regionName(top),
+        probability: top.probability,
+        label: percent(top.probability),
+        interval: ciLabel(top),
+      },
+      regions: origins.regions.slice(0, 3).map(region => ({
+        key: region.key,
+        name: regionName(region),
+        probability: region.probability,
+        label: percent(region.probability),
+      })),
+      coverage: origins.coverage,
+      stability: origins.stability,
+      panel: origins.coverage?.panel,
+      reliable: origins.coverage?.reliable !== false,
+      minimum: origins.coverage?.minimum,
+    };
+  };
 
   view?.addEventListener('click', event => {
     if (event.target.closest('#originsUpload')) document.querySelector('#fileInput')?.click();

@@ -1364,6 +1364,16 @@ html[data-theme="dark"] .origins-unavailable p {
   color: #a0b2ab;
 }
 
+html[data-theme="dark"] .origins-low-coverage {
+  background: #241d10;
+  border-color: #8a6a2f;
+  color: #f0d7a0;
+}
+
+html[data-theme="dark"] .origins-low-coverage strong {
+  color: #ffd98a;
+}
+
 html[data-theme="dark"] .origins-details {
   background: #121c19;
   border-color: #23312c;
@@ -1875,6 +1885,139 @@ html[data-theme="dark"] .food-note-sub {
   color: #8fa19a;
 }
 
+/* Summary tab */
+html[data-theme="dark"] .rail-summary {
+  color: #7fa195;
+}
+
+html[data-theme="dark"] .rail-summary:hover {
+  color: #c8e8dc;
+  background: #16251f;
+  border-color: #233a32;
+}
+
+html[data-theme="dark"] .rail-summary.active {
+  color: #c8e8dc;
+  background: #1b3029;
+  border-color: #2a463c;
+}
+
+html[data-theme="dark"] .summary-header p {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .summary-dataset {
+  background: #121c19;
+  border-color: #273830;
+  color: #c3d4cd !important;
+}
+
+html[data-theme="dark"] .summary-card {
+  background: #121c19;
+  border-color: #23312c;
+  box-shadow: 0 6px 24px #0006;
+}
+
+html[data-theme="dark"] .summary-card h2 {
+  color: #eaf3ee;
+}
+
+html[data-theme="dark"] .summary-open {
+  color: #9ed3c1;
+}
+
+html[data-theme="dark"] .summary-open:hover {
+  color: #d5efe6;
+}
+
+html[data-theme="dark"] .summary-stat {
+  background: #0f1714;
+  border-color: #23312c;
+}
+
+html[data-theme="dark"] .summary-stat strong {
+  color: #e5efe9;
+}
+
+html[data-theme="dark"] .summary-stat strong small,
+html[data-theme="dark"] .summary-stat span {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .summary-stat.attention strong {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .summary-subhead,
+html[data-theme="dark"] .summary-caveat,
+html[data-theme="dark"] .summary-note {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .summary-list li {
+  border-top-color: #23312c;
+  color: #c3d4cd;
+}
+
+html[data-theme="dark"] .summary-item-name b {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .summary-item-name small,
+html[data-theme="dark"] .summary-item-meta {
+  color: #8fa19a;
+}
+
+html[data-theme="dark"] .summary-item-meta b {
+  color: #d9b26a;
+}
+
+html[data-theme="dark"] .summary-evidence {
+  background: #1b3029;
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .summary-pending {
+  background: #0f1714;
+  border-color: #2a3a34;
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .summary-origins-top strong {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .summary-origins-top span,
+html[data-theme="dark"] .summary-bar-row {
+  color: #a0b2ab;
+}
+
+html[data-theme="dark"] .summary-bar-track {
+  background: #1b2925;
+}
+
+html[data-theme="dark"] .summary-bar-fill {
+  background: #6fb7a0;
+}
+
+html[data-theme="dark"] .summary-bar-row b {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .summary-empty {
+  background: linear-gradient(135deg, #1a3a31 0%, #234a3f 58%, #2c5b4d 100%);
+  box-shadow: 0 16px 40px #0008;
+}
+
+html[data-theme="dark"] .summary-cta {
+  background: #eaf3ef;
+  color: #1d3a32;
+}
+
+html[data-theme="dark"] .summary-cta:hover {
+  background: #fff;
+}
+
 /* Printing always uses the light palette. */
 @media print {
   html[data-theme="dark"] {
@@ -1885,6 +2028,16 @@ html[data-theme="dark"] .food-note-sub {
   html[data-theme="dark"] body {
     background: #fff;
     color: #202b2a;
+  }
+
+  html[data-theme="dark"] .origins-low-coverage {
+    background: #fff8ea !important;
+    border-color: #d9a441 !important;
+    color: #5b3d00 !important;
+  }
+
+  html[data-theme="dark"] .origins-low-coverage strong {
+    color: #7a4d00 !important;
   }
 
   html[data-theme="dark"] .finding,
@@ -1941,6 +2094,39 @@ html[data-theme="dark"] .food-note-sub {
   html[data-theme="dark"] .food-gene-note,
   html[data-theme="dark"] .food-sources,
   html[data-theme="dark"] .food-note {
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .summary-card,
+  html[data-theme="dark"] .summary-stat,
+  html[data-theme="dark"] .summary-empty,
+  html[data-theme="dark"] .summary-pending,
+  html[data-theme="dark"] .summary-dataset {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .summary-header p,
+  html[data-theme="dark"] .summary-card h2,
+  html[data-theme="dark"] .summary-stat strong,
+  html[data-theme="dark"] .summary-stat strong small,
+  html[data-theme="dark"] .summary-stat span,
+  html[data-theme="dark"] .summary-open,
+  html[data-theme="dark"] .summary-subhead,
+  html[data-theme="dark"] .summary-list li,
+  html[data-theme="dark"] .summary-item-name b,
+  html[data-theme="dark"] .summary-item-name small,
+  html[data-theme="dark"] .summary-item-meta,
+  html[data-theme="dark"] .summary-item-meta b,
+  html[data-theme="dark"] .summary-evidence,
+  html[data-theme="dark"] .summary-origins-top strong,
+  html[data-theme="dark"] .summary-origins-top span,
+  html[data-theme="dark"] .summary-bar-row,
+  html[data-theme="dark"] .summary-bar-row b,
+  html[data-theme="dark"] .summary-caveat,
+  html[data-theme="dark"] .summary-note,
+  html[data-theme="dark"] .summary-empty :is(.eyebrow, h2, p) {
     color: #202b2a !important;
   }
 }

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="metabolism.css" />
   <link rel="stylesheet" href="origins.css" />
   <link rel="stylesheet" href="food.css" />
+  <link rel="stylesheet" href="summary.css" />
   <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
@@ -19,6 +20,7 @@
     <a class="brand" href="#" aria-label="Helix home"><span class="brand-mark">h</span></a>
     <nav aria-label="Primary navigation">
       <button class="rail-item active" id="navOverview" aria-label="Overview" title="Overview" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+      <a class="rail-item rail-summary" id="navSummary" href="#synthese" aria-label="Summary" aria-controls="summaryView" title="Summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19"/><path d="M9.8 12.2h6M9.8 15.4h6"/></svg></a>
       <a class="rail-item rail-metabolism" id="navMetabolism" href="#metabolisme" aria-label="Metabolism" aria-controls="metabolismView" title="Metabolism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-5.2 8.6A3 3 0 0 0 7.4 21h9.2a3 3 0 0 0 2.6-4.4L14 8V3M7.4 16h9.2M9 12h6"/></svg></a>
       <a class="rail-item rail-food" id="navFood" href="#alimentation" aria-label="Food" aria-controls="foodView" title="Food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.2c-1.4-1.2-3.4-1.4-5-.2-2.3 1.8-2.2 6 .2 9.1 1.2 1.5 2.6 2.2 4.8 2.2s3.6-.7 4.8-2.2c2.4-3.1 2.5-7.3.2-9.1-1.6-1.2-3.6-1-5 .2Z"/><path d="M12 7.2c.1-1.9 1.4-3.4 3.2-3.9"/></svg></a>
       <a class="rail-item rail-origins" id="navOrigins" href="#origines" aria-label="Origins" aria-controls="originsView" title="Origins"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.7 2.6 2.7 14.4 0 17M12 3.5c-2.7 2.6-2.7 14.4 0 17"/></svg></a>
@@ -48,6 +50,7 @@
       </aside>
     </section><footer>Made for curious minds <span>·</span> Your DNA stays yours</footer>
     </div>
+    <section id="summaryView" class="summary" hidden aria-labelledby="summaryTitle"></section>
     <section id="metabolismView" class="metabolism" hidden aria-labelledby="metabolismTitle">
       <header class="metabolism-header">
         <div class="eyebrow">YOUR METABOLISM</div>
@@ -135,5 +138,6 @@
   <script src="worldmap.js"></script>
   <script src="origins.js"></script>
   <script src="food.js"></script>
+  <script src="summary.js"></script>
 </body>
 </html>

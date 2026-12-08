@@ -32,11 +32,15 @@ MAX_ARCHIVE_ENTRIES = 4096
 MAX_ARCHIVE_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
 MAX_ARCHIVE_FILE_BYTES = 1024 * 1024 * 1024
 MAX_RAW_ARCHIVE_FILES = 50
+EXTRACTION_HINT = (
+    "For a large multi-sample PLINK set, run scripts/extract_plink_profiles.py "
+    "and upload one extracted profile."
+)
 LOOPBACK_HOSTNAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 CSRF_HEADER = "X-Helix-Request"
 STATIC_FILES = {
-    "index.html", "app.js", "language.js", "theme.js", "metabolism.js", "food.js", "origins.js", "worldmap.js",
-    "styles.css", "theme.css", "metabolism.css", "food.css", "origins.css",
+    "index.html", "app.js", "language.js", "theme.js", "metabolism.js", "food.js", "origins.js", "summary.js", "worldmap.js",
+    "styles.css", "theme.css", "metabolism.css", "food.css", "origins.css", "summary.css",
     "data/snpedia_top500.json", "data/metabolism.json", "data/food.json", "data/medications.json", "data/origins.json",
     "data/SNPEDIA_DATA_SOURCE.txt", "data/genes/README.txt",
 }
@@ -50,6 +54,7 @@ SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Content-Security-Policy": (
         "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
         "connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; "
@@ -137,6 +142,15 @@ def host_is_allowed(
     return port is None or port == server_port
 
 
+def is_loopback_host(value: str) -> bool:
+    """Return True only for an explicit loopback bind value."""
+    value = (value or "").strip()
+    if value.lower() in {"::1", "[::1]"}:
+        return True
+    hostname, _ = split_host_header(value)
+    return hostname in LOOPBACK_HOSTNAMES
+
+
 def origin_is_allowed(
     origin: str,
     server_port: int,
@@ -178,6 +192,30 @@ def request_is_allowed(
     return True, ""
 
 
+def session_id_from(payload: object) -> str:
+    """Return a usable session ID without trusting the JSON value's type."""
+    if not isinstance(payload, dict):
+        return ""
+    value = payload.get("sessionId")
+    return value if isinstance(value, str) else ""
+
+
+def parse_dataset_calls(dataset: dict, sample_index: int) -> tuple[dict[str, tuple[str, str]], dict]:
+    """Parse the selected dataset and reject it when no usable calls remain."""
+    if dataset["format"] == "PLINK binary":
+        calls, counts = parse_plink_calls(dataset, sample_index)
+    else:
+        if sample_index != 0:
+            raise ValueError("Raw DNA text datasets contain a single sample.")
+        calls, counts = parse_raw_calls(Path(dataset["path"]))
+    if not calls:
+        raise ValueError(
+            "No usable A/C/G/T genotypes were found in the selected dataset. "
+            "Check that it contains rsID-named SNVs and try again."
+        )
+    return calls, counts
+
+
 def extract_zip_member(archive: zipfile.ZipFile, item: zipfile.ZipInfo, destination: Path, budget: list[int]) -> None:
     """Stream one member to disk while enforcing the shared extraction budget."""
     with archive.open(item) as source, destination.open("wb") as target:
@@ -189,7 +227,7 @@ def extract_zip_member(archive: zipfile.ZipFile, item: zipfile.ZipInfo, destinat
             if budget[0] < 0:
                 raise ValueError(
                     "This ZIP expands beyond the local extraction limit. "
-                    "Extract one dataset and upload it directly."
+                    "Extract one dataset and upload it directly. " + EXTRACTION_HINT
                 )
             target.write(chunk)
 
@@ -278,13 +316,13 @@ def zip_datasets(path: Path, directory: Path) -> list[dict]:
         if len(entries) > MAX_ARCHIVE_ENTRIES:
             raise ValueError(
                 f"This ZIP contains {len(entries)} files; the local limit is {MAX_ARCHIVE_ENTRIES}. "
-                "Extract the dataset you need and upload it directly."
+                "Extract the dataset you need and upload it directly. " + EXTRACTION_HINT
             )
         declared_bytes = sum(item.file_size for item in entries)
         if declared_bytes > MAX_ARCHIVE_TOTAL_BYTES:
             raise ValueError(
                 "This ZIP declares more uncompressed data than the local extraction limit. "
-                "Extract one dataset and upload it directly."
+                "Extract one dataset and upload it directly. " + EXTRACTION_HINT
             )
         budget = [MAX_ARCHIVE_TOTAL_BYTES]
         by_stem: dict[str, dict[str, zipfile.ZipInfo]] = {}
@@ -304,7 +342,8 @@ def zip_datasets(path: Path, directory: Path) -> list[dict]:
                 destination = prefix.with_suffix(extension)
                 if files[extension].file_size > MAX_ARCHIVE_FILE_BYTES:
                     raise ValueError(
-                        f"{files[extension].filename} exceeds the local per-file extraction limit."
+                        f"{files[extension].filename} exceeds the local per-file extraction limit. "
+                        + EXTRACTION_HINT
                     )
                 extract_zip_member(archive, files[extension], destination, budget)
                 extracted[extension] = destination
@@ -589,6 +628,7 @@ def analyze_calls(calls: dict[str, tuple[str, str]], counts: dict, input_forward
 
 
 PALINDROMIC = frozenset({frozenset("AT"), frozenset("CG")})
+MIN_RELIABLE_ORIGINS_MARKERS = 20
 _origins_cache: dict | None = None
 _origins_cache_mtime: float | None = None
 
@@ -896,6 +936,8 @@ def estimate_origins(
         "missing": missing,
         "palindromic": palindromic,
         "unmapped": unmapped,
+        "minimum": MIN_RELIABLE_ORIGINS_MARKERS,
+        "reliable": len(observations) >= MIN_RELIABLE_ORIGINS_MARKERS,
     }
     result = {
         "available": bool(observations),
@@ -968,6 +1010,9 @@ def estimate_origins(
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "HelixLocal/1.0"
+
+    def version_string(self) -> str:
+        return self.server_version
 
     def log_message(self, _format: str, *args) -> None:
         return
@@ -1046,7 +1091,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.analyze()
         if parsed.path == "/api/reset":
             payload = self.read_json()
-            session = SESSIONS.pop(payload.get("sessionId", ""), None)
+            session_id = session_id_from(payload)
+            if not session_id:
+                return self.send_json(400, {"error": "A valid session ID is required."})
+            session = SESSIONS.pop(session_id, None)
             if session:
                 shutil.rmtree(session["directory"], ignore_errors=True)
             return self.send_json(200, {"cleared": True})
@@ -1060,9 +1108,10 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if length < 0 or length > 16 * 1024 * 1024:
                 return {}
-            return json.loads(self.rfile.read(length) or b"{}")
+            payload = json.loads(self.rfile.read(length) or b"{}")
         except (ValueError, json.JSONDecodeError):
             return {}
+        return payload if isinstance(payload, dict) else {}
 
     def import_file(self, parsed) -> None:
         prune_stale_sessions_if_due()
@@ -1107,7 +1156,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def analyze(self) -> None:
         payload = self.read_json()
-        session = SESSIONS.get(payload.get("sessionId", ""))
+        session_id = session_id_from(payload)
+        session = SESSIONS.get(session_id) if session_id else None
         if not session:
             return self.send_json(404, {"error": "This local import session has expired. Import the file again."})
         dataset = next((item for item in session["datasets"] if item["id"] == payload.get("datasetId")), None)
@@ -1115,12 +1165,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"error": "The selected dataset was not found."})
         try:
             sample_index = int(payload.get("sampleIndex", 0))
-            if dataset["format"] == "PLINK binary":
-                calls, counts = parse_plink_calls(dataset, sample_index)
-            else:
-                if sample_index != 0:
-                    raise ValueError("Raw DNA text datasets contain a single sample.")
-                calls, counts = parse_raw_calls(Path(dataset["path"]))
+            calls, counts = parse_dataset_calls(dataset, sample_index)
             result = analyze_calls(calls, counts, input_forward=dataset.get("inputForward", True))
             panel = load_origins_panel()
             if panel:
@@ -1140,7 +1185,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Helix local SNPedia analysis server")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=4173)
+    parser.add_argument(
+        "--allow-remote",
+        action="store_true",
+        help="Allow a non-loopback bind. This exposes unencrypted DNA data without authentication.",
+    )
     args = parser.parse_args()
+    if not is_loopback_host(args.host) and not args.allow_remote:
+        raise SystemExit(
+            f"Refusing to bind {args.host!r}: Helix is local-only by default. "
+            "Use --host 127.0.0.1, or pass --allow-remote explicitly if you understand "
+            "that the app has no authentication and stores DNA unencrypted."
+        )
+    if not is_loopback_host(args.host):
+        print(
+            "WARNING: binding beyond loopback. Helix has no authentication and stores "
+            "uploaded DNA unencrypted. Use only on a trusted network."
+        )
     if not DATABASE.exists():
         raise SystemExit(
             f"SNPedia database not found: {DATABASE}. "

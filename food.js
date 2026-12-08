@@ -269,9 +269,9 @@
         <span class="food-personalized">${t('PERSONALIZED', 'PERSONNALISÉ')}</span>
       </div>
       <div class="food-hero-stats">
-        <div><strong>${withVariants}<small>/${states.length}</small></strong><span>${t('topics with variants', 'thèmes avec variants')}</span></div>
-        <div><strong>${genesWith.size}<small>/${genes.size}</small></strong><span>${t('genes with variants', 'gènes avec variants')}</span></div>
-        <div><strong>${variantCount}</strong><span>${t('variants in these genes', 'variants dans ces gènes')}</span></div>
+        <div><strong>${withVariants}<small>/${states.length}</small></strong><span>${t(withVariants === 1 ? 'topic with variants' : 'topics with variants', withVariants === 1 ? 'thème avec variants' : 'thèmes avec variants')}</span></div>
+        <div><strong>${genesWith.size}<small>/${genes.size}</small></strong><span>${t(genesWith.size === 1 ? 'gene with variants' : 'genes with variants', genesWith.size === 1 ? 'gène avec variants' : 'gènes avec variants')}</span></div>
+        <div><strong>${variantCount}</strong><span>${t(variantCount === 1 ? 'variant in these genes' : 'variants in these genes', variantCount === 1 ? 'variant dans ces gènes' : 'variants dans ces gènes')}</span></div>
         <div class="${maxMagnitude >= 3 ? 'attention' : ''}"><strong>${maxMagnitude ? maxMagnitude.toFixed(1) : '—'}</strong><span>${t('highest SNPedia magnitude', 'magnitude SNPedia la plus élevée')}</span></div>
       </div>
       <p class="food-hero-note">${t('These are SNPedia research annotations for variants present in your file, not a diet prescription or a prediction of how food affects you.', 'Ce sont des annotations de recherche SNPedia pour les variants présents dans ton fichier, pas une prescription alimentaire ni une prédiction de l’effet des aliments sur toi.')}</p>
@@ -355,7 +355,8 @@
       : renderEmptyResults(userData);
 
     elements.status.textContent = filtered.length
-      ? t(`${filtered.length} of ${states.length} topics`, `${filtered.length} thèmes sur ${states.length}`)
+      ? t(`${filtered.length} of ${states.length} topics`,
+          `${filtered.length} ${filtered.length === 1 ? 'thème' : 'thèmes'} sur ${states.length}`)
       : t('No topics match these filters.', 'Aucun thème ne correspond à ces filtres.');
     elements.reset.hidden = !(query || category !== 'all' || onlyMine);
   }
@@ -440,29 +441,82 @@
     }
   }
 
-  async function loadCatalog() {
-    if (loading) return;
+  let loadPromise = null;
+  function loadCatalog() {
+    if (catalog) return Promise.resolve();
+    if (loadPromise) return loadPromise;
     loading = true;
     renderShell();
-    try {
-      const response = await fetch('./data/food.json');
-      if (!response.ok) throw new Error('Catalog request failed');
-      const data = await response.json();
-      if (!Array.isArray(data.topics) || !Array.isArray(data.categories) || !data.sources) {
-        throw new Error('Invalid catalog');
+    loadPromise = (async () => {
+      try {
+        const response = await fetch('./data/food.json');
+        if (!response.ok) throw new Error('Catalog request failed');
+        const data = await response.json();
+        if (!Array.isArray(data.topics) || !Array.isArray(data.categories) || !data.sources) {
+          throw new Error('Invalid catalog');
+        }
+        catalog = data;
+        renderShell();
+        renderContent();
+      } catch {
+        catalog = null;
+        loading = false;
+        renderShell();
+      } finally {
+        loading = false;
+        loadPromise = null;
       }
-      catalog = data;
-      loading = false;
-      renderShell();
-      renderContent();
-    } catch {
-      catalog = null;
-      loading = false;
-      renderShell();
-    } finally {
-      loading = false;
-    }
+    })();
+    return loadPromise;
   }
+
+  // Compact recap consumed by the Summary tab. It reuses the same gene/rsID
+  // matching as the full food view.
+  function summaryData() {
+    if (!catalog) return null;
+    const userData = collectUserData();
+    const states = catalog.topics.map(topic => ({topic, state: topicState(topic, userData)}));
+    const withVariants = states
+      .filter(item => item.state.variantCount > 0)
+      .sort((a, b) => (b.state.variantCount - a.state.variantCount)
+        || (b.state.maxMagnitude - a.state.maxMagnitude)
+        || bi(a.topic.title).localeCompare(bi(b.topic.title), language(), {sensitivity: 'base'}));
+    const genes = new Set();
+    const genesWith = new Set();
+    let variantCount = 0;
+    let maxMagnitude = 0;
+    for (const {state} of states) {
+      variantCount += state.variantCount;
+      maxMagnitude = Math.max(maxMagnitude, state.maxMagnitude);
+      for (const gene of state.genes) {
+        genes.add(gene.symbol);
+        if (gene.variants.length) genesWith.add(gene.symbol);
+      }
+    }
+    return {
+      hasProfile: Boolean(userData.report),
+      total: states.length,
+      withVariants: withVariants.length,
+      genesWith: genesWith.size,
+      geneTotal: genes.size,
+      variantCount,
+      maxMagnitude,
+      top: withVariants.slice(0, 3).map(({topic, state}) => ({
+        key: topic.key,
+        title: bi(topic.title),
+        category: categoryLabel(topic.category),
+        evidence: evidenceLabel(topic.evidence),
+        evidenceKey: topic.evidence,
+        variantCount: state.variantCount,
+        maxMagnitude: state.maxMagnitude,
+      })),
+    };
+  }
+
+  window.helixFoodSummary = async () => {
+    await loadCatalog();
+    return summaryData();
+  };
 
   function syncView() {
     if (window.helixActiveView !== 'food') return;

@@ -4,6 +4,8 @@
     ['.privacy', 'Local', 'Local', 'direct'],
     ['#navOverview', 'Overview', 'Vue d’ensemble', 'title'],
     ['#navOverview', 'Overview', 'Vue d’ensemble', 'aria-label'],
+    ['#navSummary', 'Summary', 'Synthèse', 'title'],
+    ['#navSummary', 'Summary', 'Synthèse', 'aria-label'],
     ['#navMetabolism', 'Metabolism', 'Métabolisme', 'title'],
     ['#navMetabolism', 'Metabolism', 'Métabolisme', 'aria-label'],
     ['#navFood', 'Food', 'Alimentation', 'title'],
@@ -124,6 +126,7 @@
     try { localStorage.setItem('helix-language', nextLanguage); } catch {}
     document.documentElement.lang = nextLanguage;
     document.querySelector('#metabolismView')?.setAttribute('lang', nextLanguage);
+    document.querySelector('#summaryView')?.setAttribute('lang', nextLanguage);
     document.querySelector('#foodView')?.setAttribute('lang', nextLanguage);
     document.querySelector('#originsView')?.setAttribute('lang', nextLanguage);
     document.querySelectorAll('.language-picker button').forEach(button => {

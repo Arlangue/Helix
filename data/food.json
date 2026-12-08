@@ -448,7 +448,7 @@
           "role": { "en": "Fat detection and transport", "fr": "Détection et transport des graisses" },
           "note": {
             "en": "Oral CD36 is one of several contributors to fat perception.",
-            "fr": "Le CD36 oral est l’un des plusieurs acteurs de la perception du gras."
+            "fr": "Le CD36 oral est l’un des multiples acteurs de la perception du gras."
           }
         }
       ],
@@ -966,7 +966,7 @@
       },
       "detail": {
         "en": "rs61816761 (R501X) is one of several FLG loss-of-function variants. FLG variants are strongly associated with ichthyosis vulgaris and eczema. Eczema and a damaged skin barrier are associated with a higher chance of food sensitization, but sensitization (a positive IgE test) is not the same as a clinical food allergy.",
-        "fr": "rs61816761 (R501X) est l’un des plusieurs variants perte de fonction de FLG. Les variants de FLG sont fortement associés à l’ichtyose vulgaire et à l’eczéma. L’eczéma et une barrière cutanée altérée sont associés à une probabilité plus élevée de sensibilisation alimentaire, mais la sensibilisation (un test IgE positif) n’est pas la même chose qu’une allergie alimentaire clinique."
+        "fr": "rs61816761 (R501X) est l’un des multiples variants perte de fonction de FLG. Les variants de FLG sont fortement associés à l’ichtyose vulgaire et à l’eczéma. L’eczéma et une barrière cutanée altérée sont associés à une probabilité plus élevée de sensibilisation alimentaire, mais la sensibilisation (un test IgE positif) n’est pas la même chose qu’une allergie alimentaire clinique."
       },
       "caveat": {
         "en": "Do not eliminate foods based on a genetic result. Food allergy diagnosis requires a clinical history, and often skin or IgE testing interpreted by an allergist. Unnecessary elimination can harm nutrition and growth.",
@@ -981,7 +981,7 @@
           "role": { "en": "Skin barrier", "fr": "Barrière cutanée" },
           "note": {
             "en": "R501X is one of several loss-of-function variants in FLG; a single SNP does not capture all of them.",
-            "fr": "R501X est l’un des plusieurs variants perte de fonction de FLG ; un seul SNP ne les capture pas tous."
+            "fr": "R501X est l’un des multiples variants perte de fonction de FLG ; un seul SNP ne les capture pas tous."
           }
         }
       ],

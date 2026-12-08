@@ -165,6 +165,16 @@ class PlinkTests(unittest.TestCase):
         self.assertEqual(counts["missingCalls"], 1)
         self.assertEqual(counts["unsupportedMarkers"], 0)
 
+    def test_zero_usable_calls_are_rejected_for_analysis(self) -> None:
+        paths = self.write_set(
+            "17 rs1042522 0 7579472 A C\n",
+            b"\x6c\x1b\x01\x01",
+        )
+        with self.assertRaises(ValueError):
+            server.parse_dataset_calls(
+                {"format": "PLINK binary", "sampleCount": 1, "paths": paths}, 0
+            )
+
 
 class OrientationTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -301,6 +311,8 @@ class OriginsEstimatorTests(unittest.TestCase):
         self.assertEqual(result["topRegion"], "A")
         self.assertAlmostEqual(result["regions"][0]["probability"], 1.0, places=3)
         self.assertAlmostEqual(sum(item["probability"] for item in result["regions"]), 1.0, places=5)
+        self.assertFalse(result["coverage"]["reliable"])
+        self.assertEqual(result["coverage"]["minimum"], server.MIN_RELIABLE_ORIGINS_MARKERS)
 
     def test_opposite_genotypes_favour_the_other_region(self) -> None:
         result = server.estimate_origins({"rs1": ("G", "G"), "rs2": ("T", "T")}, self.panel)
@@ -405,6 +417,7 @@ class OriginsPanelTests(unittest.TestCase):
                 }
                 result = server.estimate_origins(calls, panel, bootstrap=0)
                 self.assertTrue(result["available"])
+                self.assertTrue(result["coverage"]["reliable"])
                 self.assertEqual(result["topRegion"], region)
                 self.assertGreaterEqual(result["coverage"]["used"], 150)
                 self.assertTrue(all(item["super"] == region for item in result["nearest"]))
@@ -513,6 +526,14 @@ class StaticAssetTests(unittest.TestCase):
         self.assertIn("data/origins.json", server.STATIC_FILES)
         self.assertIn("worldmap.js", server.STATIC_FILES)
 
+    def test_origins_low_coverage_is_flagged(self) -> None:
+        script = (ROOT / "origins.js").read_text(encoding="utf-8")
+        styles = (ROOT / "origins.css").read_text(encoding="utf-8")
+        self.assertIn("coverage?.reliable === false", script)
+        self.assertIn("origins-low-coverage", script)
+        self.assertIn("LOW COVERAGE", script)
+        self.assertIn(".origins-low-coverage", styles)
+
     def test_population_flag_assets_are_served(self) -> None:
         for code in server.FLAG_CODES:
             path = f"assets/population-flags/{code}.svg"
@@ -556,11 +577,30 @@ class StaticAssetTests(unittest.TestCase):
                 server.SESSION_DIR = original
 
 
+class PayloadTests(unittest.TestCase):
+    def test_session_id_requires_a_string(self) -> None:
+        self.assertEqual(server.session_id_from({"sessionId": "abc"}), "abc")
+        for value in (None, [], {}, 1, True):
+            with self.subTest(value=value):
+                self.assertEqual(server.session_id_from({"sessionId": value}), "")
+        for payload in (None, [], "x", 1):
+            with self.subTest(payload=payload):
+                self.assertEqual(server.session_id_from(payload), "")
+
+
 class SecurityTests(unittest.TestCase):
     def test_loopback_hosts_are_allowed(self) -> None:
         for host in ("127.0.0.1:4173", "localhost:4173", "[::1]:4173", "127.0.0.1"):
             with self.subTest(host=host):
                 self.assertTrue(server.host_is_allowed(host, 4173))
+
+    def test_loopback_bind_detection_is_strict(self) -> None:
+        for host in ("127.0.0.1", "localhost", "::1", "[::1]"):
+            with self.subTest(host=host):
+                self.assertTrue(server.is_loopback_host(host))
+        for host in ("", "0.0.0.0", "::", "192.168.1.5", "example.org"):
+            with self.subTest(host=host):
+                self.assertFalse(server.is_loopback_host(host))
 
     def test_foreign_and_wrong_port_hosts_are_rejected(self) -> None:
         for host in ("evil.example:4173", "127.0.0.1:5000", "", "127.0.0.1:notaport"):

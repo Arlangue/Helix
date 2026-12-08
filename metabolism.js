@@ -792,31 +792,73 @@
          <p>${userData.report ? t('Try another category, clear the search, or turn off “Only my variants”.', 'Essaie une autre catégorie, efface la recherche ou désactive « Seulement mes variants ».') : t('Clear the search or choose another category.', 'Efface la recherche ou choisis une autre catégorie.')}</p></div>`;
   }
 
-  async function loadMetabolism() {
-    if (loading) return;
+  let loadPromise = null;
+  function loadMetabolism() {
+    if (catalog) return Promise.resolve();
+    if (loadPromise) return loadPromise;
     loading = true;
     retry.hidden = true;
     status.textContent = t('Loading local catalog…', 'Chargement du catalogue local…');
-    try {
-      const responses = await Promise.all([fetch('./data/metabolism.json'), fetch('./data/medications.json')]);
-      if (responses.some(response => !response.ok)) throw new Error('Catalog request failed');
-      const [data, medicationData] = await Promise.all(responses.map(response => response.json()));
-      reference = await geneReference;
-      catalog = data;
-      medications = medicationData;
-      buildIndex();
-      buildMedicationIndex();
-      renderMetabolism();
-    } catch {
-      catalog = undefined;
-      profileBox.replaceChildren();
-      results.replaceChildren();
-      status.textContent = t('The local catalog is temporarily unavailable.', 'Le catalogue local est momentanément indisponible.');
-      retry.hidden = false;
-    } finally {
-      loading = false;
-    }
+    loadPromise = (async () => {
+      try {
+        const responses = await Promise.all([fetch('./data/metabolism.json'), fetch('./data/medications.json')]);
+        if (responses.some(response => !response.ok)) throw new Error('Catalog request failed');
+        const [data, medicationData] = await Promise.all(responses.map(response => response.json()));
+        reference = await geneReference;
+        catalog = data;
+        medications = medicationData;
+        buildIndex();
+        buildMedicationIndex();
+        renderMetabolism();
+      } catch {
+        catalog = undefined;
+        profileBox.replaceChildren();
+        results.replaceChildren();
+        status.textContent = t('The local catalog is temporarily unavailable.', 'Le catalogue local est momentanément indisponible.');
+        retry.hidden = false;
+      } finally {
+        loading = false;
+        loadPromise = null;
+      }
+    })();
+    return loadPromise;
   }
+
+  // Compact recap consumed by the Summary tab. The same gene-level matching as
+  // the full view, so the two tabs never disagree about what matched.
+  function summaryData() {
+    if (!catalog) return null;
+    const state = profileState();
+    const userData = collectUserData(state.findings);
+    userData.report = state.report;
+    const {entries} = buildEntries(userData);
+    const withVariants = entries
+      .filter(entry => entry.hasVariants)
+      .sort((a, b) => (b.alteredGenes - a.alteredGenes) || (b.impactScore - a.impactScore)
+        || (b.variantCount - a.variantCount) || (b.maxMagnitude - a.maxMagnitude));
+    return {
+      hasProfile: Boolean(state.report),
+      total: entries.length,
+      withVariants: withVariants.length,
+      geneCount: userData.geneCount,
+      relatedGeneCount: relatedGenes.size,
+      variantCount: userData.variantCount,
+      maxMagnitude: userData.maxMagnitude,
+      top: withVariants.slice(0, 3).map(entry => ({
+        name: entry.name,
+        kind: entry.kind,
+        types: [...entry.types],
+        variantCount: entry.variantCount,
+        maxMagnitude: entry.maxMagnitude,
+        alteredGenes: entry.alteredGenes,
+      })),
+    };
+  }
+
+  window.helixMetabolismSummary = async () => {
+    await loadMetabolism();
+    return summaryData();
+  };
 
   function syncView() {
     if (window.helixActiveView !== 'metabolism') return;

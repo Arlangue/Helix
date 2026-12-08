@@ -542,6 +542,18 @@
   line-height: 1.6;
 }
 
+.origins-low-coverage {
+  padding: 12px 14px;
+  border: 1px solid #d9a441;
+  border-radius: 10px;
+  background: #fff8ea;
+  color: #5b3d00;
+}
+
+.origins-low-coverage strong {
+  color: #7a4d00;
+}
+
 .origins-unavailable {
   margin-top: 24px;
 }
