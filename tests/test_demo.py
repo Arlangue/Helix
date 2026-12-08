@@ -51,6 +51,15 @@ class DemoAssetTests(unittest.TestCase):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn("window.helixLoadDemo", app)
 
+    def test_demo_payload_reports_consumer_array_scale(self):
+        payload = json.loads((ROOT / "data" / "demo-profile.json").read_text(encoding="utf-8"))
+        summary = payload["report"]["summary"]
+        self.assertGreaterEqual(summary["inputMarkers"], 500_000)
+        self.assertEqual(summary["inputMarkers"], payload["report"]["dataset"]["markerCount"])
+        self.assertGreater(summary["unmatchedCalls"], 500_000)
+        # Padding calls are only counted; they must never be serialized per-call.
+        self.assertNotIn("rs9000000", json.dumps(payload))
+
     def test_demo_hides_import_controls(self):
         css = (ROOT / "demo.css").read_text(encoding="utf-8")
         # .upload sets display:flex, which otherwise beats the hidden attribute.

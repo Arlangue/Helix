@@ -104,6 +104,16 @@ and the synthetic Food fixture. It does not start `server.py`, does not upload o
 DNA, and disables the file picker and session controls. The banner and report label the
 profile as synthetic.
 
+The curated synthetic calls are padded with rsIDs above the dbSNP range so the report
+shows a realistic consumer-array scale (600,000 genotypes read by default). The padding
+cannot match a SNPedia page, so every finding still comes from the curated synthetic set,
+the padding is only counted as unmatched calls, and the payload stays the size of the
+findings. Change the scale with `--markers`:
+
+```powershell
+python scripts/build_demo_profile.py --markers 640000
+```
+
 Regenerate the demo fixture and payload after changing the reference data or annotation
 logic:
 
