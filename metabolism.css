@@ -627,11 +627,6 @@
   font-style: italic;
 }
 
-.metabolism-mark.courant {
-  background: #f7f2e6;
-  color: #7f6a3f;
-}
-
 .metabolism-mark.psychoactif {
   background: #f3eef8;
   color: #6f5b8b;
@@ -644,10 +639,6 @@
 
 .metabolism-card.has-personal-data .metabolism-mark {
   background: #dcece3;
-}
-
-.metabolism-card.has-personal-data .metabolism-mark.courant {
-  background: #f3e9d2;
 }
 
 .metabolism-card.has-personal-data .metabolism-mark.psychoactif {
@@ -688,11 +679,6 @@
   font-weight: 700;
   letter-spacing: .6px;
   text-transform: uppercase;
-}
-
-.metabolism-tag.courant {
-  background: #f7f2e6;
-  color: #7f6a3f;
 }
 
 .metabolism-tag.psychoactif {
@@ -740,8 +726,6 @@
 }
 
 .metabolism-summary {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 12px 0 0;
   padding: 9px 11px;
   border-left: 2px solid #cfe1d8;
@@ -750,8 +734,7 @@
   color: #52635d;
   font-size: 12px;
   line-height: 1.55;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 
 .metabolism-summary-label {

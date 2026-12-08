@@ -107,6 +107,7 @@ data/snpedia.sqlite     216k-page SNPedia snapshot (large)
 data/snpedia.sqlite.gz  compressed restore copy
 data/genes/             generated per-letter gene detail partitions + index
 data/metabolism.json    45 genes / 110 associations / 46 substances / bilingual labels
+                        and plain-language copy
 data/food.json          19 food/nutrition topics, 6 categories and bilingual source links
 data/medications.json   generated bilingual medication/rank/evidence snapshot
 data/medication_purposes.json
@@ -234,6 +235,23 @@ python server.py --host 192.168.1.5 --allow-remote
   "No annotated variant" means no SNPedia genotype entry matched in the analyzed
   results, never that the allele is absent. Food copy and source links live in
   `data/food.json`; do not add personal genotypes to that file.
+- Every food topic carries a bilingual `plain` paragraph: the gene impact in everyday
+  words, shown above the optional detail. Keep it jargon-light and about mechanism only
+  — no intake, supplement or elimination advice, and no claim the `summary`, `detail`
+  or `caveat` does not already support.
+- Every tab repeats that pattern: the shared `helixPlainWords` / `.plain-words` block
+  puts an “In plain words” line on report findings, summary cards, metabolism
+  substance/medicine cards and origins region cards. It must restate the tab’s existing
+  caveat, never add a diagnosis, risk, dose or diet claim, and keep the label bilingual.
+  Metabolism substance copy lives in the `plain` map in `data/metabolism.json` (one
+  bilingual entry per substance, mechanism only, no genotypes); medicine copy is derived
+  from the generated catalog claims. Do not put personal genotypes in that file.
+- A shared `helixSnpediaNote` / `.snpedia-note` block quotes one SNPedia genotype entry
+  on substance, medicine, food and summary cards. It only appears when the note names the
+  card's own substance, medicine or topic (catalog label, brand alias or topic title), so
+  a Plavix note reached through CYP2C19 never reads as a claim on an unrelated drug or
+  food card. Keep the SNPedia text attributed, marked `lang="en"`, and paired with the
+  tab's own caveat; neutral star-allele notes stay in the per-gene detail.
 - `food.js`, `food.css` and `data/food.json` must stay in `STATIC_FILES`. Keep every
   food topic and source bilingual and keep the evidence levels inside the declared set.
 - The origins view is a coarse affinity estimate, not an ancestry test. Keep the
@@ -256,15 +274,16 @@ python server.py --host 192.168.1.5 --allow-remote
 - The view router in `app.js` owns tab visibility, rail active state, breadcrumbs and
   focus. Feature scripts react to `helix-view-changed` and must not toggle other views.
 - Analysis keeps the view it started from: `analyzeProfile` must not rewrite
-  `location.hash` or force Overview. Only the Overview view scrolls to the new findings
-  after analysis; the Summary, Metabolism, Food and Origins views refresh in place.
+  `location.hash`, force Overview or move the scroll position. Every view stays where the
+  person was after analysis and refreshes in place.
 - The report card, the Summary, Metabolism, Food and Origins heroes show the dataset
   name only. Sample identifiers appear solely in the multi-profile chooser via
   `window.helixProfileLabel()`, which hides PLINK placeholder family IDs (`0`, `-9`).
 - The origins estimate uses the raw plus-strand calls, consistent with the rest of the
   app; palindromic A/T and C/G markers are skipped because orientation is ambiguous.
 - Preserve the English `en` object in `data/metabolism.json`; the coverage test checks
-  that every French substance, role and source has an English label.
+  that every French substance, role and source has an English label. The `plain` map must
+  cover every catalog substance with both languages and must not contain genotypes.
 - Uploaded data remains unencrypted on disk. Do not add background copying, syncing or
   logging of session contents.
 
@@ -420,7 +439,9 @@ Add tests for:
   limits, PLINK validation, or strand handling.
 - The origins estimate keeps its panel provenance, bootstrap intervals, stability and
   component caveats, mixture caveat and schematic world-outline wording; no personal
-  genotype is added to reference data. The nearest-reference list keeps its
-  relative-similarity wording and flag caveat; flags never assign a country.
+  genotype is added to reference data. The nearest-reference list normalizes the
+  listed similarities to a 100% total while keeping its "not an ancestry share"
+  wording and flag caveat; the split is a proportion within that list, not an ancestry
+  composition, and flags never assign a country.
 - README/AGENTS.md and `audit/2026-12-08-AUDIT.md` are updated if the architecture, commands,
   user-facing behavior or residual risks changed.

@@ -59,8 +59,11 @@ class FoodCatalogTests(unittest.TestCase):
             self.assertIn(topic["category"], categories, f"{path} has an unknown category")
             used_categories.add(topic["category"])
             self.assertIn(topic["evidence"], levels, f"{path} has an unknown evidence level")
-            for field in ("title", "summary", "detail", "caveat"):
+            for field in ("title", "summary", "plain", "detail", "caveat"):
                 bilingual(topic[field], f"{path}.{field}", self)
+            self.assertGreaterEqual(len(topic["plain"]["en"]), 120, f"{path}.plain is too thin")
+            self.assertNotEqual(topic["plain"]["en"].strip(), topic["summary"]["en"].strip(),
+                                f"{path}.plain must add plain-language detail")
             self.assertGreaterEqual(len(topic["genes"]), 1, f"{path} needs at least one gene")
             symbols = set()
             for gene in topic["genes"]:

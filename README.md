@@ -47,6 +47,18 @@ Choose **Open DNA file** (or press Ctrl+O). A file with a single profile is uplo
 analyzed immediately and shown in the report, without an extra confirmation step. A
 multi-profile ZIP opens a profile chooser so you can choose which sample to analyze.
 
+Every report card carries an **In plain words** line that restates the match in everyday
+language, including the reminder that SNPedia magnitude is community interest rather
+than a personal risk score. The same plain-language block appears on the Summary,
+Metabolism, Food and Origins cards.
+
+Substance, medicine, food and Summary cards also quote one SNPedia genotype note when
+that note names the card's own substance, brand or topic. It is shown as
+**SNPedia · gene · rsID** with the original English annotation, so a note such as the
+CYP2C19 rs4244285 *Plavix* comment appears on the clopidogrel card and nowhere else.
+Neutral star-allele notes stay in the per-gene detail, and the quote is not a diagnosis,
+a dose or a personal risk score.
+
 ## Supported input
 
 - Raw text files with either layout:
@@ -140,6 +152,9 @@ reports stay light.
 
 The **Summary** tab recaps the main points of the other tabs after a file is analyzed:
 
+- an **In plain words** line on each recap card;
+- the top SNPedia genotype note for the report, metabolism and food recaps, using the
+  same substance, medicine and topic matching as the full tabs;
 - the report counts and the highest-reported SNPedia magnitudes;
 - substances and medicines with matched variants, plus the most matched catalog entries;
 - food topics with annotated variants and their evidence labels;
@@ -157,12 +172,19 @@ After a DNA file has been analyzed, the **Metabolism** tab becomes personalized.
 - the imported dataset and profile name;
 - which of the 45 catalog genes have matching SNPedia-annotated variants in that file;
 - unified cards that group genes by enzyme role, with evidence badges and sources;
-- a psychoactive catalog that now covers amphetamine and methamphetamine, MDA, DMT and
-  5-MeO-DMT, dextromethorphan, PCP, 2C-B, mitragynine (kratom), 25I-NBOMe, salvinorin A,
-  and the established cocaine, heroin, LSD, MDMA, psilocin and THC entries;
+- an **In plain words** paragraph on every substance and medicine card, describing how the
+  catalog’s genes relate to that entry in everyday terms without predicting enzyme
+  activity or a personal response;
+- a psychoactive catalog that now also covers alcohol, caffeine and nicotine (the former
+  everyday category) alongside amphetamine and methamphetamine, MDA, DMT and 5-MeO-DMT,
+  dextromethorphan, PCP, 2C-B, mitragynine (kratom), 25I-NBOMe, salvinorin A, and the
+  established cocaine, heroin, LSD, MDMA, psilocin and THC entries;
 - your rsID, input genotype, matched SNPedia genotype, magnitude, repute and a labelled
   top SNPedia annotation directly on the card, without opening a collapsed panel;
-- category tabs (all, medicines, everyday substances, psychoactives), search, sort by
+- on medicine cards, the same annotation only when the SNPedia note names that medicine
+  or one of its brands (for example the CYP2C19 *Plavix* note on clopidogrel); neutral
+  gene notes remain in the “How your genes may affect this medicine” section;
+- category tabs (all, medicines, psychoactives), search, sort by
   best match, gene impact, name or use, and a “show my variants” switch that is also
   offered in the profile summary.
 
@@ -238,8 +260,12 @@ without an imported file, and becomes personal after a DNA analysis. It shows:
 - 19 short topic cards across six categories: taste and smell, digestion and
   intolerances, nutrients, appetite and eating, drinks and compounds, and allergy and
   skin;
-- a plain-language summary, an evidence badge (strong, moderate or limited) and the
-  relevant gene symbols on each card;
+- a one-line summary, a jargon-light “In plain words” paragraph explaining what the
+  gene does, an evidence badge (strong, moderate or limited) and the relevant gene
+  symbols on each card;
+- the SNPedia genotype note for the matching variant when it names the topic (for
+  example the asparagus-urine or bitter-taste note), with the research scope attached;
+  unrelated gene notes stay inside the optional details;
 - optional details with the mechanism, gene roles, matching SNPedia variants, a
   “what this does not mean” note and links to SNPedia, PubMed or public health
   references;
@@ -275,14 +301,17 @@ affinity from the combined Kidd + Seldin AISNP panel (Kidd et al. 2014; Kosoy et
 - estimated percentages for five gnomAD super-population references (AFR, AMR, EAS,
   EUR, SAS), with 95% chromosome-block bootstrap intervals, bootstrap stability and a
   schematic world outline;
+- an **In plain words** line on the estimate and on each reference-group card, keeping the
+  result a coarse continental similarity rather than a country or family tree;
 - an approximate BIC model check reporting how many reference components the genotypes
   can actually distinguish (for example "1 of 5"), so small shares are not overread;
 - how many panel markers were used, missing, palindromic (skipped) or carrying alleles
   outside the panel;
 - a ranked list of the closest 1000 Genomes phase 3 reference populations within the
-  leading group, with local country flag icons, relative-similarity percentages (top
-  reference = 100%) and bootstrap rank stability — a similarity ranking rather than a
-  country assignment. Flags label the reference samples, not the user's country;
+  leading group, with local country flag icons, similarity percentages normalized to
+  total 100% across the listed references, and bootstrap rank stability — still a
+  similarity ranking rather than a country assignment or ancestry share. Flags label
+  the reference samples, not the user's country;
 - the per-marker genotype, reference allele frequencies and frequency spread in a
   collapsible table;
 - the method, panel citations, frequency source and limitations.
@@ -397,9 +426,10 @@ AGENTS.md                invariants and instructions for coding agents
   bootstrap intervals and a BIC component check, not a validated ancestry test. The
   Admixed American reference is itself a mixture, and even this panel cannot resolve a
   country, a region inside a continent, or recent family-level ancestry. The nearest
-  1000 Genomes references are a similarity ranking, not a country assignment; their
-  flags label reference samples, not the user's nationality. The world outline is
-  schematic, not a political map or a precise location.
+  1000 Genomes references are a similarity ranking, not a country assignment or
+  ancestry share; their percentages are normalized to 100% across the listed
+  references, and their flags label reference samples, not the user's nationality.
+  The world outline is schematic, not a political map or a precise location.
 - The origins map is a schematic diagram of broad reference groups, not a geographic or
   political map.
 - The loaded report, personalized metabolism and origins state are memory-only.

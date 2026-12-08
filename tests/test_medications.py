@@ -107,6 +107,22 @@ class MedicationCatalogTests(unittest.TestCase):
         self.assertIn('<option value="impact">', page)
         self.assertIn('#metabolismSort option[value="impact"]', script)
 
+    def test_metabolism_card_summary_is_scoped_to_the_substance(self):
+        script = (ROOT / "metabolism.js").read_text(encoding="utf-8")
+        styles = (ROOT / "metabolism.css").read_text(encoding="utf-8")
+        self.assertIn("summaryNamesSubstance", script)
+        self.assertIn("cardSummary(card, entry)", script)
+        self.assertIn("It describes the variant, not this substance or a dose.", script)
+        self.assertNotIn("-webkit-line-clamp", styles)
+        self.assertIn("overflow-wrap: anywhere", styles)
+
+    def test_medicine_card_quotes_a_substance_specific_snpedia_note(self):
+        script = (ROOT / "metabolism.js").read_text(encoding="utf-8")
+        self.assertIn("function medicineNote(item, userData)", script)
+        self.assertIn("notePayload(medicineNote(item, userData), geneObjects)", script)
+        self.assertIn("not this medicine or a dose.", script)
+        self.assertIn("helixSnpediaNote(note, 'metabolism-snpedia', noteScope)", script)
+
     def test_core_pharmacology_distinguishes_mechanisms(self):
         ingredients = self.snapshot["ingredients"]
         self.assertTrue(any(c["type"] == "metabolism" and c.get("gene") == "CYP2C19"

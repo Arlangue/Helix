@@ -68,12 +68,28 @@
     return window.helixLanguage === 'fr' ? `${text} %` : `${text}%`;
   }
 
-  function similarityPercent(value) {
-    const total = Number(value) * 100;
-    if (!Number.isFinite(total) || total <= 0) return '0%';
-    if (total < 0.05) return t('<0.1%', '<0,1 %');
-    if (total > 99.95 && total < 100) return t('>99.9%', '>99,9 %');
-    const text = total >= 10 ? String(Math.round(total)) : total.toFixed(1).replace(/\.0$/, '');
+  // Split the listed references so their displayed shares always add up to 100%.
+  // Largest-remainder rounding avoids a total of 99.9% or 100.1% after formatting.
+  function similarityShares(values) {
+    const weights = values.map(value => Math.max(0, Number(value) || 0));
+    const total = weights.reduce((sum, value) => sum + value, 0);
+    if (!total) return weights.map(() => 0);
+    const raw = weights.map(value => value / total * 1000);
+    const tenths = raw.map(value => Math.floor(value));
+    let remaining = 1000 - tenths.reduce((sum, value) => sum + value, 0);
+    const order = raw
+      .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
+      .sort((a, b) => b.remainder - a.remainder);
+    for (let position = 0; remaining > 0; position += 1, remaining -= 1) {
+      tenths[order[position % order.length].index] += 1;
+    }
+    return tenths;
+  }
+
+  function sharePercent(tenths) {
+    const value = Number(tenths) / 10;
+    if (!Number.isFinite(value) || value <= 0) return window.helixLanguage === 'fr' ? '0 %' : '0%';
+    const text = Number.isInteger(value) ? String(value) : value.toFixed(1);
     return window.helixLanguage === 'fr' ? `${text.replace('.', ',')} %` : `${text}%`;
   }
 
@@ -211,6 +227,10 @@
         <span class="origins-range" data-low="${low}" data-high="${high}"></span>
         <span class="origins-fill" data-value="${barWidth(region.probability)}"></span>
       </div>
+      ${helixPlainWords(t(
+        `This group explains ${percent(region.probability)} of the panel fit${interval ? ` (${interval})` : ''}. Small shares can be noise; this is a broad similarity, not a country.`,
+        `Ce groupe explique ${percent(region.probability)} de l’ajustement du panneau${interval ? ` (${interval})` : ''}. Les petites parts peuvent être du bruit ; c’est une similarité large, pas un pays.`
+      ), 'origins-region-plain')}
     </div>`;
   }
 
@@ -218,6 +238,7 @@
     if (origins.coverage?.reliable === false) return '';
     const nearest = (origins.nearest || []).slice(0, 5);
     if (!nearest.length) return '';
+    const shares = similarityShares(nearest.map(population => Number(population.relative) || 0));
     const top = origins.regions[0];
     const topStability = Number(nearest[0].stability);
     const stabilityNote = Number.isFinite(topStability) && topStability > 0
@@ -228,11 +249,11 @@
       : '';
     return `<div class="origins-nearest">
       <div class="eyebrow muted">${t('CLOSEST 1000 GENOMES REFERENCES', 'RÉFÉRENCES 1000 GENOMES LES PLUS PROCHES')} · ${escapeHtml(regionName(top))}</div>
-      <p class="origins-nearest-scale">${t('Relative similarity to the closest reference, top = 100%. Not an ancestry share.', 'Similarité relative à la référence la plus proche, tête = 100 %. Pas une part d’ascendance.')}</p>
+      <p class="origins-nearest-scale">${t('Similarity split across the references listed here, adding up to 100% in total. Not an ancestry share.', 'Similarité répartie entre les références listées ici, pour un total de 100 %. Pas une part d’ascendance.')}</p>
       <ol class="origins-nearest-list" aria-label="${escapeHtml(t('Closest 1000 Genomes reference populations', 'Populations de référence 1000 Genomes les plus proches'))}">
         ${nearest.map((population, index) => {
           const meta = referencePlaces[population.key];
-          const relative = Math.max(0, Math.min(1, Number(population.relative) || 0));
+          const share = shares[index] || 0;
           const stability = Number(population.stability);
           const stabilityTitle = Number.isFinite(stability)
             ? t(
@@ -249,13 +270,13 @@
               <span>${escapeHtml(population.name)}</span>
               ${place ? `<small>${escapeHtml(place)}</small>` : ''}
             </span>
-            <span class="origins-nearest-meter" aria-hidden="true"><span data-value="${relative * 100}"></span></span>
-            <span class="origins-nearest-score"${stabilityTitle ? ` title="${escapeHtml(stabilityTitle)}"` : ''}>${similarityPercent(relative)}</span>
+            <span class="origins-nearest-meter" aria-hidden="true"><span data-value="${share / 10}"></span></span>
+            <span class="origins-nearest-score"${stabilityTitle ? ` title="${escapeHtml(stabilityTitle)}"` : ''}>${sharePercent(share)}</span>
           </li>`;
         }).join('')}
       </ol>
       ${stabilityNote}
-      <p class="origins-nearest-note">${t('Flags mark the 1000 Genomes reference population labels, not your country or nationality. Percentages are relative genotype similarity, not a share of ancestry.', 'Les drapeaux indiquent les libellés des populations de référence 1000 Genomes, pas ton pays ni ta nationalité. Les pourcentages sont une similarité génotypique relative, pas une part d’ascendance.')}</p>
+      <p class="origins-nearest-note">${t('Flags mark the 1000 Genomes reference population labels, not your country or nationality. Percentages split genotype similarity among the listed references and are not a share of ancestry.', 'Les drapeaux indiquent les libellés des populations de référence 1000 Genomes, pas ton pays ni ta nationalité. Les pourcentages répartissent la similarité génotypique entre les références listées et ne sont pas une part d’ascendance.')}</p>
     </div>`;
   }
 
@@ -414,6 +435,10 @@
           <div><strong>${skipped}</strong><span>${t('skipped or unmapped', 'ignorés ou non mappés')}</span></div>
         </div>
         <p class="origins-hero-note">${t('Calculated locally from your imported file. These are broad research reference groups, not a prediction of family history, nationality or health.', 'Calculé localement à partir de ton fichier importé. Ce sont de vastes groupes de référence de recherche, pas une prédiction de ton histoire familiale, de ta nationalité ou de ta santé.')}</p>
+        ${helixPlainWords(t(
+          `The panel is closest to ${regionName(top)} at ${percent(top.probability)}. Treat this as a rough continental similarity from a limited set of markers, not a family tree or a nationality.`,
+          `Le panneau est le plus proche de ${regionName(top)}, à ${percent(top.probability)}. Considère cela comme une similarité continentale approximative obtenue avec un nombre limité de marqueurs, pas un arbre familial ni une nationalité.`
+        ), 'origins-hero-plain')}
       </section>
       ${lowCoverageNotice}
       <section class="origins-card" aria-labelledby="originsRegionsTitle">

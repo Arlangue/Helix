@@ -338,6 +338,10 @@
         "en": "A well-studied bitter receptor changes how strongly some people taste compounds such as PROP and PTC. That can make broccoli, Brussels sprouts or dark greens taste mild to one person and sharply bitter to another.",
         "fr": "Un récepteur de l’amertume bien étudié modifie l’intensité avec laquelle certaines personnes perçoivent des composés comme le PROP et le PTC. Le brocoli, les choux de Bruxelles ou les légumes verts foncés peuvent donc sembler doux à une personne et très amers à une autre."
       },
+      "plain": {
+        "en": "Your tongue has bitter-sensing receptors, and TAS2R38 is one of them. Small DNA differences change its shape, so the same broccoli can taste mild to one person and sharply bitter to another. Taste is a dial, not a switch: cooking, salt and fat change it too.",
+        "fr": "Ta langue porte des récepteurs du goût amer, et TAS2R38 en fait partie. De petites différences d’ADN changent sa forme : le même brocoli peut sembler doux à une personne et franchement amer à une autre. Le goût est un curseur, pas un interrupteur : la cuisson, le sel et le gras le modifient aussi."
+      },
       "detail": {
         "en": "TAS2R38 has two common haplotypes, often called PAV and AVI, built from three amino-acid changes. People with two PAV copies usually taste PROP as very bitter; people with two AVI copies often taste little. The receptor is one of about 25 human bitter receptors, and how a food tastes also depends on cooking, salt, fat, temperature and familiarity.",
         "fr": "TAS2R38 possède deux haplotypes courants, souvent appelés PAV et AVI, définis par trois changements d’acides aminés. Les personnes ayant deux copies PAV perçoivent généralement le PROP comme très amer ; celles ayant deux copies AVI le perçoivent souvent peu. Ce récepteur fait partie d’environ 25 récepteurs humains de l’amertume, et le goût d’un aliment dépend aussi de la cuisson, du sel, du gras, de la température et de l’habitude."
@@ -368,6 +372,10 @@
       "summary": {
         "en": "A variant near an olfactory receptor gene is linked to perceiving cilantro as soapy or metallic. It is common, harmless and only one part of the story.",
         "fr": "Un variant proche d’un gène de récepteur olfactif est associé à la perception de la coriandre comme savonneuse ou métallique. Il est courant, sans danger et n’explique qu’une partie de l’histoire."
+      },
+      "plain": {
+        "en": "Cilantro leaves contain aldehydes, the same family of molecules that give soap its smell. A variant near OR6A2, a receptor for those molecules, makes some people notice that soapy note more strongly. It is a difference in smell perception, not an allergy, and it is common worldwide.",
+        "fr": "Les feuilles de coriandre contiennent des aldéhydes, la famille de molécules qui donne aussi son odeur au savon. Un variant proche d’OR6A2, un récepteur de ces molécules, fait que certaines personnes perçoivent davantage cette note savonneuse. C’est une différence de perception des odeurs, pas une allergie, et elle est courante dans le monde."
       },
       "detail": {
         "en": "The strongest signal is rs72921001 near OR6A2, a receptor that detects aldehydes. People who carry the allele associated with soapy taste are somewhat more likely to dislike cilantro, but many carriers still enjoy it. Cuisine, exposure and other genes matter too.",
@@ -400,6 +408,10 @@
         "en": "Variants in the sweet-taste receptor have been studied for links to sweet preference and sugar intake, but the results are mixed and the effects are small.",
         "fr": "Des variants du récepteur du goût sucré ont été étudiés pour leurs liens avec la préférence pour le sucré et la consommation de sucre, mais les résultats sont mitigés et les effets faibles."
       },
+      "plain": {
+        "en": "The sweet receptor is built from two proteins, TAS1R2 and TAS1R3. A common change in TAS1R2 has been studied for links to liking sweet foods and drinking more sugary drinks, but the results are mixed and the effect is small. Habit and culture shape a sweet tooth far more than one gene.",
+        "fr": "Le récepteur du sucré est constitué de deux protéines, TAS1R2 et TAS1R3. Une modification courante de TAS1R2 a été étudiée pour son lien avec l’attirance pour le sucré et la consommation de boissons sucrées, mais les résultats sont contrastés et l’effet est faible. Les habitudes et la culture façonnent bien plus le goût pour le sucré qu’un seul gène."
+      },
       "detail": {
         "en": "TAS1R2 and TAS1R3 form the sweet receptor. rs35874116 changes an amino acid in TAS1R2 and has been examined in relation to sweet liking, sugary drink intake and dental caries. Some studies find a link; others do not. Sweetness preference is strongly shaped by habit, availability and culture.",
         "fr": "TAS1R2 et TAS1R3 forment le récepteur du goût sucré. rs35874116 change un acide aminé de TAS1R2 et a été étudié en lien avec l’attrait pour le sucré, la consommation de boissons sucrées et les caries. Certaines études trouvent un lien, d’autres non. La préférence pour le sucré est fortement façonnée par les habitudes, l’offre et la culture."
@@ -430,6 +442,10 @@
       "summary": {
         "en": "CD36 helps detect fat in the mouth. A common variant has been linked to how readily some people notice fat, but studies are small and inconsistent.",
         "fr": "CD36 aide à détecter le gras dans la bouche. Un variant courant a été associé à la facilité avec laquelle certaines personnes perçoivent le gras, mais les études sont petites et contradictoires."
+      },
+      "plain": {
+        "en": "CD36 sits in your mouth and helps you notice the fat in food. One common variant may make some people less sensitive to it, but the studies are small and disagree. How fatty a food tastes also depends on texture, cooking and what you expect.",
+        "fr": "CD36 se trouve dans ta bouche et t’aide à percevoir le gras des aliments. Un variant courant pourrait rendre certaines personnes moins sensibles, mais les études sont petites et se contredisent. Le goût gras dépend aussi de la texture, de la cuisson et de ce que tu attends."
       },
       "detail": {
         "en": "rs1761667 has been associated with oral fat detection thresholds and with ratings of creaminess or liking for fat in some studies. CD36 is also involved in fatty-acid transport and immune function, so a single taste test does not capture its whole role. Total dietary fat, texture and expectations influence what you taste.",
@@ -462,6 +478,10 @@
         "en": "An olfactory receptor variant affects whether you can smell the sulfur compounds produced after eating asparagus. It does not affect whether your body makes them.",
         "fr": "Un variant de récepteur olfactif influence la capacité à sentir les composés soufrés produits après avoir mangé de l’asperge. Il ne détermine pas leur production par l’organisme."
       },
+      "plain": {
+        "en": "After you eat asparagus, your body breaks it down into sulfur compounds that some people can smell in urine. A variant near OR2M7 affects whether you detect that smell, not whether you make it. It has no health meaning.",
+        "fr": "Après avoir mangé des asperges, ton corps les transforme en composés soufrés que certaines personnes perçoivent dans l’urine. Un variant proche d’OR2M7 influence ta capacité à sentir cette odeur, pas à la produire. Cela n’a aucune signification pour la santé."
+      },
       "detail": {
         "en": "rs4481887 near OR2M7 has been associated with “asparagus anosmia” — the inability to detect the characteristic urine odor. Some people produce the metabolites but cannot smell them; others do not produce much. The trait is harmless.",
         "fr": "rs4481887, proche d’OR2M7, a été associé à l’« anosmie de l’asperge » : l’incapacité à détecter l’odeur caractéristique des urines. Certaines personnes produisent les métabolites mais ne les sentent pas ; d’autres en produisent peu. Ce trait est sans danger."
@@ -492,6 +512,10 @@
       "summary": {
         "en": "Variants near LCT influence whether lactase, the enzyme that digests milk sugar, stays active into adulthood. This is one reason dairy feels different from person to person.",
         "fr": "Des variants proches de LCT influencent la persistance de la lactase, l’enzyme qui digère le sucre du lait, à l’âge adulte. C’est l’une des raisons pour lesquelles les produits laitiers sont vécus différemment selon les personnes."
+      },
+      "plain": {
+        "en": "Your body makes lactase, an enzyme that splits lactose, the sugar in milk. For most people lactase fades after childhood, so lactose reaches the gut partly undigested and can cause gas, bloating or loose stools. A few DNA changes near LCT keep that enzyme switched on for life, which is why some adults handle milk easily and others do not.",
+        "fr": "Ton corps fabrique la lactase, une enzyme qui coupe le lactose, le sucre du lait. Chez la plupart des gens, la lactase diminue après l’enfance : le lactose arrive alors en partie non digéré dans l’intestin et peut provoquer des gaz, des ballonnements ou des selles molles. Quelques modifications d’ADN proches de LCT maintiennent cette enzyme active toute la vie, ce qui explique que certains adultes digèrent bien le lait et d’autres non."
       },
       "detail": {
         "en": "The best-known variant, rs4988235 (-13910 C>T) in MCM6, is common in people of European descent. Other variants, including rs41380347 and rs145946881, are associated with lactase persistence in African, Middle Eastern and South Asian populations. Lactase non-persistence is the ancestral and normal pattern; symptoms depend on the amount and type of dairy, the gut microbiome and individual sensitivity.",
@@ -524,6 +548,10 @@
         "en": "HLA variants that tag the DQ2.5 and DQ8 proteins are necessary for celiac disease risk, but most people who carry them never develop celiac disease.",
         "fr": "Les variants HLA qui marquent les protéines DQ2.5 et DQ8 sont nécessaires au risque de maladie cœliaque, mais la plupart des personnes qui les portent ne développent jamais la maladie."
       },
+      "plain": {
+        "en": "Celiac disease is an immune reaction to gluten that damages the gut. It only develops in people who carry certain HLA protein types, DQ2.5 or DQ8, but most carriers never get it. These variants are a permission slip, not a prediction.",
+        "fr": "La maladie cœliaque est une réaction immunitaire au gluten qui abîme l’intestin. Elle ne survient que chez les personnes portant certains types de protéines HLA, DQ2.5 ou DQ8, mais la plupart des porteurs ne la développent jamais. Ces variants sont une condition nécessaire, pas une prédiction."
+      },
       "detail": {
         "en": "Celiac disease is an autoimmune reaction to gluten. The risk is strongly tied to HLA-DQA1 and HLA-DQB1 haplotypes. rs2187668 is a common tag for DQ2.5 and rs7454108 for DQ8, but tag SNPs are not a substitute for clinical HLA typing. About 30–40% of people carry DQ2 or DQ8, while celiac disease affects roughly 1%.",
         "fr": "La maladie cœliaque est une réaction auto-immune au gluten. Le risque est fortement lié aux haplotypes HLA-DQA1 et HLA-DQB1. rs2187668 est un marqueur courant de DQ2.5 et rs7454108 de DQ8, mais ces SNP marqueurs ne remplacent pas un typage HLA clinique. Environ 30 à 40 % des personnes portent DQ2 ou DQ8, alors que la maladie cœliaque touche environ 1 % de la population."
@@ -554,6 +582,10 @@
       "summary": {
         "en": "DAO is an enzyme that breaks down histamine in the gut. Common AOC1 variants have been studied for lower activity, but histamine intolerance is not diagnosed by a gene test.",
         "fr": "La DAO est une enzyme qui dégrade l’histamine dans l’intestin. Des variants courants d’AOC1 ont été étudiés pour une activité réduite, mais l’intolérance à l’histamine ne se diagnostique pas par un test génétique."
+      },
+      "plain": {
+        "en": "Histamine is a molecule involved in allergies and digestion, and the DAO enzyme clears it in the gut. Some AOC1 variants may lower DAO activity a little, but no gene test diagnoses histamine intolerance. Symptoms like flushing or headaches have many causes.",
+        "fr": "L’histamine est une molécule impliquée dans les allergies et la digestion, et l’enzyme DAO l’élimine dans l’intestin. Certains variants d’AOC1 pourraient réduire un peu l’activité de DAO, mais aucun test génétique ne diagnostique une intolérance à l’histamine. Des symptômes comme des rougeurs ou des maux de tête ont de nombreuses causes."
       },
       "detail": {
         "en": "rs10156191 (Thr16Met) and rs1049793 (His664Asp) in AOC1/DAO have been associated with differences in enzyme activity in some studies. Symptoms attributed to histamine — flushing, headache, digestive upset — overlap with many other conditions. There is no validated genetic test or standard gene-based diet for histamine intolerance.",
@@ -586,6 +618,10 @@
         "en": "MTHFR variants reduce the enzyme’s activity in the laboratory, but they are only one small influence on folate status and do not call for self-prescribed supplements.",
         "fr": "Les variants de MTHFR réduisent l’activité de l’enzyme au laboratoire, mais ils n’ont qu’une petite influence sur le statut en folates et ne justifient pas de se supplémenter soi-même."
       },
+      "plain": {
+        "en": "MTHFR is an enzyme that helps recycle folate, a B vitamin. Common variants make the enzyme slower in a test tube, but diet supplies most of the difference, and guidelines do not use this genotype to decide on supplements. Food folate comes first.",
+        "fr": "MTHFR est une enzyme qui aide à recycler le folate, une vitamine B. Des variants courants ralentissent l’enzyme en laboratoire, mais l’alimentation explique l’essentiel de la différence, et les recommandations n’utilisent pas ce génotype pour décider d’un complément. Le folate alimentaire passe en premier."
+      },
       "detail": {
         "en": "rs1801133 (C677T) and rs1801131 (A1298C) are common MTHFR variants. The 677T allele is associated with lower enzyme activity and, in some studies, slightly higher homocysteine. Folate status also depends on diet, fortification, absorption, alcohol and other genes. Professional guidelines do not recommend MTHFR genotyping to guide routine folic acid supplementation.",
         "fr": "rs1801133 (C677T) et rs1801131 (A1298C) sont des variants courants de MTHFR. L’allèle 677T est associé à une activité enzymatique plus faible et, dans certaines études, à une homocystéine légèrement plus élevée. Le statut en folates dépend aussi de l’alimentation, de l’enrichissement des aliments, de l’absorption, de l’alcool et d’autres gènes. Les recommandations professionnelles ne préconisent pas le génotypage de MTHFR pour guider une supplémentation systématique en acide folique."
@@ -616,6 +652,10 @@
       "summary": {
         "en": "Several common variants influence circulating vitamin D levels a little. They do not replace a blood test or predict who will benefit from supplements.",
         "fr": "Plusieurs variants courants influencent légèrement le taux de vitamine D circulante. Ils ne remplacent pas une prise de sang et ne prédisent pas qui bénéficiera d’une supplémentation."
+      },
+      "plain": {
+        "en": "Vitamin D is made in the skin from sunlight and also comes from food. Several common variants shift blood levels by a small amount because they affect the proteins that carry or build vitamin D. Sun, diet, weight and age matter more, and only a blood test shows your actual level.",
+        "fr": "La vitamine D est fabriquée par la peau grâce au soleil et provient aussi de l’alimentation. Plusieurs variants courants modifient légèrement le taux sanguin, car ils touchent les protéines qui transportent ou fabriquent la vitamine D. Le soleil, l’alimentation, le poids et l’âge comptent davantage, et seule une prise de sang indique ton taux réel."
       },
       "detail": {
         "en": "GWAS have linked variants in GC (rs2282679, rs7041/rs4588), DHCR7/NADSYN1 (rs12785878), CYP2R1 (rs10741657) and VDR to 25-hydroxyvitamin D levels. Each contributes a small amount. Sun exposure, diet, body weight, kidney function and age matter more for most people.",
@@ -668,6 +708,10 @@
         "en": "FUT2 secretor status is linked to vitamin B12 levels and to the gut bacteria that help make B12. It is one small part of a complex picture.",
         "fr": "Le statut sécréteur FUT2 est lié aux taux de vitamine B12 et aux bactéries intestinales qui participent à sa production. Ce n’est qu’une petite partie d’un tableau complexe."
       },
+      "plain": {
+        "en": "Vitamin B12 comes mostly from animal foods and needs a protein called intrinsic factor to be absorbed. FUT2 controls whether your body puts certain sugars on the surface of cells and in mucus, which shapes gut bacteria; non-secretors tend to have slightly lower B12. Absorption, diet and medication matter more.",
+        "fr": "La vitamine B12 vient surtout des aliments d’origine animale et a besoin d’une protéine, le facteur intrinsèque, pour être absorbée. FUT2 détermine si ton corps place certains sucres à la surface des cellules et dans le mucus, ce qui influence les bactéries intestinales ; les non-sécréteurs ont tendance à avoir une B12 un peu plus basse. L’absorption, l’alimentation et les médicaments comptent davantage."
+      },
       "detail": {
         "en": "rs601338 creates a stop codon in FUT2 (G428A). People with two copies are “non-secretors” and do not express ABO antigens in secretions; this changes gut microbial communities and has been associated with lower B12 levels in some studies. B12 status also depends on animal foods, intrinsic factor, stomach acid, metformin, proton-pump inhibitors and age.",
         "fr": "rs601338 crée un codon stop dans FUT2 (G428A). Les personnes portant deux copies sont « non sécrétrices » et n’expriment pas les antigènes ABO dans les sécrétions ; cela modifie les communautés microbiennes intestinales et a été associé à des taux de B12 plus bas dans certaines études. Le statut en B12 dépend aussi des aliments d’origine animale, du facteur intrinsèque, de l’acidité gastrique, de la metformine, des inhibiteurs de la pompe à protons et de l’âge."
@@ -698,6 +742,10 @@
       "summary": {
         "en": "HFE variants can increase iron absorption and are the main genetic cause of hereditary hemochromatosis, but most people who carry them never develop iron overload.",
         "fr": "Les variants de HFE peuvent augmenter l’absorption du fer et constituent la principale cause génétique d’hémochromatose héréditaire, mais la plupart des personnes qui les portent ne développent jamais de surcharge en fer."
+      },
+      "plain": {
+        "en": "Iron is absorbed in the gut, and HFE acts as a brake on that absorption. Two common HFE variants loosen the brake, so carriers take up a little more iron. Most carriers never have a problem; iron overload needs blood tests, not a DNA test alone.",
+        "fr": "Le fer est absorbé dans l’intestin, et HFE sert de frein à cette absorption. Deux variants courants de HFE relâchent ce frein, si bien que les porteurs absorbent un peu plus de fer. La plupart des porteurs n’ont jamais de problème ; une surcharge en fer se diagnostique par des prises de sang, pas par un test ADN seul."
       },
       "detail": {
         "en": "rs1800562 (C282Y) and rs1799945 (H63D) are the common HFE variants. C282Y homozygosity is the strongest risk genotype, especially in people of Northern European ancestry, but penetrance is low and varies with sex, age, alcohol, liver disease and blood loss. Diagnosis uses transferrin saturation and ferritin, not a consumer SNP array.",
@@ -730,6 +778,10 @@
         "en": "FADS variants influence how efficiently the body converts plant omega-3 into longer-chain forms, but they do not remove the need for dietary omega-3.",
         "fr": "Les variants de FADS influencent l’efficacité avec laquelle l’organisme convertit les oméga-3 végétaux en formes à chaîne longue, mais ils ne suppriment pas le besoin d’oméga-3 alimentaires."
       },
+      "plain": {
+        "en": "Omega-3 fats come in two forms: short-chain ALA from plants, and long-chain EPA and DHA from oily fish or algae. Enzymes made by FADS1 and FADS2 convert ALA into the long-chain forms, and common variants make that conversion more or less efficient. Oily fish or algae oil supply EPA and DHA directly, without the conversion step.",
+        "fr": "Les oméga-3 existent sous deux formes : l’ALA à chaîne courte des végétaux, et l’EPA et le DHA à chaîne longue des poissons gras ou des algues. Des enzymes codées par FADS1 et FADS2 transforment l’ALA en formes à chaîne longue, et des variants courants rendent cette conversion plus ou moins efficace. Les poissons gras ou l’huile d’algue apportent directement l’EPA et le DHA, sans passer par la conversion."
+      },
       "detail": {
         "en": "FADS1 and FADS2 encode desaturases that convert alpha-linolenic acid (ALA) from plants into EPA and DHA. rs174537 and rs174546 are among the variants associated with desaturase activity and blood fatty-acid levels. Conversion is generally low, and oily fish or algae oil provide preformed EPA/DHA directly.",
         "fr": "FADS1 et FADS2 codent des désaturases qui convertissent l’acide alpha-linolénique (ALA) des plantes en EPA et DHA. rs174537 et rs174546 font partie des variants associés à l’activité désaturase et aux taux d’acides gras sanguins. La conversion est généralement faible, et les poissons gras ou l’huile d’algues apportent directement de l’EPA et du DHA préformés."
@@ -761,6 +813,10 @@
         "en": "BCO1 converts beta-carotene from plants into vitamin A. Common variants reduce conversion activity in the laboratory, but the health impact is modest and not fully established.",
         "fr": "BCO1 convertit le bêta-carotène des plantes en vitamine A. Des variants courants réduisent l’activité de conversion au laboratoire, mais l’impact sur la santé est modeste et pas totalement établi."
       },
+      "plain": {
+        "en": "Beta-carotene is the orange pigment in carrots and other plants, and the BCO1 enzyme cuts it into vitamin A. Common variants make BCO1 a little less efficient, so some people get less vitamin A from plants. Liver, eggs and dairy supply ready-made vitamin A that needs no conversion.",
+        "fr": "Le bêta-carotène est le pigment orange des carottes et d’autres végétaux, et l’enzyme BCO1 le découpe en vitamine A. Des variants courants rendent BCO1 un peu moins efficace, si bien que certaines personnes tirent moins de vitamine A des végétaux. Le foie, les œufs et les produits laitiers apportent de la vitamine A déjà formée, sans conversion."
+      },
       "detail": {
         "en": "rs12934922 (R267S) and rs7501331 (A379V) in BCO1 have been associated with lower beta-carotene conversion in some studies. Vitamin A also comes ready-made from liver, eggs, dairy and fortified foods. High-dose beta-carotene supplements have been linked to harm in smokers and should not be used for prevention.",
         "fr": "rs12934922 (R267S) et rs7501331 (A379V) dans BCO1 ont été associés à une conversion plus faible du bêta-carotène dans certaines études. La vitamine A provient aussi directement du foie, des œufs, des produits laitiers et des aliments enrichis. Les compléments de bêta-carotène à forte dose ont été associés à des effets délétères chez les fumeurs et ne doivent pas être utilisés en prévention."
@@ -791,6 +847,10 @@
       "summary": {
         "en": "Common variants near FTO and MC4R are linked to appetite, energy intake and body weight at the population level, but each has a tiny effect.",
         "fr": "Des variants courants proches de FTO et MC4R sont associés à l’appétit, à l’apport énergétique et au poids corporel à l’échelle des populations, mais chacun a un effet minime."
+      },
+      "plain": {
+        "en": "Appetite is regulated by signals travelling between the gut and the brain. FTO and MC4R are two genes in that system, and common variants near them are linked to slightly higher body weight across large groups of people. The effect of each variant is tiny, and it says nothing certain about one person.",
+        "fr": "L’appétit est régulé par des signaux qui circulent entre l’intestin et le cerveau. FTO et MC4R sont deux gènes de ce système, et des variants courants proches d’eux sont associés à un poids légèrement plus élevé à l’échelle de grandes populations. L’effet de chaque variant est infime et ne dit rien de certain pour une personne donnée."
       },
       "detail": {
         "en": "rs9939609 and rs1421085 near FTO, and rs17782313 near MC4R, are among the best-replicated obesity-associated variants. They do not determine weight. FTO is involved in appetite and food-choice behavior; MC4R is part of the melanocortin satiety pathway. Rare MC4R mutations can cause severe early-onset obesity, but common SNPs are not diagnostic.",
@@ -833,6 +893,10 @@
         "en": "The Taq1A variant near DRD2/ANKK1 has been studied for dopamine signaling and food reward, but findings are inconsistent.",
         "fr": "Le variant Taq1A proche de DRD2/ANKK1 a été étudié pour la signalisation dopaminergique et la récompense alimentaire, mais les résultats sont contradictoires."
       },
+      "plain": {
+        "en": "Dopamine is a brain signal involved in motivation and learning, including around food. A common variant near DRD2 and ANKK1 has been studied as a marker of how strongly that system responds. The studies disagree, so it explains very little about your eating.",
+        "fr": "La dopamine est un signal cérébral impliqué dans la motivation et l’apprentissage, y compris autour de la nourriture. Un variant courant proche de DRD2 et ANKK1 a été étudié comme marqueur de la réactivité de ce système. Les études se contredisent : il explique donc très peu de chose sur ton alimentation."
+      },
       "detail": {
         "en": "rs1800497 changes an amino acid in ANKK1 and is often used as a marker for DRD2 function. Some studies link it to reward sensitivity, cravings or eating behavior; others do not. Dopamine is involved in learning and motivation, not just pleasure, and food reward is shaped by environment and habit.",
         "fr": "rs1800497 modifie un acide aminé d’ANKK1 et est souvent utilisé comme marqueur de la fonction de DRD2. Certaines études le relient à la sensibilité à la récompense, aux envies ou au comportement alimentaire ; d’autres non. La dopamine participe à l’apprentissage et à la motivation, pas seulement au plaisir, et la récompense alimentaire est façonnée par l’environnement et les habitudes."
@@ -863,6 +927,10 @@
       "summary": {
         "en": "Variants in alcohol dehydrogenase and aldehyde dehydrogenase change how quickly alcohol is converted and acetaldehyde is cleared. ALDH2 variants cause the classic alcohol flush.",
         "fr": "Des variants de l’alcool déshydrogénase et de l’aldéhyde déshydrogénase modifient la vitesse de conversion de l’alcool et d’élimination de l’acétaldéhyde. Les variants d’ALDH2 causent la bouffée vasomotrice classique après l’alcool."
+      },
+      "plain": {
+        "en": "Alcohol is broken down in two steps: first to acetaldehyde, then to a harmless molecule. ADH1B runs the first step and ALDH2 the second, and common variants change how fast each one works. If ALDH2 is slow, acetaldehyde builds up and causes the classic flush, nausea and fast heartbeat.",
+        "fr": "L’alcool est décomposé en deux étapes : d’abord en acétaldéhyde, puis en une molécule inoffensive. ADH1B assure la première étape et ALDH2 la seconde, et des variants courants modifient leur vitesse. Si ALDH2 est lent, l’acétaldéhyde s’accumule et provoque la bouffée vasomotrice classique, des nausées et un cœur qui s’accélère."
       },
       "detail": {
         "en": "ADH1B rs1229984 speeds up the first step of alcohol metabolism in some people. ALDH2 rs671 (Glu504Lys) slows the second step, so acetaldehyde builds up and causes flushing, nausea and a rapid heartbeat. ADH1C rs698 also influences alcohol oxidation. The effect is strongest in people of East Asian ancestry.",
@@ -919,6 +987,10 @@
         "en": "CYP1A2 metabolizes caffeine. A common variant affects enzyme activity and has been linked to coffee intake and, in some studies, cardiovascular outcomes.",
         "fr": "CYP1A2 métabolise la caféine. Un variant courant influence l’activité de l’enzyme et a été associé à la consommation de café et, dans certaines études, à des effets cardiovasculaires."
       },
+      "plain": {
+        "en": "Caffeine is cleared from the body mainly by an enzyme called CYP1A2, which works in the liver. A common variant changes how much of that enzyme you tend to make, so caffeine may linger longer in some people. Smoking, pregnancy, hormonal contraception and other drugs change it as well.",
+        "fr": "La caféine est éliminée de l’organisme surtout par une enzyme appelée CYP1A2, qui agit dans le foie. Un variant courant modifie la quantité de cette enzyme que tu produis, si bien que la caféine peut rester plus longtemps chez certaines personnes. Le tabac, la grossesse, la contraception hormonale et d’autres médicaments la modifient aussi."
+      },
       "detail": {
         "en": "rs762551 (-163C>A) is the best-known CYP1A2 variant; the A allele is associated with higher inducibility in some studies. AHR rs4410790 is part of the same regulatory pathway and has been linked to coffee consumption. Caffeine half-life also depends on smoking, oral contraceptives, pregnancy, liver function and other drugs.",
         "fr": "rs762551 (-163C>A) est le variant de CYP1A2 le mieux connu ; l’allèle A est associé à une inductibilité plus élevée dans certaines études. AHR rs4410790 fait partie de la même voie de régulation et a été relié à la consommation de café. La demi-vie de la caféine dépend aussi du tabagisme, des contraceptifs oraux, de la grossesse, de la fonction hépatique et d’autres médicaments."
@@ -963,6 +1035,10 @@
       "summary": {
         "en": "FLG loss-of-function variants weaken the skin barrier and are linked to eczema, which in turn is associated with food sensitization. This is not a food allergy test.",
         "fr": "Les variants perte de fonction de FLG affaiblissent la barrière cutanée et sont associés à l’eczéma, lui-même associé à la sensibilisation alimentaire. Ce n’est pas un test d’allergie alimentaire."
+      },
+      "plain": {
+        "en": "Your skin is a barrier, and filaggrin, made by FLG, is one of the proteins that hold it together. Some FLG variants make the barrier leakier, which is linked to eczema, and eczema in turn is linked to a higher chance of food sensitization. A leaky barrier is not the same thing as a food allergy.",
+        "fr": "Ta peau est une barrière, et la filaggrine, fabriquée par FLG, est l’une des protéines qui la tiennent. Certains variants de FLG rendent la barrière plus perméable, ce qui est associé à l’eczéma, et l’eczéma est lui-même lié à une probabilité plus élevée de sensibilisation alimentaire. Une barrière perméable n’est pas la même chose qu’une allergie alimentaire."
       },
       "detail": {
         "en": "rs61816761 (R501X) is one of several FLG loss-of-function variants. FLG variants are strongly associated with ichthyosis vulgaris and eczema. Eczema and a damaged skin barrier are associated with a higher chance of food sensitization, but sensitization (a positive IgE test) is not the same as a clinical food allergy.",

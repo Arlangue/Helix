@@ -249,10 +249,25 @@ class MetabolismDataTests(unittest.TestCase):
             for association in gene["associations"]:
                 with self.subTest(gene=symbol, substance=association[1]):
                     self.assertIn(len(association), (4, 5))
-                    self.assertIn(association[0], {"medicament", "courant", "psychoactif"})
+                    self.assertIn(association[0], {"medicament", "psychoactif"})
                     self.assertIn(association[2], {"clinique", "humain", "laboratoire", "voie"})
                     self.assertIn(association[3], data["sources"])
                     self.assertTrue(data["sources"][association[3]]["url"].startswith("https://"))
+
+    def test_every_substance_has_bilingual_plain_words(self) -> None:
+        data = json.loads((ROOT / "data" / "metabolism.json").read_text(encoding="utf-8"))
+        substances = {association[1] for gene in data["genes"].values()
+                      for association in gene["associations"]}
+        plain = data.get("plain", {})
+        self.assertEqual(set(plain), substances)
+        for substance, entry in plain.items():
+            with self.subTest(substance=substance):
+                self.assertEqual(set(entry), {"en", "fr"})
+                for language in ("en", "fr"):
+                    text = entry[language].strip()
+                    self.assertGreaterEqual(len(text), 80, f"{substance}.{language} is too thin")
+                    self.assertNotRegex(text, r"\b(?:rs\d{3,}|[ACGT];[ACGT])\b",
+                                        "plain words must not include personal genotypes")
 
     def test_psychoactive_catalog_covers_key_metabolism_genes(self) -> None:
         data = json.loads((ROOT / "data" / "metabolism.json").read_text(encoding="utf-8"))
@@ -279,6 +294,9 @@ class MetabolismDataTests(unittest.TestCase):
             ("UGT2B7", "psychoactif", "Salvinorine A"),
             ("CES1", "psychoactif", "Cocaïne"),
             ("CES1", "psychoactif", "Héroïne"),
+            ("ADH1B", "psychoactif", "Alcool (éthanol)"),
+            ("CYP1A2", "psychoactif", "Caféine"),
+            ("CYP2A6", "psychoactif", "Nicotine"),
             ("CYP2B6", "medicament", "Méthadone"),
             ("UGT1A1", "medicament", "Buprénorphine"),
         }

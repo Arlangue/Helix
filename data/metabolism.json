@@ -186,7 +186,7 @@
       "role": "Oxyde l’éthanol en acétaldéhyde",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -197,7 +197,7 @@
       "role": "Oxyde l’éthanol en acétaldéhyde",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -208,7 +208,7 @@
       "role": "Oxyde l’éthanol en acétaldéhyde",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -219,7 +219,7 @@
       "role": "Participe à l’oxydation de l’éthanol",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -230,7 +230,7 @@
       "role": "Participe à l’oxydation de l’éthanol",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -241,7 +241,7 @@
       "role": "Participe à l’oxydation de l’éthanol",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "ethanol"
@@ -252,7 +252,7 @@
       "role": "Participe à l’oxydation de l’acétaldéhyde en acétate",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "acetaldehyde"
@@ -263,7 +263,7 @@
       "role": "Participe à l’oxydation de l’acétaldéhyde en acétate",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "voie",
           "acetaldehyde"
@@ -274,7 +274,7 @@
       "role": "Oxyde l’acétaldéhyde issu de l’éthanol",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "humain",
           "aldh2"
@@ -367,7 +367,7 @@
           "fda"
         ],
         [
-          "courant",
+          "psychoactif",
           "Caféine",
           "voie",
           "fda",
@@ -399,7 +399,7 @@
       "role": "Principale enzyme d’oxydation de la nicotine",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Nicotine",
           "humain",
           "nicotine",
@@ -429,7 +429,7 @@
           "ketamine"
         ],
         [
-          "courant",
+          "psychoactif",
           "Nicotine",
           "humain",
           "nicotine_metabolites",
@@ -683,7 +683,7 @@
       "role": "Cytochrome P450 impliqué dans l’oxydation",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Alcool (éthanol)",
           "laboratoire",
           "ethanol_cyp"
@@ -809,7 +809,7 @@
       "role": "Flavine monooxygénase impliquée dans la N-oxydation",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Nicotine",
           "humain",
           "nicotine_metabolites",
@@ -1063,7 +1063,7 @@
       "role": "Glucuronide la nicotine et la cotinine",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Nicotine",
           "humain",
           "nicotine_metabolites",
@@ -1075,7 +1075,7 @@
       "role": "Participe à la glucuronidation de l’hydroxycotinine",
       "associations": [
         [
-          "courant",
+          "psychoactif",
           "Nicotine",
           "humain",
           "nicotine_metabolites",
@@ -1164,6 +1164,192 @@
     "Mercaptopurine, azathioprine et thioguanine": {
       "en": "Cancer and immunity",
       "fr": "Cancer, immunité"
+    }
+  },
+  "plain": {
+    "25I-NBOMe": {
+      "en": "Several liver cytochrome P450 enzymes — CYP1A2, CYP2C19, CYP2C9 and CYP3A4 — are listed as taking part in breaking down 25I-NBOMe. The catalog describes this pathway, not how strong its effects will be.",
+      "fr": "Plusieurs cytochromes P450 du foie — CYP1A2, CYP2C19, CYP2C9 et CYP3A4 — participent à la dégradation du 25I-NBOMe. Le catalogue décrit cette voie, pas l’intensité de ses effets."
+    },
+    "2C-B": {
+      "en": "2C-B is linked to CYP2D6, an enzyme that oxidises many drugs, and to MAOA and MAOB, enzymes that break down amine signals. These are pathway links, not a prediction of its effects.",
+      "fr": "Le 2C-B est associé à CYP2D6, une enzyme qui oxyde de nombreux médicaments, ainsi qu’à MAOA et MAOB, des enzymes qui dégradent les signaux aminés. Ce sont des liens de voie, pas une prédiction de ses effets."
+    },
+    "5-MeO-DMT": {
+      "en": "5-MeO-DMT is broken down partly by MAOA, an enzyme that degrades amines, and by CYP2D6, a liver cytochrome. The catalog lists these pathways; it does not predict intensity.",
+      "fr": "Le 5-MeO-DMT est en partie dégradé par MAOA, une enzyme qui dégrade les amines, et par CYP2D6, un cytochrome du foie. Le catalogue liste ces voies ; il ne prédit pas l’intensité."
+    },
+    "Alcool (éthanol)": {
+      "en": "Alcohol is cleared in two main steps: alcohol dehydrogenases (ADH genes) turn ethanol into acetaldehyde, then aldehyde dehydrogenases (ALDH genes) turn that into acetate. CYP2E1 also oxidises ethanol. Variants can change how fast each step runs; that is not a prediction of how alcohol will affect you.",
+      "fr": "L’alcool est éliminé en deux étapes principales : les alcool déshydrogénases (gènes ADH) transforment l’éthanol en acétaldéhyde, puis les aldéhydes déshydrogénases (gènes ALDH) transforment celui-ci en acétate. CYP2E1 oxyde aussi l’éthanol. Des variants peuvent changer la vitesse de chaque étape ; ce n’est pas une prédiction de l’effet de l’alcool sur toi."
+    },
+    "Amphétamine": {
+      "en": "Amphetamine is broken down by CYP2D6 and by FMO3, an enzyme that adds oxygen to amines. The catalog links these genes to its clearance, not to its subjective effects.",
+      "fr": "L’amphétamine est dégradée par CYP2D6 et par FMO3, une enzyme qui ajoute de l’oxygène aux amines. Le catalogue associe ces gènes à son élimination, pas à ses effets ressentis."
+    },
+    "Buprénorphine": {
+      "en": "Buprenorphine is processed by CYP3A4 and by UGT enzymes that attach glucuronic acid, making it easier to excrete. These pathways affect how long it stays in the body; the catalog does not predict a dose.",
+      "fr": "La buprénorphine est traitée par CYP3A4 et par des enzymes UGT qui lui ajoutent de l’acide glucuronique, ce qui facilite son élimination. Ces voies influencent sa durée dans l’organisme ; le catalogue ne prédit pas de dose."
+    },
+    "Busulfan": {
+      "en": "Busulfan is a chemotherapy drug cleared by glutathione S-transferase enzymes (GSTA1, GSTA2, GSTM1 and GSTP1), which attach glutathione to it. Differences here are studied for clearance, not as a personal dose.",
+      "fr": "Le busulfan est un médicament de chimiothérapie éliminé par des glutathion S-transférases (GSTA1, GSTA2, GSTM1 et GSTP1), qui lui fixent du glutathion. Les différences sont étudiées pour l’élimination, pas comme une dose personnelle."
+    },
+    "Caféine": {
+      "en": "Caffeine is mainly broken down by CYP1A2 in the liver. A common CYP1A2 variant is studied for how quickly caffeine is cleared; the catalog does not predict your sensitivity.",
+      "fr": "La caféine est principalement dégradée par CYP1A2 dans le foie. Un variant fréquent de CYP1A2 est étudié pour la vitesse d’élimination de la caféine ; le catalogue ne prédit pas ta sensibilité."
+    },
+    "Cannabidiol (CBD)": {
+      "en": "CBD is processed by CYP2C19 and CYP3A4, and by UGT enzymes that attach glucuronic acid for excretion. These pathways help clear it; the catalog does not predict an effect or a dose.",
+      "fr": "Le CBD est traité par CYP2C19 et CYP3A4, ainsi que par des enzymes UGT qui ajoutent de l’acide glucuronique pour l’élimination. Ces voies aident à l’éliminer ; le catalogue ne prédit ni effet ni dose."
+    },
+    "Clopidogrel": {
+      "en": "Clopidogrel is a prodrug: CYP2C19 converts it into its active form. A variant that reduces CYP2C19 activity can mean less active drug is formed. This is gene-level information, not a personal dosing decision.",
+      "fr": "Le clopidogrel est une prodrogue : CYP2C19 le transforme en forme active. Un variant qui réduit l’activité de CYP2C19 peut signifier moins de médicament actif formé. C’est une information génique, pas une décision de dose personnelle."
+    },
+    "Cocaïne": {
+      "en": "Cocaine is broken down by plasma butyrylcholinesterase (BCHE) and by carboxylesterases CES1 and CES2, which split ester bonds. The catalog describes these clearance routes, not its effects.",
+      "fr": "La cocaïne est dégradée par la butyrylcholinestérase plasmatique (BCHE) et par les carboxylestérases CES1 et CES2, qui coupent des liaisons ester. Le catalogue décrit ces voies d’élimination, pas ses effets."
+    },
+    "Codéine": {
+      "en": "Codeine is a prodrug that CYP2D6 converts into morphine. Variants that change CYP2D6 activity can change how much morphine is formed; this is a gene-level pathway note, not a dose recommendation.",
+      "fr": "La codéine est une prodrogue que CYP2D6 transforme en morphine. Des variants modifiant l’activité de CYP2D6 peuvent changer la quantité de morphine formée ; c’est une note de voie génique, pas une recommandation de dose."
+    },
+    "Dextrométhorphane": {
+      "en": "Dextromethorphan is processed by CYP2D6 and CYP3A4. CYP2D6 also turns it into dextrorphan, so variants can change the balance of parent drug and metabolite. The catalog does not predict an effect.",
+      "fr": "Le dextrométhorphane est traité par CYP2D6 et CYP3A4. CYP2D6 le transforme aussi en dextrorphane, si bien que des variants peuvent changer l’équilibre entre molécule mère et métabolite. Le catalogue ne prédit pas d’effet."
+    },
+    "DMT (diméthyltryptamine)": {
+      "en": "DMT is broken down by MAOA, an enzyme that degrades amines, and by the liver cytochromes CYP2C19 and CYP2D6. The catalog lists these pathways, not a predicted experience.",
+      "fr": "La DMT est dégradée par MAOA, une enzyme qui dégrade les amines, et par les cytochromes hépatiques CYP2C19 et CYP2D6. Le catalogue liste ces voies, pas une expérience prédite."
+    },
+    "Éfavirenz": {
+      "en": "Efavirenz is cleared mainly by CYP2B6. Variants in CYP2B6 are studied for how quickly the drug is removed, which is different from a personal dose.",
+      "fr": "L’éfavirenz est principalement éliminé par CYP2B6. Des variants de CYP2B6 sont étudiés pour la vitesse d’élimination du médicament, ce qui est différent d’une dose personnelle."
+    },
+    "Fentanyl": {
+      "en": "Fentanyl is cleared mainly by CYP3A4 in the liver. The catalog links the gene to its metabolism; it does not predict pain relief or risk.",
+      "fr": "Le fentanyl est principalement éliminé par CYP3A4 dans le foie. Le catalogue associe ce gène à son métabolisme ; il ne prédit ni soulagement ni risque."
+    },
+    "Fluorouracile": {
+      "en": "Fluorouracil is broken down through a chain of reactions; UPB1 catalyses the last step. The catalog links UPB1 to that clearance pathway, not to a treatment decision.",
+      "fr": "Le fluorouracile est dégradé par une chaîne de réactions ; UPB1 catalyse la dernière étape. Le catalogue associe UPB1 à cette voie d’élimination, pas à une décision de traitement."
+    },
+    "Fluorouracile et capécitabine": {
+      "en": "Capecitabine becomes fluorouracil in the body, and DPYD starts the breakdown of fluorouracil. Variants that reduce DPYD activity are studied for slower clearance; this is gene-level information, not a dose.",
+      "fr": "La capécitabine devient du fluorouracile dans l’organisme, et DPYD amorce la dégradation du fluorouracile. Des variants réduisant l’activité de DPYD sont étudiés pour une élimination plus lente ; c’est une information génique, pas une dose."
+    },
+    "Héroïne": {
+      "en": "Heroin is rapidly converted to morphine by carboxylesterases CES1 and CES2, which split ester bonds. The catalog describes this conversion, not its effects.",
+      "fr": "L’héroïne est rapidement convertie en morphine par les carboxylestérases CES1 et CES2, qui coupent des liaisons ester. Le catalogue décrit cette conversion, pas ses effets."
+    },
+    "Hydralazine": {
+      "en": "Hydralazine is acetylated by NAT2, an enzyme that attaches an acetyl group. Variants change how fast this happens; the catalog does not predict a response.",
+      "fr": "L’hydralazine est acétylée par NAT2, une enzyme qui fixe un groupe acétyle. Des variants changent la vitesse de cette réaction ; le catalogue ne prédit pas de réponse."
+    },
+    "Irinotécan (métabolite SN-38)": {
+      "en": "Irinotecan becomes SN-38, and UGT1A1 attaches glucuronic acid to SN-38 so it can be excreted. Variants that reduce UGT1A1 activity are studied for slower clearance; this is not a personal dose.",
+      "fr": "L’irinotécan devient du SN-38, et UGT1A1 fixe de l’acide glucuronique au SN-38 pour permettre son élimination. Des variants réduisant l’activité de UGT1A1 sont étudiés pour une élimination plus lente ; ce n’est pas une dose personnelle."
+    },
+    "Kétamine": {
+      "en": "Ketamine is processed by CYP2A6, CYP2B6 and CYP3A4, with POR passing electrons to these enzymes. The catalog lists the pathway, not a predicted effect.",
+      "fr": "La kétamine est traitée par CYP2A6, CYP2B6 et CYP3A4, POR fournissant des électrons à ces enzymes. Le catalogue liste la voie, pas un effet prédit."
+    },
+    "LSD": {
+      "en": "LSD is broken down by several liver cytochrome P450 enzymes, including CYP1A2, CYP2C9, CYP2D6, CYP2E1 and CYP3A4. The catalog describes these routes; it does not predict intensity.",
+      "fr": "Le LSD est dégradé par plusieurs cytochromes P450 du foie, dont CYP1A2, CYP2C9, CYP2D6, CYP2E1 et CYP3A4. Le catalogue décrit ces voies ; il ne prédit pas l’intensité."
+    },
+    "MDA": {
+      "en": "MDA is linked to CYP2B6 and CYP2D6, two liver enzymes that oxidise many drugs. The catalog lists these clearance pathways, not an expected effect.",
+      "fr": "La MDA est associée à CYP2B6 et CYP2D6, deux enzymes du foie qui oxydent de nombreux médicaments. Le catalogue liste ces voies d’élimination, pas un effet attendu."
+    },
+    "MDMA": {
+      "en": "MDMA is broken down by several cytochrome P450 enzymes, including CYP1A2, CYP2B6, CYP2D6 and CYP3A4. The catalog describes these pathways, not a predicted experience.",
+      "fr": "La MDMA est dégradée par plusieurs cytochromes P450, dont CYP1A2, CYP2B6, CYP2D6 et CYP3A4. Le catalogue décrit ces voies, pas une expérience prédite."
+    },
+    "Mercaptopurine": {
+      "en": "Mercaptopurine is oxidised by xanthine oxidase (XDH) and aldehyde oxidase (AOX1), two routes that clear it. The catalog lists these pathways, not a dose.",
+      "fr": "La mercaptopurine est oxydée par la xanthine oxydase (XDH) et l’aldéhyde oxydase (AOX1), deux voies qui l’éliminent. Le catalogue liste ces voies, pas une dose."
+    },
+    "Mercaptopurine, azathioprine et thioguanine": {
+      "en": "Azathioprine and mercaptopurine become thioguanine nucleotides, the active form. TPMT and NUDT15 help limit and break down those active metabolites, so variants can change how long they persist. This is gene-level information, not a dose.",
+      "fr": "L’azathioprine et la mercaptopurine deviennent des nucléotides de thioguanine, la forme active. TPMT et NUDT15 aident à limiter et dégrader ces métabolites actifs, si bien que des variants peuvent changer leur durée de présence. C’est une information génique, pas une dose."
+    },
+    "Méthadone": {
+      "en": "Methadone is processed by CYP2B6, CYP2D6 and CYP3A4. The catalog links these enzymes to its clearance, not to a predicted response.",
+      "fr": "La méthadone est traitée par CYP2B6, CYP2D6 et CYP3A4. Le catalogue associe ces enzymes à son élimination, pas à une réponse prédite."
+    },
+    "Méthamphétamine": {
+      "en": "Methamphetamine is broken down by CYP2D6 and by FMO3, which oxidises amines. The catalog lists these pathways, not a predicted effect.",
+      "fr": "La méthamphétamine est dégradée par CYP2D6 et par FMO3, qui oxyde les amines. Le catalogue liste ces voies, pas un effet prédit."
+    },
+    "Méthylphénidate": {
+      "en": "Methylphenidate is hydrolysed by carboxylesterase CES1, which splits an ester bond. The catalog links CES1 to its clearance, not to a dose.",
+      "fr": "Le méthylphénidate est hydrolysé par la carboxylestérase CES1, qui coupe une liaison ester. Le catalogue associe CES1 à son élimination, pas à une dose."
+    },
+    "Mitragynine (kratom)": {
+      "en": "Mitragynine is processed by CYP2C9, CYP2D6 and CYP3A4 in the liver. The catalog describes these pathways, not a predicted effect.",
+      "fr": "La mitragynine est traitée par CYP2C9, CYP2D6 et CYP3A4 dans le foie. Le catalogue décrit ces voies, pas un effet prédit."
+    },
+    "Morphine": {
+      "en": "Morphine is conjugated with glucuronic acid by UGT2B7 and UGT1A1, which makes it easier to excrete. The catalog lists these routes, not a personal dose.",
+      "fr": "La morphine est conjuguée à l’acide glucuronique par UGT2B7 et UGT1A1, ce qui facilite son élimination. Le catalogue liste ces voies, pas une dose personnelle."
+    },
+    "Nicotine": {
+      "en": "Nicotine is mainly broken down by CYP2A6, with contributions from CYP2B6 and FMO3, then conjugated by UGT enzymes. Variants can change how quickly it is cleared; the catalog does not predict dependence.",
+      "fr": "La nicotine est principalement dégradée par CYP2A6, avec la contribution de CYP2B6 et FMO3, puis conjuguée par des enzymes UGT. Des variants peuvent changer sa vitesse d’élimination ; le catalogue ne prédit pas la dépendance."
+    },
+    "Oseltamivir": {
+      "en": "Oseltamivir is a prodrug that CES1 converts into its active form. The catalog links CES1 to that conversion, not to a treatment outcome.",
+      "fr": "L’oseltamivir est une prodrogue que CES1 transforme en forme active. Le catalogue associe CES1 à cette conversion, pas à un résultat de traitement."
+    },
+    "Paracétamol": {
+      "en": "Paracetamol is mostly conjugated with glucuronic acid by UGT1A1, UGT1A6 and UGT1A9 so it can be excreted. The catalog lists these routes, not a dosing recommendation.",
+      "fr": "Le paracétamol est surtout conjugué à l’acide glucuronique par UGT1A1, UGT1A6 et UGT1A9 pour être éliminé. Le catalogue liste ces voies, pas une recommandation de dose."
+    },
+    "PCP": {
+      "en": "PCP is processed by CYP2B6, CYP2C19 and CYP3A4 in the liver. The catalog describes these pathways, not a predicted effect.",
+      "fr": "Le PCP est traité par CYP2B6, CYP2C19 et CYP3A4 dans le foie. Le catalogue décrit ces voies, pas un effet prédit."
+    },
+    "Phénytoïne": {
+      "en": "Phenytoin is cleared mainly by CYP2C9. Variants in CYP2C9 are studied for how quickly the drug is removed; this is gene-level information, not a dose.",
+      "fr": "La phénytoïne est principalement éliminée par CYP2C9. Des variants de CYP2C9 sont étudiés pour la vitesse d’élimination du médicament ; c’est une information génique, pas une dose."
+    },
+    "Psilocine": {
+      "en": "Psilocin is broken down by MAOA and cytochrome P450 enzymes, and conjugated by UGT1A9 and UGT1A10. The catalog lists these routes, not a predicted experience.",
+      "fr": "La psilocine est dégradée par MAOA et des cytochromes P450, puis conjuguée par UGT1A9 et UGT1A10. Le catalogue liste ces voies, pas une expérience prédite."
+    },
+    "Répaglinide": {
+      "en": "Repaglinide is cleared mainly by CYP2C8. The catalog links the gene to its metabolism, not to a glucose target or dose.",
+      "fr": "Le répaglinide est principalement éliminé par CYP2C8. Le catalogue associe ce gène à son métabolisme, pas à une cible glycémique ni à une dose."
+    },
+    "Salvinorine A": {
+      "en": "Salvinorin A is processed by CYP2D6 and conjugated by UGT2B7. The catalog describes these pathways, not a predicted effect.",
+      "fr": "La salvinorine A est traitée par CYP2D6 et conjuguée par UGT2B7. Le catalogue décrit ces voies, pas un effet prédit."
+    },
+    "Tacrolimus": {
+      "en": "Tacrolimus is cleared by CYP3A4 and CYP3A5; this catalog entry focuses on CYP3A5. Variants can change how quickly it is removed, which is studied for dosing but is not a personal dose here.",
+      "fr": "Le tacrolimus est éliminé par CYP3A4 et CYP3A5 ; cette entrée du catalogue porte sur CYP3A5. Des variants peuvent changer sa vitesse d’élimination, ce qui est étudié pour la posologie mais n’est pas une dose personnelle ici."
+    },
+    "THC (cannabis)": {
+      "en": "THC is processed by CYP2C19 and CYP2C9 into other compounds. The catalog lists these routes, not a predicted effect.",
+      "fr": "Le THC est traité par CYP2C19 et CYP2C9 en d’autres composés. Le catalogue liste ces voies, pas un effet prédit."
+    },
+    "Tizanidine": {
+      "en": "Tizanidine is cleared mainly by CYP1A2. The catalog links the gene to its metabolism, not to a predicted response.",
+      "fr": "La tizanidine est principalement éliminée par CYP1A2. Le catalogue associe ce gène à son métabolisme, pas à une réponse prédite."
+    },
+    "Tramadol": {
+      "en": "Tramadol is a prodrug that CYP2D6 converts into a stronger opioid metabolite. Variants that change CYP2D6 activity can change how much is formed; this is gene-level information, not a dose.",
+      "fr": "Le tramadol est une prodrogue que CYP2D6 transforme en un métabolite opioïde plus puissant. Des variants modifiant l’activité de CYP2D6 peuvent changer la quantité formée ; c’est une information génique, pas une dose."
+    },
+    "Voriconazole": {
+      "en": "Voriconazole is cleared mainly by CYP2C19. Variants are studied for how quickly the drug is removed; the catalog does not give a personal dose.",
+      "fr": "Le voriconazole est principalement éliminé par CYP2C19. Des variants sont étudiés pour la vitesse d’élimination du médicament ; le catalogue ne donne pas de dose personnelle."
+    },
+    "Warfarine": {
+      "en": "Warfarin is cleared mainly by CYP2C9. The catalog links the gene to its metabolism; clotting response also depends on other genes and factors, and this is not a dose.",
+      "fr": "La warfarine est principalement éliminée par CYP2C9. Le catalogue associe ce gène à son métabolisme ; la réponse de coagulation dépend aussi d’autres gènes et facteurs, et ce n’est pas une dose."
     }
   },
   "en": {

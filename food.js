@@ -103,11 +103,25 @@
     };
   }
 
+  // A card-level note must name this topic (title in either language, or one of
+  // its gene symbols). Otherwise the annotation belongs to the gene detail only,
+  // so a rare-disease note from a shared gene never reads as a food claim.
+  function topicNote(topic, state) {
+    const words = [topic.title?.en, topic.title?.fr, ...state.genes.map(gene => gene.symbol)]
+      .flatMap(text => String(text || '').replace(/\([^)]*\)/g, ' ').split(/\s+/))
+      .map(normalize)
+      .filter(word => word.length >= 4);
+    if (!words.length) return null;
+    return state.variants.find(variant => variant.summary
+      && words.some(word => normalize(variant.summary).includes(word))) || null;
+  }
+
   function topicSearchText(topic, state) {
     const parts = [
       topic.key,
       bi(topic.title),
       bi(topic.summary),
+      bi(topic.plain),
       bi(topic.detail),
       bi(topic.caveat),
       categoryLabel(topic.category),
@@ -204,6 +218,15 @@
     const related = topic.related
       ? `<a class="food-related" href="${escapeHtml(topic.related.href)}">${escapeHtml(bi(topic.related.label))} →</a>`
       : '';
+    const leadVariant = topicNote(topic, state);
+    const noteGene = leadVariant && !leadVariant.gene
+      ? state.genes.find(gene => gene.variants.some(variant => variant.rsid === leadVariant.rsid))?.symbol
+      : '';
+    const note = leadVariant ? {...leadVariant, gene: leadVariant.gene || noteGene || ''} : null;
+    const noteScope = t(
+      'SNPedia genotype annotation for this variant. It describes the variant, not a diet plan, a nutrient target or an allergy test.',
+      'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas un régime, un objectif nutritionnel ni un test d’allergie.'
+    );
     return `<article class="food-card ${state.variantCount ? 'has-personal-data' : ''}">
       <header class="food-card-head">
         <span class="food-mark ${escapeHtml(topic.category)}" aria-hidden="true">${escapeHtml(bi(topic.title).slice(0, 1).toUpperCase())}</span>
@@ -217,6 +240,10 @@
         ${renderSignal(state, report)}
       </header>
       <p class="food-summary">${escapeHtml(bi(topic.summary))}</p>
+      ${topic.plain
+        ? `<p class="food-plain"><b>${t('In plain words', 'En termes simples')}</b> ${escapeHtml(bi(topic.plain))}</p>`
+        : ''}
+      ${helixSnpediaNote(note, 'food-snpedia', noteScope)}
       <div class="food-gene-line">${chips}</div>
       <details class="food-details">
         <summary>${t('What the research says, your genes & sources', 'Ce que dit la recherche, tes gènes et les sources')}</summary>
@@ -493,6 +520,21 @@
         if (gene.variants.length) genesWith.add(gene.symbol);
       }
     }
+    let note = null;
+    for (const item of withVariants.slice(0, 12)) {
+      const variant = topicNote(item.topic, item.state);
+      if (!variant) continue;
+      const noteGene = variant.gene
+        ? ''
+        : item.state.genes.find(gene => gene.variants.some(candidate => candidate.rsid === variant.rsid))?.symbol || '';
+      note = {
+        rsid: variant.rsid,
+        gene: variant.gene || noteGene,
+        summary: variant.summary,
+        magnitude: variant.magnitude,
+      };
+      break;
+    }
     return {
       hasProfile: Boolean(userData.report),
       total: states.length,
@@ -501,6 +543,7 @@
       geneTotal: genes.size,
       variantCount,
       maxMagnitude,
+      note,
       top: withVariants.slice(0, 3).map(({topic, state}) => ({
         key: topic.key,
         title: bi(topic.title),

@@ -30,6 +30,11 @@ class SummaryStaticAssetTests(unittest.TestCase):
         self.assertIn("'#navSummary'", language)
         self.assertIn("#summaryView", language)
 
+    def test_analysis_keeps_the_scroll_position(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("scrollIntoView", app)
+        self.assertNotIn("behavior:'smooth'", app)
+
     def test_summary_script_uses_profile_bridge_and_feature_summaries(self):
         script = (ROOT / "summary.js").read_text(encoding="utf-8")
         self.assertIn("window.getHelixProfile", script)
@@ -50,6 +55,71 @@ class SummaryStaticAssetTests(unittest.TestCase):
         self.assertIn("window.helixMetabolismSummary", metabolism)
         self.assertIn("window.helixFoodSummary", food)
         self.assertIn("window.helixOriginsSummary", origins)
+
+    def test_nearest_reference_shares_are_normalized_to_a_hundred_percent(self):
+        origins = (ROOT / "origins.js").read_text(encoding="utf-8")
+        self.assertIn("function similarityShares", origins)
+        self.assertIn("adding up to 100%", origins)
+        self.assertIn("not a share of ancestry", origins)
+        self.assertNotIn("top = 100%", origins)
+
+    def test_plain_words_block_is_shared_across_the_tabs(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        summary = (ROOT / "summary.js").read_text(encoding="utf-8")
+        metabolism = (ROOT / "metabolism.js").read_text(encoding="utf-8")
+        origins = (ROOT / "origins.js").read_text(encoding="utf-8")
+        food = (ROOT / "food.js").read_text(encoding="utf-8")
+        self.assertIn("function helixPlainWords", app)
+        self.assertIn("helixPlainText(findingPlain(f))", app)
+        self.assertIn("helixPlainWords(plain, 'summary-plain')", summary)
+        self.assertIn("helixPlainWords(substancePlain(card.key), 'metabolism-plain')", metabolism)
+        self.assertIn("helixPlainWords(medicationPlain(entry), 'metabolism-plain')", metabolism)
+        self.assertIn("origins-region-plain", origins)
+        self.assertIn("origins-hero-plain", origins)
+        self.assertIn("food-plain", food)
+
+    def test_snpedia_note_is_shared_across_the_tabs(self):
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        summary = (ROOT / "summary.js").read_text(encoding="utf-8")
+        metabolism = (ROOT / "metabolism.js").read_text(encoding="utf-8")
+        food = (ROOT / "food.js").read_text(encoding="utf-8")
+        self.assertIn("function helixSnpediaNote", app)
+        self.assertIn("snpedia-note-label", app)
+        self.assertIn("lang=\"en\"", app[app.index("function helixSnpediaNote"):])
+        self.assertIn("helixSnpediaNote(note, 'metabolism-snpedia', summaryScope)", metabolism)
+        self.assertIn("helixSnpediaNote(note, 'metabolism-snpedia', noteScope)", metabolism)
+        self.assertIn("medicineNote(item, userData)", metabolism)
+        self.assertIn("helixSnpediaNote(note, 'food-snpedia', noteScope)", food)
+        self.assertIn("function topicNote(topic, state)", food)
+        self.assertIn("topicNote(item.topic, item.state)", food)
+        self.assertIn("note = notePayload(variant, genes)", metabolism)
+        self.assertIn("leadNote", summary)
+        self.assertIn("helixSnpediaNote(data.note, 'summary-snpedia'", summary)
+
+    def test_snpedia_note_keeps_the_research_scope_wording(self):
+        metabolism = (ROOT / "metabolism.js").read_text(encoding="utf-8")
+        food = (ROOT / "food.js").read_text(encoding="utf-8")
+        summary = (ROOT / "summary.js").read_text(encoding="utf-8")
+        self.assertIn("It describes the variant, not this substance or a dose.", metabolism)
+        self.assertIn("It describes the variant, not this medicine or a dose.", metabolism)
+        self.assertIn("not a diet plan, a nutrient target or an allergy test", food)
+        self.assertIn("not a diet plan, a nutrient target or an allergy test", summary)
+
+    def test_snpedia_note_has_dark_and_print_overrides(self):
+        theme = (ROOT / "theme.css").read_text(encoding="utf-8")
+        core = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".snpedia-note{", core)
+        self.assertIn('html[data-theme="dark"] .snpedia-note', theme)
+        self.assertIn('html[data-theme="dark"] .snpedia-note-label', theme)
+        print_block = theme[theme.index("/* Printing always uses the light palette. */"):]
+        self.assertIn('html[data-theme="dark"] .snpedia-note', print_block)
+        self.assertIn('html[data-theme="dark"] .snpedia-note-label', print_block)
+
+    def test_plain_words_have_dark_and_print_overrides(self):
+        theme = (ROOT / "theme.css").read_text(encoding="utf-8")
+        self.assertIn('html[data-theme="dark"] .plain-words', theme)
+        print_block = theme[theme.index("/* Printing always uses the light palette. */"):]
+        self.assertIn('html[data-theme="dark"] .plain-words', print_block)
 
     def test_summary_dark_and_print_overrides_stay_in_the_theme_layer(self):
         theme = (ROOT / "theme.css").read_text(encoding="utf-8")

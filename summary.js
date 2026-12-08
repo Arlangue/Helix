@@ -53,7 +53,7 @@
     return `<a class="summary-open" href="${hash}">${escapeHtml(label)} <span aria-hidden="true">→</span></a>`;
   }
 
-  function card({eyebrow, title, hash, link, body, className = ''}) {
+  function card({eyebrow, title, hash, link, body, plain = '', className = ''}) {
     return `<article class="summary-card${className ? ` ${className}` : ''}">
       <div class="summary-card-head">
         <div>
@@ -62,6 +62,7 @@
         </div>
         ${openLink(hash, link)}
       </div>
+      ${helixPlainWords(plain, 'summary-plain')}
       ${body}
     </article>`;
   }
@@ -90,6 +91,11 @@
       {value: count(summary.matchedGenotypes), label: t('research matches', 'correspondances de recherche')},
       {value: count(summary.higherMagnitude), label: t('magnitude ≥ 3', 'magnitude ≥ 3'), attention: numberOf(summary.higherMagnitude) > 0},
     ]);
+    const lead = top.find(finding => finding.summary) || null;
+    const leadNote = helixSnpediaNote(lead, 'summary-snpedia', t(
+      'SNPedia research annotation for this genotype. It describes the variant, not a diagnosis or a personal risk score.',
+      'Annotation de recherche SNPedia pour ce génotype. Elle décrit le variant, pas un diagnostic ni une estimation de ton risque.'
+    ));
     const topList = top.length
       ? list(top.map(finding =>
         `<li>
@@ -100,7 +106,8 @@
       : note(t('No annotated variant matched the local catalog.', 'Aucun variant annoté ne correspond au catalogue local.'));
     return `${body}
       <div class="summary-subhead">${t('Highest reported magnitudes', 'Magnitudes les plus élevées')}</div>
-      ${topList}`;
+      ${topList}
+      ${leadNote}`;
   }
 
   function metabolismBody(data, pending) {
@@ -124,7 +131,11 @@
       : note(t('No catalog substance or medicine has a matched variant in this file.', 'Aucune substance ni aucun médicament du catalogue n’a de variant correspondant dans ce fichier.'));
     return `${body}
       <div class="summary-subhead">${t('Most matched entries', 'Entrées les plus concernées')}</div>
-      ${topList}`;
+      ${topList}
+      ${helixSnpediaNote(data.note, 'summary-snpedia', t(
+        'SNPedia genotype annotation for this variant. It describes the variant, not a prediction of how your body handles a substance or a dose.',
+        'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas une prédiction de la façon dont ton corps traite une substance ni une dose.'
+      ))}`;
   }
 
   function foodBody(data, pending) {
@@ -148,7 +159,11 @@
       : note(t('No food topic has a SNPedia-annotated variant in this file.', 'Aucun thème alimentaire ne présente de variant annoté par SNPedia dans ce fichier.'));
     return `${body}
       <div class="summary-subhead">${t('Topics with the most matches', 'Thèmes les plus concernés')}</div>
-      ${topList}`;
+      ${topList}
+      ${helixSnpediaNote(data.note, 'summary-snpedia', t(
+        'SNPedia genotype annotation for this variant. It describes the variant, not a diet plan, a nutrient target or an allergy test.',
+        'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas un régime, un objectif nutritionnel ni un test d’allergie.'
+      ))}`;
   }
 
   function originsBody(data, pending) {
@@ -201,6 +216,26 @@
 
   function body(report, data, pending) {
     const findings = data?.findings || [];
+    const matched = count(report.summary?.matchedGenotypes);
+    const metabolismPlain = data?.metabolism
+      ? t(
+        `Your file has a variant in a catalog gene for ${count(data.metabolism.withVariants)} of ${count(data.metabolism.total)} substances and medicines. That is a gene-level link from the catalog, not a prediction of how your body handles them.`,
+        `Ton fichier présente un variant dans un gène du catalogue pour ${count(data.metabolism.withVariants)} substances et médicaments sur ${count(data.metabolism.total)}. C’est un lien génique issu du catalogue, pas une prédiction de la façon dont ton corps les traite.`
+      )
+      : '';
+    const foodPlain = data?.food
+      ? t(
+        `Your file has a matching variant in ${count(data.food.withVariants)} of ${count(data.food.total)} food topics. These are research associations, not a diet plan, a nutrient target or an allergy test.`,
+        `Ton fichier présente un variant correspondant dans ${count(data.food.withVariants)} thèmes alimentaires sur ${count(data.food.total)}. Ce sont des associations de recherche, pas un régime, un objectif nutritionnel ni un test d’allergie.`
+      )
+      : '';
+    const originsTop = data?.origins?.available ? data.origins.top : null;
+    const originsPlain = originsTop
+      ? t(
+        `The marker panel is most similar to ${originsTop.name} at ${originsTop.label}. That is a coarse continental affinity from a limited panel, not a country, genealogy or medical result.`,
+        `Le panneau de marqueurs est le plus proche de ${originsTop.name}, à ${originsTop.label}. C’est une affinité continentale grossière obtenue avec un panneau limité, pas un pays, une généalogie ni un résultat médical.`
+      )
+      : '';
     const content = `<div class="summary-grid">
       ${card({
         eyebrow: t('REPORT', 'RAPPORT'),
@@ -208,6 +243,10 @@
         hash: '#',
         link: t('Open report', 'Ouvrir le rapport'),
         body: overviewBody(report, findings),
+        plain: t(
+          `Your file was compared with SNPedia and ${matched} entries matched. A match is a research note for that exact genotype, not a diagnosis or a personal risk score.`,
+          `Ton fichier a été comparé à SNPedia et ${matched} entrées correspondent. Une correspondance est une fiche de recherche pour ce génotype exact, pas un diagnostic ni une estimation de ton risque.`
+        ),
       })}
       ${card({
         eyebrow: t('METABOLISM', 'MÉTABOLISME'),
@@ -215,6 +254,7 @@
         hash: '#metabolisme',
         link: t('Open metabolism', 'Ouvrir le métabolisme'),
         body: metabolismBody(data?.metabolism, pending),
+        plain: metabolismPlain,
       })}
       ${card({
         eyebrow: t('FOOD', 'ALIMENTATION'),
@@ -222,6 +262,7 @@
         hash: '#alimentation',
         link: t('Open food', 'Ouvrir l’alimentation'),
         body: foodBody(data?.food, pending),
+        plain: foodPlain,
       })}
       ${card({
         eyebrow: t('ORIGINS', 'ORIGINES'),
@@ -229,6 +270,7 @@
         hash: '#origines',
         link: t('Open origins', 'Ouvrir les origines'),
         body: originsBody(data?.origins, pending),
+        plain: originsPlain,
       })}
     </div>
     <p class="summary-note">${t(

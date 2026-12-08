@@ -6,6 +6,38 @@ if (typeof window.t !== 'function') window.t = (english) => english;
 if (typeof window.applyHelixLanguage !== 'function') window.applyHelixLanguage = () => {};
 window.getHelixProfile = () => ({findings, report: lastReport});
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+// Shared jargon-light block used by every tab. Food keeps its own .food-plain
+// class; the other views use this helper so the label and markup stay identical.
+function helixPlainText(value){
+  if(!value)return '';
+  return `<b>${t('In plain words','En termes simples')}</b> ${escapeHtml(value)}`;
+}
+function helixPlainWords(value,className=''){
+  const inner=helixPlainText(value);
+  return inner?`<p class="plain-words${className?` ${className}`:''}">${inner}</p>`:'';
+}
+// Shared SNPedia genotype line used by the report, metabolism, food and summary
+// cards. The quote stays attributed to the SNPedia entry it came from, and the
+// scope sentence keeps the tab's own caveat next to it.
+function helixSnpediaNote(variant,className='',scope=''){
+  const summary=String(variant?.summary||'').trim();
+  if(!summary)return '';
+  const label=[t('SNPedia','SNPedia'),variant.gene,variant.rsid].filter(Boolean).join(' · ');
+  const note=scope||t(
+    'SNPedia research annotation for this genotype. It describes the variant, not a diagnosis, a dose or a prediction about you.',
+    'Annotation de recherche SNPedia pour ce génotype. Elle décrit le variant, pas un diagnostic, une dose ni une prédiction te concernant.'
+  );
+  return `<p class="snpedia-note${className?` ${className}`:''}" title="${escapeHtml(note)}"><span class="snpedia-note-label">${escapeHtml(label)}</span><span lang="en">${escapeHtml(summary)}</span></p>`;
+}
+function findingPlain(f){
+  const genotype=f.inputGenotype||f.genotype||'';
+  const gene=f.gene?` ${t('in','dans')} ${f.gene}`:'';
+  const magnitude=Number(f.magnitude)||0;
+  return t(
+    `SNPedia has a research note for ${genotype} at ${f.rsid}${gene}. Magnitude ${magnitude} measures community interest, not your risk or a diagnosis.`,
+    `SNPedia a une fiche de recherche pour ${genotype} à ${f.rsid}${gene}. La magnitude ${magnitude} mesure l’intérêt de la communauté, pas ton risque ni un diagnostic.`
+  );
+}
 const HELIX_ID_PLACEHOLDERS=new Set(['0','0.0','-9','n/a','na','none','null','unknown','.']);
 function helixProfileLabel(sample){
   const source=sample||{};
@@ -84,7 +116,7 @@ function render() {
   } else if (hideNegative.checked && findings.length) {
     emptyMessage = t('No results with the current filters.', 'Aucun résultat avec les filtres actuels.');
   }
-  list.innerHTML = rows.map(f => `<button class="finding" data-id="${escapeHtml(f.rsid)}"><span class="gene-icon">${escapeHtml(f.gene.slice(0,1))}</span><span class="finding-main"><span class="finding-title" lang="en">${escapeHtml(f.title)}</span><span class="finding-sub">${renderGeneLabels(f.genes)}<span class="rsid">${escapeHtml([f.rsid,...(f.relatedRsids||[]),f.topic].filter(Boolean).join(' · '))}</span></span></span><span class="finding-meta"><span class="geno" title="${t('Input genotype','Génotype importé')}: ${escapeHtml(f.inputGenotype||f.genotype)}">${escapeHtml(f.genotype)}</span><span class="mag">${t('Magnitude', 'Magnitude')} <strong>${Number(f.magnitude)||0}</strong></span>${f.ambiguous?`<span class="mag ambiguous" title="${t('Both strand orientations exist in SNPedia; verify this match.','Les deux orientations existent dans SNPedia ; vérifie cette correspondance.')}">⚠ ${t('orientation','orientation')}</span>`:''}</span><span class="bookmark ${f.saved?'saved':''}" data-save="${escapeHtml(f.rsid)}" aria-label="${f.saved?t('Saved','Enregistré'):t('Save finding','Enregistrer le résultat')}">${f.saved?'▣':'♧'}</span></button>`).join('')
+  list.innerHTML = rows.map(f => `<button class="finding" data-id="${escapeHtml(f.rsid)}"><span class="gene-icon">${escapeHtml(f.gene.slice(0,1))}</span><span class="finding-main"><span class="finding-title" lang="en">${escapeHtml(f.title)}</span><span class="finding-sub">${renderGeneLabels(f.genes)}<span class="rsid">${escapeHtml([f.rsid,...(f.relatedRsids||[]),f.topic].filter(Boolean).join(' · '))}</span></span></span><span class="finding-meta"><span class="geno" title="${t('Input genotype','Génotype importé')}: ${escapeHtml(f.inputGenotype||f.genotype)}">${escapeHtml(f.genotype)}</span><span class="mag">${t('Magnitude', 'Magnitude')} <strong>${Number(f.magnitude)||0}</strong></span>${f.ambiguous?`<span class="mag ambiguous" title="${t('Both strand orientations exist in SNPedia; verify this match.','Les deux orientations existent dans SNPedia ; vérifie cette correspondance.')}">⚠ ${t('orientation','orientation')}</span>`:''}</span><span class="bookmark ${f.saved?'saved':''}" data-save="${escapeHtml(f.rsid)}" aria-label="${f.saved?t('Saved','Enregistré'):t('Save finding','Enregistrer le résultat')}">${f.saved?'▣':'♧'}</span><span class="plain-words finding-plain">${helixPlainText(findingPlain(f))}</span></button>`).join('')
     || `<div class="aside-card">${emptyMessage}</div>`;
   for (const row of list.querySelectorAll('.finding')) {
     row.addEventListener('click', event => {
@@ -439,9 +471,7 @@ async function analyzeProfile(datasetId,sampleIndex,ui={}){
     closeImportDialog({abort:false});
     hideImportBanner();
     render();
-    const startingView=helixViewFromHash();
     window.helixShowView?.({focus:false});
-    if(startingView==='overview')document.querySelector('.findings-area')?.scrollIntoView({behavior:'smooth',block:'start'});
   } catch(error) {
     if(token!==analysisToken||error.name==='AbortError')return;
     if(ui.status)ui.status.textContent=t('Local analysis error: ','Erreur d’analyse locale : ')+error.message;

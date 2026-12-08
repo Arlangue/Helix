@@ -28,7 +28,6 @@
   };
   const categoryLabels = {
     medicament: () => t('Medicine', 'Médicament'),
-    courant: () => t('Everyday substance', 'Substance courante'),
     psychoactif: () => t('Psychoactive', 'Psychoactif'),
   };
   const claimLabels = {
@@ -41,11 +40,10 @@
   const categoryTabs = [
     {key: 'all', label: () => t('All', 'Tout')},
     {key: 'medicament', label: () => t('Medicines', 'Médicaments')},
-    {key: 'courant', label: () => t('Everyday', 'Courantes')},
     {key: 'psychoactif', label: () => t('Psychoactive', 'Psychoactives')},
   ];
   const evidenceOrder = ['clinique', 'humain', 'laboratoire', 'voie'];
-  const categoryOrder = ['medicament', 'courant', 'psychoactif'];
+  const categoryOrder = ['medicament', 'psychoactif'];
   const claimOrder = ['metabolism', 'transport', 'guideline', 'regulator', 'research'];
   // Display ranking only: how strongly this entry's catalog genes are hit by the
   // imported variants. It is not an enzyme-activity or risk prediction.
@@ -520,6 +518,85 @@
     return `<footer class="metabolism-card-foot"><span class="metabolism-foot-label">${t('Sources', 'Sources')}</span><div>${links.join('')}</div></footer>`;
   }
 
+  // The card-level line points to one SNPedia genotype entry, and only when that
+  // entry names this substance (catalog label, alias or brand). A neutral gene
+  // note stays in the per-gene detail instead, so a Plavix note found through a
+  // shared CYP2C19 genotype never reads as a claim about another substance.
+  function summaryNamesSubstance(card, entry, variant) {
+    const summary = normalize(variant.summary || '');
+    if (!summary) return false;
+    const names = new Set([card.key, entry?.name]);
+    for (const alias of card.aliases) names.add(alias);
+    const englishLabel = catalog?.en?.substances?.[normalize(card.key)];
+    if (englishLabel) names.add(englishLabel);
+    const words = [...names].flatMap(name => String(name || '').replace(/\([^)]*\)/g, ' ').split(/\s+/));
+    return words.map(normalize).filter(word => word.length >= 3)
+      .some(word => summary.includes(word));
+  }
+
+  function cardSummary(card, entry) {
+    return [...card.variants]
+      .filter(variant => summaryNamesSubstance(card, entry, variant))
+      .sort((a, b) => (Number(b.magnitude) || 0) - (Number(a.magnitude) || 0) || a.rsid.localeCompare(b.rsid))[0] || null;
+  }
+
+  function substancePlain(key) {
+    const plain = catalog?.plain?.[key];
+    if (!plain) return '';
+    return plain[english() ? 'en' : 'fr'] || plain.en || '';
+  }
+
+  // The at-a-glance note on a medicine card only appears when the SNPedia entry
+  // names this medicine (ingredient or brand). Neutral gene notes stay in the
+  // per-gene "How your genes may affect this medicine" section below.
+  function medicineNote(item, userData) {
+    if (!item.hasVariants) return null;
+    const names = new Set([item.name]);
+    for (const ingredient of item.entry.ingredients) {
+      names.add(ingredient.en);
+      names.add(ingredient.fr);
+    }
+    for (const alias of item.entry.aliases) names.add(alias);
+    const words = [...names]
+      .flatMap(name => String(name || '').replace(/\([^)]*\)/g, ' ').split(/\s+/))
+      .map(normalize)
+      .filter(word => word.length >= 3);
+    if (!words.length) return null;
+    return uniqueVariants(item.entry.genes, userData)
+      .filter(variant => variant.summary)
+      .sort((a, b) => (Number(b.magnitude) || 0) - (Number(a.magnitude) || 0) || a.rsid.localeCompare(b.rsid))
+      .find(variant => words.some(word => normalize(variant.summary).includes(word))) || null;
+  }
+
+  // Shape one variant for the shared SNPedia note, filling in the gene symbol
+  // when the finding did not carry one.
+  function notePayload(variant, genes) {
+    if (!variant) return null;
+    let gene = variant.gene || '';
+    if (!gene) {
+      const match = [...genes].find(candidate => (candidate.variants || []).some(item => item.rsid === variant.rsid));
+      gene = match?.symbol || '';
+    }
+    return {rsid: variant.rsid, gene, summary: variant.summary, magnitude: variant.magnitude, repute: variant.repute};
+  }
+
+  function medicationPlain(entry) {
+    const language = english() ? 'en' : 'fr';
+    const claim = claimOrder
+      .flatMap(type => entry.claims.filter(item => item.type === type && item[language]))
+      .sort((a, b) => claimOrder.indexOf(a.type) - claimOrder.indexOf(b.type))[0];
+    if (claim) {
+      const owner = entry.ingredients.length > 1
+        ? entry.ingredients.find(ingredient => ingredient.claims.includes(claim))
+        : null;
+      return owner ? `${owner[language]}: ${claim[language]}` : claim[language];
+    }
+    return t(
+      'The local catalog links this medicine to the genes below. Those are catalog associations, not a prediction of how the medicine will work for you.',
+      'Le catalogue local associe ce médicament aux gènes ci-dessous. Ce sont des associations du catalogue, pas une prédiction de l’effet du médicament sur toi.'
+    );
+  }
+
   function renderCard(card, userData, entry) {
     const types = categoryOrder.filter(type => card.types.has(type));
     const purpose = card.types.has('medicament') ? substancePurpose(card.key) : null;
@@ -536,11 +613,13 @@
         if (!geneOfVariant.has(variant.rsid)) geneOfVariant.set(variant.rsid, gene.symbol);
       }
     }
-    const topVariant = [...card.variants]
-      .sort((a, b) => (Number(b.magnitude) || 0) - (Number(a.magnitude) || 0) || a.rsid.localeCompare(b.rsid))
-      .find(variant => variant.summary) || card.variants[0];
+    const topVariant = cardSummary(card, entry);
     const topGeneSymbol = topVariant ? geneOfVariant.get(topVariant.rsid) : '';
-    const topSummary = topVariant?.summary;
+    const summaryScope = t(
+      'SNPedia genotype annotation for this variant. It describes the variant, not this substance or a dose.',
+      'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas cette substance ni une dose.'
+    );
+    const note = topVariant ? {...topVariant, gene: topGeneSymbol || topVariant.gene} : null;
     return `<article class="metabolism-card ${entry.hasVariants ? 'has-personal-data' : ''}">
       <header class="metabolism-card-head">
         <span class="metabolism-mark ${escapeHtml(types[0] || '')}" aria-hidden="true">${escapeHtml(entry.name.slice(0, 1).toUpperCase())}</span>
@@ -552,7 +631,8 @@
         </div>
         ${renderSignal(entry, userData.report)}
       </header>
-      ${topSummary ? `<p class="metabolism-summary" lang="en"><span class="metabolism-summary-label">${escapeHtml([topGeneSymbol, topVariant.rsid].filter(Boolean).join(' · '))}</span>${escapeHtml(topSummary)}</p>` : ''}
+      ${helixSnpediaNote(note, 'metabolism-snpedia', summaryScope)}
+      ${helixPlainWords(substancePlain(card.key), 'metabolism-plain')}
       <div class="metabolism-genes">${groups.map(group => renderGeneGroup(roleLabel(group.role), group.genes)).join('')}</div>
       ${renderSources(card.sources)}
     </article>`;
@@ -609,6 +689,11 @@
     const impact = renderGeneImpact(entry, userData);
     const otherGenes = impact ? geneObjects.filter(gene => !gene.variants.length) : geneObjects;
     const legacyCard = entry.legacy ? legacyCards.get(entry.legacy.key) : undefined;
+    const note = notePayload(medicineNote(item, userData), geneObjects);
+    const noteScope = t(
+      'SNPedia genotype annotation for this variant. It describes the variant, not this medicine or a dose.',
+      'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas ce médicament ni une dose.'
+    );
     return `<article class="metabolism-card ${item.hasVariants ? 'has-personal-data' : ''}">
       <header class="metabolism-card-head">
         <span class="metabolism-mark medicament" aria-hidden="true">${escapeHtml(item.name.slice(0, 1).toUpperCase())}</span>
@@ -624,6 +709,8 @@
         ${renderSignal(item, userData.report)}
       </header>
       ${ranks.length ? `<p class="metabolism-ranks">${ranks.join('')}</p>` : ''}
+      ${helixSnpediaNote(note, 'metabolism-snpedia', noteScope)}
+      ${helixPlainWords(medicationPlain(entry), 'metabolism-plain')}
       ${impact}
       ${otherGenes.length ? `<div class="metabolism-genes">${renderGeneGroup(impact ? t('Other catalog genes', 'Autres gènes du catalogue') : '', otherGenes)}</div>` : ''}
       <details class="metabolism-details">
@@ -669,9 +756,8 @@
 
   function countTabs(entries, advancedActive, advancedMatches) {
     const meds = advancedActive ? entries.filter(advancedMatches) : entries;
-    const counts = {all: meds.length, medicament: 0, courant: 0, psychoactif: 0};
+    const counts = {all: meds.length, medicament: 0, psychoactif: 0};
     for (const entry of entries) {
-      if (entry.types.has('courant')) counts.courant += 1;
       if (entry.types.has('psychoactif')) counts.psychoactif += 1;
     }
     for (const entry of meds) {
@@ -695,9 +781,8 @@
   }
 
   function typeRank(entry) {
-    if (entry.types.has('courant')) return 0;
-    if (entry.types.has('psychoactif')) return 1;
-    return 2;
+    if (entry.types.has('psychoactif')) return 0;
+    return 1;
   }
 
   function sortEntries(entries) {
@@ -836,6 +921,17 @@
       .filter(entry => entry.hasVariants)
       .sort((a, b) => (b.alteredGenes - a.alteredGenes) || (b.impactScore - a.impactScore)
         || (b.variantCount - a.variantCount) || (b.maxMagnitude - a.maxMagnitude));
+    let note = null;
+    for (const entry of withVariants.slice(0, 12)) {
+      const genes = entry.kind === 'substance'
+        ? entry.card.genes
+        : entry.entry.genes.map(symbol => ({symbol, variants: userData.byGene.get(symbol) || []}));
+      const variant = entry.kind === 'substance'
+        ? cardSummary(entry.card, entry)
+        : medicineNote(entry, userData);
+      note = notePayload(variant, genes);
+      if (note) break;
+    }
     return {
       hasProfile: Boolean(state.report),
       total: entries.length,
@@ -844,6 +940,7 @@
       relatedGeneCount: relatedGenes.size,
       variantCount: userData.variantCount,
       maxMagnitude: userData.maxMagnitude,
+      note,
       top: withVariants.slice(0, 3).map(entry => ({
         name: entry.name,
         kind: entry.kind,

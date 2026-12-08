@@ -877,11 +877,6 @@ html[data-theme="dark"] .metabolism-mark {
   color: #a9dcc9;
 }
 
-html[data-theme="dark"] .metabolism-mark.courant {
-  background: #2a2418;
-  color: #d9b26a;
-}
-
 html[data-theme="dark"] .metabolism-mark.psychoactif {
   background: #261f31;
   color: #b9a6d6;
@@ -894,10 +889,6 @@ html[data-theme="dark"] .metabolism-mark.medicament {
 
 html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark {
   background: #234338;
-}
-
-html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark.courant {
-  background: #3a3018;
 }
 
 html[data-theme="dark"] .metabolism-card.has-personal-data .metabolism-mark.psychoactif {
@@ -915,11 +906,6 @@ html[data-theme="dark"] .metabolism-purpose {
 html[data-theme="dark"] .metabolism-tag {
   background: #1b3029;
   color: #a9dcc9;
-}
-
-html[data-theme="dark"] .metabolism-tag.courant {
-  background: #2a2418;
-  color: #d9b26a;
 }
 
 html[data-theme="dark"] .metabolism-tag.psychoactif {
@@ -1702,6 +1688,32 @@ html[data-theme="dark"] .food-summary {
   color: #a9bbb4;
 }
 
+html[data-theme="dark"] .food-plain {
+  color: #c3d5cd;
+}
+
+html[data-theme="dark"] .food-plain b {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .plain-words {
+  color: #c3d5cd;
+}
+
+html[data-theme="dark"] .plain-words b {
+  color: #a9dcc9;
+}
+
+html[data-theme="dark"] .snpedia-note {
+  border-left-color: #35604f;
+  background: #15231e;
+  color: #a9bbb4;
+}
+
+html[data-theme="dark"] .snpedia-note-label {
+  color: #a9dcc9;
+}
+
 html[data-theme="dark"] .food-gene-chip {
   background: #121c19;
   border-color: #273830;
@@ -2065,6 +2077,16 @@ html[data-theme="dark"] .summary-cta:hover {
     color: #202b2a !important;
   }
 
+  html[data-theme="dark"] .snpedia-note {
+    background: #f8fbf9 !important;
+    border-left-color: #cfe1d8 !important;
+    color: #52635d !important;
+  }
+
+  html[data-theme="dark"] .snpedia-note-label {
+    color: #3f6659 !important;
+  }
+
   html[data-theme="dark"] .food-hero {
     background: #fff !important;
     box-shadow: none !important;
@@ -2089,6 +2111,10 @@ html[data-theme="dark"] .summary-cta:hover {
   html[data-theme="dark"] .food-gene-symbol,
   html[data-theme="dark"] .food-category,
   html[data-theme="dark"] .food-summary,
+  html[data-theme="dark"] .food-plain,
+  html[data-theme="dark"] .food-plain b,
+  html[data-theme="dark"] .plain-words,
+  html[data-theme="dark"] .plain-words b,
   html[data-theme="dark"] .food-detail,
   html[data-theme="dark"] .food-gene-role,
   html[data-theme="dark"] .food-gene-note,
