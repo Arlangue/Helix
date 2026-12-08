@@ -4,11 +4,18 @@ Helix is a small, local-only web app that compares an imported DNA text file or 
 BED/BIM/FAM set with a local SNPedia snapshot. It does not call an AI service and does
 not send genotypes off the machine.
 
+Source: <https://github.com/Arlangue/DNA_Lab>
+
 ## Requirements
 
 - Python 3.9 or newer (developed against Python 3.14).
-- A local `data/snpedia.sqlite` snapshot. If only `data/snpedia.sqlite.gz` is present,
-  `start-helix.bat` will restore it; on other platforms restore it manually:
+- A local `data/snpedia.sqlite` snapshot. The full snapshot is not committed to this
+  repository because of its size and the CC BY-NC-SA 3.0 terms; see
+  `data/SNPEDIA_DATA_SOURCE.txt` and the
+  [genomics-commons/snpedia snapshot card](https://huggingface.co/datasets/genomics-commons/snpedia)
+  for provenance. Place the restored database at `data/snpedia.sqlite`. If only
+  `data/snpedia.sqlite.gz` is present, `start-helix.bat` restores it on launch; on other
+  platforms restore it manually:
 
 ```powershell
 python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('data/snpedia.sqlite.gz','rb'), open('data/snpedia.sqlite','wb'))"
