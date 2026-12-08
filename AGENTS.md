@@ -82,6 +82,7 @@ origins.css             origins hero, map, region bars and panel table
 worldmap.js             generated Natural Earth world outline consumed by origins.js
 assets/population-flags/  circle-flags SVGs for reference-population labels
 assets/flags/           flag-icons SVGs for the medication ranking view
+assets/helix-logo.svg   simple DNA-helix logo for the rail brand and the favicon
 styles.css              report and shell styles
 server.py               stdlib HTTP server, import, parsers, analysis, origins estimate
 start-helix.bat         Windows launcher (restore DB, start, health-poll, open)

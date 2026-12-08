@@ -96,3 +96,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
 /* Shared SNPedia genotype line. It quotes one SNPedia entry for one variant. */
 .snpedia-note{margin:10px 0 0;padding:9px 11px;border-left:2px solid #cfe1d8;border-radius:0 8px 8px 0;background:#f8fbf9;color:#52635d;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
 .snpedia-note-label{display:block;margin-bottom:3px;color:#3f6659;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+/* Brand logo: simple DNA double helix inside the rounded rail mark. */
+.brand:focus-visible{outline:2px solid #7fb3a0;outline-offset:3px;border-radius:14px}
+.brand-mark svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

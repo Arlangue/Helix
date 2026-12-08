@@ -41,6 +41,7 @@ CSRF_HEADER = "X-Helix-Request"
 STATIC_FILES = {
     "index.html", "demo.html", "app.js", "demo.js", "language.js", "theme.js", "metabolism.js", "food.js", "origins.js", "summary.js", "worldmap.js",
     "styles.css", "theme.css", "demo.css", "metabolism.css", "food.css", "origins.css", "summary.css",
+    "assets/helix-logo.svg",
     "data/snpedia_top500.json", "data/metabolism.json", "data/food.json", "data/medications.json", "data/origins.json",
     "data/demo-profile.json", "data/SNPEDIA_DATA_SOURCE.txt", "data/genes/README.txt",
 }

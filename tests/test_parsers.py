@@ -582,6 +582,15 @@ class StaticAssetTests(unittest.TestCase):
     def test_snpediadata_source_is_served(self) -> None:
         self.assertIn("data/SNPEDIA_DATA_SOURCE.txt", server.STATIC_FILES)
 
+    def test_logo_asset_is_served(self) -> None:
+        self.assertIn("assets/helix-logo.svg", server.STATIC_FILES)
+        logo = ROOT / "assets" / "helix-logo.svg"
+        self.assertTrue(logo.is_file())
+        self.assertIn(b"<svg", logo.read_bytes()[:400])
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="assets/helix-logo.svg"', page)
+        self.assertIn('class="brand-mark"', page)
+
     def test_clear_all_sessions_removes_directories(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             original = server.SESSION_DIR

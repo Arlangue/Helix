@@ -414,6 +414,7 @@ origins.css             origins hero, map and table styles
 worldmap.js             generated Natural Earth world outline for the origins map
 assets/population-flags/  circle-flags SVGs for 1000 Genomes reference labels
 assets/flags/           flag-icons SVGs for the medication ranking view
+assets/helix-logo.svg   simple DNA-helix logo used by the rail brand and favicon
 styles.css              shell/report styles
 server.py               local HTTP server, parsers, analysis, origins estimate, sessions
 start-helix.bat         Windows launcher with DB restore + health poll
