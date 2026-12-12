@@ -113,12 +113,48 @@ def write_bundle(path: Path, records: list[dict]) -> Path:
     """Bundle single-sample triplets into one ZIP the Helix importer accepts."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as target:
-        for record in records:
-            for suffix in PLINK_SUFFIXES:
-                source = record[suffix[1:]]
-                target.write(source, arcname=source.name)
+    # Write beside the destination and promote on success so a failed bundle
+    # never leaves a partial ZIP of extracted genotypes behind.
+    part = path.with_name(path.name + ".part")
+    try:
+        with zipfile.ZipFile(part, "w", compression=zipfile.ZIP_DEFLATED) as target:
+            for record in records:
+                for suffix in PLINK_SUFFIXES:
+                    source = record[suffix[1:]]
+                    target.write(source, arcname=source.name)
+        part.replace(path)
+    except BaseException:
+        try:
+            part.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
     return path
+
+
+def _close_target_handles(targets: list[dict]) -> None:
+    """Close and drop any still-open output handles (safe to call repeatedly)."""
+    for target in targets:
+        for key in ("bim_handle", "bed_handle"):
+            handle = target.pop(key, None)
+            if handle is not None:
+                try:
+                    handle.close()
+                except OSError:
+                    pass
+        target.pop("buffer", None)
+
+
+def _remove_parts(targets: list[dict]) -> None:
+    """Unlink every ``.part`` file for *targets*, ignoring cleanup errors."""
+    for target in targets:
+        for suffix in ("bed", "bim", "fam"):
+            part = target.get(f"{suffix}_part")
+            if part is not None:
+                try:
+                    part.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
 
 def extract(
@@ -176,79 +212,96 @@ def extract(
                 )
             targets.append(target)
 
-        # One streaming pass over the BIM duplicates the marker table per profile.
-        with source.open(files[".bim"]) as handle:
-            for target in targets:
-                target["bim_handle"] = target["bim_part"].open("wb")
-            try:
-                for line in handle:
-                    for target in targets:
-                        target["bim_handle"].write(line)
-            finally:
-                for target in targets:
-                    target["bim_handle"].close()
-                    target.pop("bim_handle")
-
-        for target in targets:
-            target["bed_handle"] = target["bed_part"].open("wb")
-            target["bed_handle"].write(BED_MAGIC)
-            target["buffer"] = bytearray()
+        # Any failure below (corrupt/truncated archive, size mismatch, I/O
+        # error) must not leave .part files holding partial genotype bytes,
+        # nor a half-promoted triplet, in the output directory.
+        promoted: list[Path] = []
         try:
-            with source.open(files[".bed"]) as handle:
-                if handle.read(3) != BED_MAGIC:
-                    raise SystemExit(
-                        "This PLINK file is not in variant-major BED format; "
-                        "re-export it with --make-bed."
-                    )
-                rows = 0
-                while True:
-                    row = handle.read(width)
-                    if not row:
-                        break
-                    if len(row) != width:
-                        raise SystemExit("The BED ended in the middle of a variant row.")
+            # One streaming pass over the BIM duplicates the marker table.
+            try:
+                with source.open(files[".bim"]) as handle:
                     for target in targets:
-                        shift = (target["index"] % 4) * 2
-                        target["buffer"].append((row[target["index"] // 4] >> shift) & 3)
-                    rows += 1
-                    if len(targets[0]["buffer"]) >= 1 << 16:
+                        target["bim_handle"] = target["bim_part"].open("wb")
+                    for line in handle:
                         for target in targets:
+                            target["bim_handle"].write(line)
+            finally:
+                _close_target_handles(targets)
+
+            try:
+                for target in targets:
+                    target["bed_handle"] = target["bed_part"].open("wb")
+                    target["bed_handle"].write(BED_MAGIC)
+                    target["buffer"] = bytearray()
+                with source.open(files[".bed"]) as handle:
+                    if handle.read(3) != BED_MAGIC:
+                        raise SystemExit(
+                            "This PLINK file is not in variant-major BED format; "
+                            "re-export it with --make-bed."
+                        )
+                    rows = 0
+                    while True:
+                        row = handle.read(width)
+                        if not row:
+                            break
+                        if len(row) != width:
+                            raise SystemExit("The BED ended in the middle of a variant row.")
+                        for target in targets:
+                            shift = (target["index"] % 4) * 2
+                            target["buffer"].append((row[target["index"] // 4] >> shift) & 3)
+                        rows += 1
+                        if len(targets[0]["buffer"]) >= 1 << 16:
+                            for target in targets:
+                                target["bed_handle"].write(target["buffer"])
+                                target["buffer"].clear()
+                    if rows != marker_count:
+                        raise SystemExit(
+                            f"The BED holds {rows} variant rows but the BIM lists {marker_count}."
+                        )
+                    for target in targets:
+                        if target["buffer"]:
                             target["bed_handle"].write(target["buffer"])
                             target["buffer"].clear()
-                if rows != marker_count:
-                    raise SystemExit(
-                        f"The BED holds {rows} variant rows but the BIM lists {marker_count}."
-                    )
-                for target in targets:
-                    if target["buffer"]:
-                        target["bed_handle"].write(target["buffer"])
-                        target["buffer"].clear()
-        finally:
-            for target in targets:
-                target["bed_handle"].close()
-                target.pop("bed_handle")
-                target.pop("buffer")
+            finally:
+                _close_target_handles(targets)
 
-        for target in targets:
-            size = target["bed_part"].stat().st_size
-            if size != 3 + marker_count:
-                raise SystemExit(
-                    f"{target['bed'].name} would be {size} bytes, expected {3 + marker_count}."
+            # Validate every target and write every anonymous FAM .part
+            # before promoting any of them, so one bad target cannot leave
+            # an earlier profile's finished triplet behind on failure.
+            for target in targets:
+                size = target["bed_part"].stat().st_size
+                if size != 3 + marker_count:
+                    raise SystemExit(
+                        f"{target['bed'].name} would be {size} bytes, expected {3 + marker_count}."
+                    )
+                target["fam_part"].write_text(
+                    f"0 {target['label']} 0 0 0 -1\n", encoding="utf-8"
                 )
-            target["fam_part"].write_text(
-                f"0 {target['label']} 0 0 0 -1\n", encoding="utf-8"
-            )
-            target["bim_part"].replace(target["bim"])
-            target["bed_part"].replace(target["bed"])
-            target["fam_part"].replace(target["fam"])
-            written.append({
-                "label": target["label"],
-                "sample": target["index"] + 1,
-                "bed": target["bed"],
-                "bim": target["bim"],
-                "fam": target["fam"],
-                "markers": marker_count,
-            })
+            for target in targets:
+                target["bim_part"].replace(target["bim"])
+                promoted.append(target["bim"])
+                target["bed_part"].replace(target["bed"])
+                promoted.append(target["bed"])
+                target["fam_part"].replace(target["fam"])
+                promoted.append(target["fam"])
+            for target in targets:
+                written.append({
+                    "label": target["label"],
+                    "sample": target["index"] + 1,
+                    "bed": target["bed"],
+                    "bim": target["bim"],
+                    "fam": target["fam"],
+                    "markers": marker_count,
+                })
+        except BaseException:
+            _close_target_handles(targets)
+            _remove_parts(targets)
+            for path in promoted:
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+            raise
 
         if bundle:
             bundle = write_bundle(bundle, written)

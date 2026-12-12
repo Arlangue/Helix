@@ -1,5 +1,23 @@
 {
   const view = document.querySelector('#originsView');
+
+  // Open <details> state survives full-view re-renders, keyed by data-details-key.
+  const openDetailKeys = new Set();
+
+  function syncOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (detail.open) openDetailKeys.add(detail.dataset.detailsKey);
+      else openDetailKeys.delete(detail.dataset.detailsKey);
+    });
+  }
+
+  function restoreOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (openDetailKeys.has(detail.dataset.detailsKey)) detail.open = true;
+    });
+  }
   const regionLabels = {
     AFR: ['African', 'Africaine'],
     AMR: ['Admixed American', 'Américaine mixte'],
@@ -11,6 +29,7 @@
     used: ['Used in estimate', 'Utilisé dans l’estimation'],
     missing: ['Not in this file', 'Absent de ce fichier'],
     palindromic: ['Palindromic, skipped', 'Palindromique, ignoré'],
+    invalid: ['Invalid panel marker, skipped', 'Marqueur du panneau invalide, ignoré'],
     unmapped: ['Alleles outside panel', 'Allèles hors panneau'],
   };
   // Reference-population labels, not an assignment of the user's country.
@@ -144,12 +163,12 @@
     const strength = key => Math.max(0, Math.min(1, Number(byKey.get(key)?.probability) || 0));
     const map = window.HELIX_WORLD_MAP;
     if (!map || !map.regions) return schematicMapSvg(origins);
-    const viewBox = map.viewBox || '0 0 720 296';
-    const height = viewBox.split(' ')[3] || '296';
+    const viewBox = String(map.viewBox || '0 0 720 296');
+    const height = Number(viewBox.split(' ')[3]) || 296;
     const regionLayer = key => {
       const path = map.regions[key];
       if (!path) return '';
-      return `<g class="origins-map-region${strength(key) <= 0 ? ' is-zero' : ''}" data-region="${key}" data-value="${strength(key)}">
+      return `<g class="origins-map-region${strength(key) <= 0 ? ' is-zero' : ''}" data-region="${escapeHtml(key)}" data-value="${strength(key)}">
         <title>${escapeHtml(regionName(byKey.get(key) || { key }))} — ${percent(strength(key))}</title>
         <path d="${escapeHtml(path)}"></path>
       </g>`;
@@ -166,9 +185,9 @@
     const labels = [
       ['AMR', 160, 104], ['EUR', 390, 76], ['AFR', 400, 176],
       ['SAS', 516, 136], ['EAS', 590, 110],
-    ].map(([key, x, y]) => `<text class="origins-map-label${strength(key) <= 0 ? ' is-zero' : ''}" x="${x}" y="${y}" text-anchor="middle">${key} ${percent(strength(key))}</text>`).join('');
+    ].map(([key, x, y]) => `<text class="origins-map-label${strength(key) <= 0 ? ' is-zero' : ''}" x="${x}" y="${y}" text-anchor="middle">${escapeHtml(key)} ${percent(strength(key))}</text>`).join('');
     return `<div class="origins-map">
-      <svg class="origins-map-svg" viewBox="${viewBox}" aria-hidden="true" focusable="false">
+      <svg class="origins-map-svg" viewBox="${escapeHtml(viewBox)}" aria-hidden="true" focusable="false">
         <g class="origins-map-grid">${verticals}${horizontals}</g>
         ${land}
         ${MAP_ORDER.map(regionLayer).join('')}
@@ -181,11 +200,11 @@
   function schematicMapSvg(origins) {
     const byKey = new Map(origins.regions.map(region => [region.key, region]));
     const strength = key => Math.max(0, Math.min(1, Number(byKey.get(key)?.probability) || 0));
-    const mapRegion = (key, shapes) => `<g class="origins-map-region${strength(key) <= 0 ? ' is-zero' : ''}" data-region="${key}" data-value="${strength(key)}">
+    const mapRegion = (key, shapes) => `<g class="origins-map-region${strength(key) <= 0 ? ' is-zero' : ''}" data-region="${escapeHtml(key)}" data-value="${strength(key)}">
       <title>${escapeHtml(regionName(byKey.get(key) || { key }))} — ${percent(strength(key))}</title>
       ${shapes}
     </g>`;
-    const mapLabel = (key, x, y) => `<text class="origins-map-label${strength(key) <= 0 ? ' is-zero' : ''}" x="${x}" y="${y}" text-anchor="middle">${key} ${percent(strength(key))}</text>`;
+    const mapLabel = (key, x, y) => `<text class="origins-map-label${strength(key) <= 0 ? ' is-zero' : ''}" x="${x}" y="${y}" text-anchor="middle">${escapeHtml(key)} ${percent(strength(key))}</text>`;
     return `<div class="origins-map">
       <svg class="origins-map-svg" viewBox="0 0 720 360" aria-hidden="true" focusable="false">
         <g class="origins-map-grid"><path d="M0 90H720M0 180H720M0 270H720M180 0V360M360 0V360M540 0V360"/></g>
@@ -264,7 +283,7 @@
           const place = meta ? t(meta.place[0], meta.place[1]) : '';
           return `<li class="origins-nearest-item${index === 0 ? ' is-top' : ''}" data-region="${escapeHtml(population.super || top.key)}">
             <span class="origins-nearest-rank" aria-hidden="true">${index + 1}</span>
-            ${meta?.flag ? `<img class="origins-flag" src="assets/population-flags/${meta.flag}.svg" alt="" width="26" height="26" loading="lazy" decoding="async">` : '<span class="origins-flag origins-flag-empty" aria-hidden="true"></span>'}
+            ${meta?.flag ? `<img class="origins-flag" src="assets/population-flags/${escapeHtml(meta.flag)}.svg" alt="" width="26" height="26" loading="lazy" decoding="async">` : '<span class="origins-flag origins-flag-empty" aria-hidden="true"></span>'}
             <span class="origins-nearest-label">
               <strong>${escapeHtml(population.key)}</strong>
               <span>${escapeHtml(population.name)}</span>
@@ -297,8 +316,8 @@
         <td>${escapeHtml(statusLabel(marker.status))}</td>
       </tr>`;
     }).join('');
-    return `<details class="origins-details">
-      <summary>${t('Panel markers', 'Marqueurs du panneau')} · ${origins.coverage.used}/${origins.coverage.panel} ${t('used', 'utilisés')}</summary>
+    return `<details class="origins-details" data-details-key="markers">
+      <summary>${t('Panel markers', 'Marqueurs du panneau')} · ${Number(origins.coverage?.used) || 0}/${Number(origins.coverage?.panel) || 0} ${t('used', 'utilisés')}</summary>
       <div class="origins-details-body">
         <p>${t('The frequency columns show how common the first panel allele (for example C in C/T) is in each reference group. Your genotype is shown as imported from the file. Spread is the gap between the highest and lowest group frequency: wider gaps carry more information, while values near zero are nearly uninformative.', 'Les colonnes de fréquence indiquent la fréquence du premier allèle du panneau (par exemple C dans C/T) dans chaque groupe de référence. Ton génotype est affiché tel qu’importé. L’écart est la différence entre la fréquence la plus haute et la plus basse : un écart large apporte plus d’information, une valeur proche de zéro est presque non informative.')}</p>
         <div class="origins-table-wrap">
@@ -329,15 +348,15 @@
         `95% intervals come from ${resamples} marker-level bootstrap resamples. They reflect panel coverage, not reference-frequency uncertainty.`,
         `Les intervalles à 95 % proviennent de ${resamples} rééchantillonnages des marqueurs. Ils reflètent la couverture du panneau, pas l’incertitude des fréquences de référence.`
       );
-    return `<details class="origins-details">
+    return `<details class="origins-details" data-details-key="method">
       <summary>${t('How this estimate is made', 'Comment cette estimation est calculée')}</summary>
       <div class="origins-details-body">
         <p>${t('The panel combines the Kidd Lab 55 AISNPs and the Seldin 128 AISNPs (168 assayable rsIDs). Your genotype dosage at each usable marker is fitted to five reference groups with a maximum-likelihood admixture model under Hardy-Weinberg assumptions.', 'Le panneau combine les 55 AISNP du laboratoire Kidd et les 128 AISNP de Seldin (168 rsID exploitables). La dose allélique de chaque marqueur utilisable est ajustée à cinq groupes de référence par un modèle d’ascendance au maximum de vraisemblance, sous hypothèse de Hardy-Weinberg.')}</p>
         <ul>
           <li>${t('Palindromic A/T and C/G markers are skipped because strand orientation is ambiguous.', 'Les marqueurs palindromiques A/T et C/G sont ignorés car l’orientation du brin est ambiguë.')}</li>
-          <li>${t('Markers absent from the file, or carrying alleles outside the panel, are counted but not used.', 'Les marqueurs absents du fichier, ou portant des allèles hors du panneau, sont comptés mais non utilisés.')}</li>
+          <li>${t('Markers absent from the file, carrying alleles outside the panel, or invalid in the panel itself, are counted but not used.', 'Les marqueurs absents du fichier, portant des allèles hors du panneau, ou invalides dans le panneau lui-même, sont comptés mais non utilisés.')}</li>
           <li>${intervalMethod}</li>
-          <li>${t('An approximate BIC comparison asks how many reference components the genotypes can distinguish. The supported count shown above is a model-selection heuristic, not a hypothesis test or a validated ancestry model.', 'Une comparaison BIC approximative demande combien de composantes de référence les génotypes permettent de distinguer. Le nombre soutenu affiché ci-dessus est une heuristique de sélection de modèle, pas un test d’hypothèse ni un modèle d’ascendance validé.')}</li>
+          <li>${t('An approximate BIC comparison asks how many reference components the genotypes can distinguish. The preferred count shown above is a model-selection heuristic, not a hypothesis test or a validated ancestry model.', 'Une comparaison BIC approximative demande combien de composantes de référence les génotypes permettent de distinguer. Le nombre préféré affiché ci-dessus est une heuristique de sélection de modèle, pas un test d’hypothèse ni un modèle d’ascendance validé.')}</li>
           <li>${t('Closest references are ranked by genotype likelihood among 1000 Genomes phase 3 populations in the leading group. They are a similarity ranking, not a country assignment.', 'Les références les plus proches sont classées par vraisemblance génotypique parmi les populations 1000 Genomes phase 3 du groupe principal. C’est un classement de similarité, pas une attribution de pays.')}</li>
           <li>${t('The panel has 168 markers. It cannot resolve a country, a region inside a continent, or recent family ancestry. Finer labels would be false precision, not a stronger result.', 'Le panneau compte 168 marqueurs. Il ne peut pas résoudre un pays, une région à l’intérieur d’un continent ni une ascendance familiale récente. Des libellés plus fins seraient une fausse précision, pas un meilleur résultat.')}</li>
           <li>${t('These groups are broad. The Admixed American reference combines Indigenous American, European and African ancestry, so a profile can split across those groups. Even this panel cannot resolve recent or family-level ancestry.', 'Ces groupes sont vastes. La référence américaine mixte combine des ascendances autochtone américaine, européenne et africaine ; un profil peut donc se répartir entre ces groupes. Même ce panneau ne permet pas de résoudre une ascendance récente ou familiale.')}</li>
@@ -364,13 +383,13 @@
     if (!components || !Number.isFinite(Number(components.selected))) return '';
     const selected = Number(components.selected);
     const regions = origins.regions.length;
-    const supported = (components.supported || []).map(key => regionName({ key })).join(', ');
+    const preferred = (components.supported || []).map(key => regionName({ key })).join(', ');
     const detail = selected <= 1
-      ? t('A single component is enough; the smaller shares are not statistically supported.', 'Une seule composante suffit ; les parts plus petites ne sont pas statistiquement soutenues.')
+      ? t('The BIC check prefers one component; smaller shares fall outside that preferred model, which is a heuristic preference, not a statistical test.', 'Le critère BIC préfère une seule composante ; les parts plus petites sont hors de ce modèle préféré, ce qui est une préférence heuristique, pas un test statistique.')
       : selected >= regions
-      ? t('All five groups are supported by this check.', 'Les cinq groupes sont soutenus par cette vérification.')
-      : t(`Shares outside ${supported} are exploratory.`, `Les parts hors de ${supported} sont exploratoires.`);
-    return `<p class="origins-components"><strong>${t(`Model check: ${selected} of ${regions} components supported`, `Vérification du modèle : ${selected} composantes sur ${regions} soutenues`)}</strong> ${t(`(approximate BIC, ${supported}). ${detail}`, `(BIC approximatif, ${supported}). ${detail}`)}</p>`;
+      ? t('The BIC check prefers every group in this comparison; that is a heuristic preference, not a statistical test.', 'Le critère BIC préfère chaque groupe dans cette comparaison ; c’est une préférence heuristique, pas un test statistique.')
+      : t(`Shares outside ${preferred} fall outside the BIC-preferred model and are exploratory.`, `Les parts hors de ${preferred} sont hors du modèle préféré par le BIC et restent exploratoires.`);
+    return `<p class="origins-components"><strong>${t(`Model check: the BIC check prefers ${selected} of ${regions} components`, `Vérification du modèle : le critère BIC préfère ${selected} composantes sur ${regions}`)}</strong> ${t(`(approximate BIC heuristic; preferred: ${preferred}). ${detail}`, `(heuristique BIC approximative ; préférées : ${preferred}). ${detail}`)}</p>`;
   }
 
   function stabilityNote(origins) {
@@ -385,31 +404,42 @@
   }
 
   function renderEstimate(report, origins) {
-    if (!origins || !origins.available || !origins.regions.length) {
-      if (!origins) {
+    if (!origins || !origins.available || !origins.regions?.length) {
+      // The server distinguishes a panel that never loaded (no origins key
+      // in the report) from a fit that failed after loading (origins: null);
+      // reporting the fit failure as a panel-load problem would mislead.
+      if (origins === undefined) {
         return header() + unavailableState(t(
           'The local origins panel could not be loaded. Re-import and analyze the file, or rebuild data/origins.json with scripts/build_origins.py.',
           'Le panneau d’origines local n’a pas pu être chargé. Réimporte et analyse le fichier, ou reconstruis data/origins.json avec scripts/build_origins.py.'
         ));
       }
+      if (origins === null) {
+        return header() + unavailableState(t(
+          'The origins estimate could not be calculated for this file. The rest of the report is unaffected; re-import and analyze the file, and check the local panel data if this keeps happening. This is not a validated ancestry test.',
+          'L’estimation des origines n’a pas pu être calculée pour ce fichier. Le reste du rapport n’est pas affecté ; réimporte et analyse le fichier, et vérifie les données locales du panneau si cela se reproduit. Ce n’est pas un test d’ascendance validé.'
+        ));
+      }
       return header() + unavailableState(t(
-        `No usable panel markers were found in this file (${origins.coverage.missing} missing, ${origins.coverage.palindromic} palindromic). Import a raw DNA file that includes the published ancestry markers.`,
-        `Aucun marqueur utilisable du panneau n’a été trouvé dans ce fichier (${origins.coverage.missing} absents, ${origins.coverage.palindromic} palindromiques). Importe un fichier ADN brut contenant les marqueurs d’ascendance publiés.`
+        `No usable panel markers were found in this file (${Number(origins.coverage?.missing) || 0} missing, ${Number(origins.coverage?.palindromic) || 0} palindromic, ${Number(origins.coverage?.invalid) || 0} invalid panel markers). Import a raw DNA file that includes the published ancestry markers.`,
+        `Aucun marqueur utilisable du panneau n’a été trouvé dans ce fichier (${Number(origins.coverage?.missing) || 0} absents, ${Number(origins.coverage?.palindromic) || 0} palindromiques, ${Number(origins.coverage?.invalid) || 0} marqueurs du panneau invalides). Importe un fichier ADN brut contenant les marqueurs d’ascendance publiés.`
       ));
     }
     const top = origins.regions[0];
     const coverage = origins.coverage || {};
     const reliable = coverage.reliable !== false;
-    const used = coverage.used;
-    const skipped = coverage.missing + coverage.palindromic + coverage.unmapped;
+    const used = Number(coverage.used) || 0;
+    const panelCount = Number(coverage.panel) || 0;
+    const missingCount = Number(coverage.missing) || 0;
+    const skipped = missingCount + (Number(coverage.palindromic) || 0) + (Number(coverage.unmapped) || 0) + (Number(coverage.invalid) || 0);
     const segments = origins.regions
       .filter(region => Number(region.probability) > 0)
       .map(region => `<span class="origins-bar-segment" data-region="${escapeHtml(region.key)}" data-value="${barWidth(region.probability)}"></span>`)
       .join('');
     const lowCoverageNotice = !reliable
       ? `<p class="origins-caveat origins-low-coverage" role="status"><strong>${t('Low coverage.', 'Couverture faible.')}</strong> ${t(
-        `Only ${used} of ${coverage.panel} panel markers were usable. Treat these percentages as a rough indication, not a stable estimate.`,
-        `Seulement ${used} marqueurs du panneau sur ${coverage.panel} étaient utilisables. Considère ces pourcentages comme une indication approximative, pas une estimation stable.`
+        `Only ${used} of ${panelCount} panel markers were usable. Treat these percentages as a rough indication, not a stable estimate.`,
+        `Seulement ${used} marqueurs du panneau sur ${panelCount} étaient utilisables. Considère ces pourcentages comme une indication approximative, pas une estimation stable.`
       )}</p>`
       : '';
     return `${header()}
@@ -421,17 +451,17 @@
             <p>${escapeHtml(datasetLabel(report))}</p>
           </div>
           <span class="origins-badge">${reliable
-            ? `${coverage.panel} ${t('MARKERS · 95% CI', 'MARQUEURS · IC 95 %')}`
-            : `${used}/${coverage.panel} ${t('MARKERS · LOW COVERAGE', 'MARQUEURS · COUVERTURE FAIBLE')}`}</span>
+            ? `${panelCount} ${t('MARKERS · 95% CI', 'MARQUEURS · IC 95 %')}`
+            : `${used}/${panelCount} ${t('MARKERS · LOW COVERAGE', 'MARQUEURS · COUVERTURE FAIBLE')}`}</span>
         </div>
         <div class="origins-bar" aria-hidden="true">${segments}</div>
         <div class="origins-hero-stats">
-          <div><strong>${used}<small>/${coverage.panel}</small></strong><span>${t('panel markers used', 'marqueurs du panneau utilisés')}</span></div>
+          <div><strong>${used}<small>/${panelCount}</small></strong><span>${t('panel markers used', 'marqueurs du panneau utilisés')}</span></div>
           <div><strong>${percent(top.probability)}</strong><span>${reliable
             ? `${t('top affinity', 'affinité principale')}${ciLabel(top) ? ` · ${ciLabel(top)}` : ''}`
             : t('rough affinity · low coverage', 'affinité approximative · couverture faible')}</span></div>
-          <div><strong>${origins.components ? origins.components.selected : '—'}<small>/${origins.regions.length}</small></strong><span>${t('components supported', 'composantes soutenues')}</span></div>
-          <div><strong>${coverage.missing}</strong><span>${t('not in this file', 'absents de ce fichier')}</span></div>
+          <div><strong>${origins.components && Number.isFinite(Number(origins.components.selected)) ? Number(origins.components.selected) : '—'}<small>/${origins.regions.length}</small></strong><span>${t('BIC-preferred components', 'Composantes préférées par le BIC')}</span></div>
+          <div><strong>${missingCount}</strong><span>${t('not in this file', 'absents de ce fichier')}</span></div>
           <div><strong>${skipped}</strong><span>${t('skipped or unmapped', 'ignorés ou non mappés')}</span></div>
         </div>
         <p class="origins-hero-note">${t('Calculated locally from your imported file. These are broad research reference groups, not a prediction of family history, nationality or health.', 'Calculé localement à partir de ton fichier importé. Ce sont de vastes groupes de référence de recherche, pas une prédiction de ton histoire familiale, de ta nationalité ou de ta santé.')}</p>
@@ -467,7 +497,9 @@
     if (!view || window.helixActiveView !== 'origins') return;
     const state = window.getHelixProfile?.() || {};
     const report = state.report || null;
+    syncOpenDetails(view);
     view.innerHTML = report ? renderEstimate(report, report.origins) : header() + emptyState();
+    restoreOpenDetails(view);
     view.lang = window.helixLanguage === 'fr' ? 'fr' : 'en';
     for (const element of view.querySelectorAll('.origins-fill, .origins-bar-segment')) {
       element.style.width = `${Number(element.dataset.value) || 0}%`;
@@ -493,7 +525,8 @@
   window.helixOriginsSummary = () => {
     const state = window.getHelixProfile?.() || {};
     const origins = state.report?.origins;
-    if (!origins) return null;
+    if (origins === undefined) return null;
+    if (origins === null) return {available: false, fitFailed: true, coverage: null};
     if (!origins.available || !origins.regions?.length) {
       return {available: false, coverage: origins.coverage || null};
     }

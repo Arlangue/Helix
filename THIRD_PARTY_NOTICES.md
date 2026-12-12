@@ -43,6 +43,18 @@
   provides label data for build-time fact extraction. Helix ships original
   summaries and links to the product labels on DailyMed.
 
+## Food catalog
+
+- `data/food.json` is a curated reference catalog (19 topics, 6 categories) with
+  bilingual topic copy and a `sources` object of 57 HTTPS links. It contains no
+  personal genotype.
+- SNPedia-derived copy and SNPedia links in the food catalog remain subject to the
+  SNPedia terms above (CC BY-NC-SA 3.0).
+- The other linked sources retain their own terms: PubMed, the NIH institutes
+  (NIDDK, NHLBI, NIAID and the Office of Dietary Supplements), WHO, FDA, and the
+  EMBL-EBI GWAS Catalog. Review each source's terms before redistribution; linking
+  to a source does not relicense it.
+
 ## Origins panel and map
 
 - Panel: combined Kidd Lab 55 AISNPs and Seldin 128 AISNPs. Kidd KK, et al., "Progress
@@ -87,12 +99,17 @@
 ## Provider DNA archives
 
 - `23andme.zip`, `AncestryDNA.zip`, `FamilyTreeDNA.zip` and files under `data/profiles/`
-  are sensitive genetic data. Their provenance, consent basis and redistribution license
-  are not documented in this repository.
-- Do not commit, publish or redistribute them without documented consent and a
-  compatible license. Prefer a synthetic fixture for demos and tests.
+  are sensitive genetic data, present locally in the workspace and excluded from
+  version control by `.gitignore`. Their provenance, consent basis and redistribution
+  license are not documented in this repository.
+- Do **not** commit, publish or redistribute them without documented consent and a
+  compatible license. Documenting that consent/license basis is a **user decision
+  still needed**; no such documentation exists here. Prefer a synthetic fixture for
+  demos and tests.
 
 ## Code license
 
-This repository does not currently declare a license for its own source code. Add a
-code license before distributing the application.
+**User decision needed (AUD/R-4):** this repository does not currently declare a
+license for its own source code, and no license is invented or documented here.
+Do not distribute the application until the owner chooses a license and adds its
+text. The third-party terms above apply to their respective data regardless.

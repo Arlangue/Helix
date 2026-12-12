@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 import server
-from scripts.extract_plink_profiles import complete_sets, extract, read_fam
+from scripts.extract_plink_profiles import complete_sets, extract, read_fam, write_bundle
 
 MAGIC = b"\x6c\x1b\x01"
 BIM = (
@@ -141,6 +141,33 @@ class ProfileExtractionTests(unittest.TestCase):
             extract(corrupt, None, ["1"], self.output)
         for suffix in (".bed", ".bim", ".fam"):
             self.assertFalse((self.output / f"23andme-profile-1{suffix}").exists())
+        # AUD-39/L3: partial .part genotype bytes must not survive either.
+        self.assertEqual(list(self.output.rglob("*.part")), [])
+
+    def test_bad_bed_magic_failure_leaves_no_part_files(self) -> None:
+        # AUD-39/L3: declared size is correct, so extraction creates .part
+        # BIM/BED targets before the magic check fails; cleanup must remove
+        # every .part file and promote nothing.
+        broken = self.root / "bad-magic.zip"
+        bed = b"BAD" + bytes(bed_row(row) for row in self.rows)
+        with zipfile.ZipFile(broken, "w") as archive:
+            archive.writestr("23andme.bim", BIM)
+            archive.writestr("23andme.fam", FAM)
+            archive.writestr("23andme.bed", bed)
+        with self.assertRaises(SystemExit):
+            extract(broken, None, ["1"], self.output)
+        self.assertEqual(list(self.output.iterdir()), [])
+
+    def test_failed_bundle_write_leaves_no_part_zip(self) -> None:
+        # AUD-39/L3 (bundle path): a missing source member fails the bundle
+        # write; neither the bundle nor its .part sibling may remain.
+        bundle = self.root / "broken-bundle.zip"
+        missing = {"bed": self.root / "missing.bed", "bim": self.root / "missing.bim",
+                   "fam": self.root / "missing.fam"}
+        with self.assertRaises(Exception):
+            write_bundle(bundle, [missing])
+        self.assertFalse(bundle.exists())
+        self.assertFalse(bundle.with_name(bundle.name + ".part").exists())
 
     def test_dataset_name_must_match_when_requested(self) -> None:
         with self.assertRaises(SystemExit):

@@ -7,6 +7,24 @@
   let onlyMine = false;
   let elements = {};
 
+  // Open <details> state survives innerHTML re-renders, keyed by data-details-key.
+  const openDetailKeys = new Set();
+
+  function syncOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (detail.open) openDetailKeys.add(detail.dataset.detailsKey);
+      else openDetailKeys.delete(detail.dataset.detailsKey);
+    });
+  }
+
+  function restoreOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (openDetailKeys.has(detail.dataset.detailsKey)) detail.open = true;
+    });
+  }
+
   function language() {
     return window.helixLanguage === 'fr' ? 'fr' : 'en';
   }
@@ -140,28 +158,29 @@
     const magnitude = Number(variant.magnitude) || 0;
     const input = variant.inputGenotype || variant.genotype || '';
     const matched = variant.genotype || '';
-    const details = [
-      variant.rsid,
-      `${t('imported', 'importé')} ${input}`,
-      matched && matched !== input ? `${t('matched', 'rapproché')} ${matched}` : '',
-      `${t('SNPedia magnitude', 'magnitude SNPedia')} ${magnitude}`,
+    // Detail not already visible (rsID/genotypes/magnitude are) goes in
+    // sr-only text inside the chip instead of title/aria-label on a span.
+    const hiddenDetails = [
       variant.repute ? `${t('SNPedia repute', 'réputation SNPedia')}: ${variant.repute}` : '',
       variant.ambiguous ? t('orientation ambiguous', 'orientation ambiguë') : '',
-      variant.summary,
       t('Magnitude is community interest, not a risk score.', 'La magnitude mesure l’intérêt communautaire, pas un risque.'),
     ].filter(Boolean).join(' · ');
+    const hidden = (hiddenDetails || variant.summary)
+      ? `<span class="visually-hidden">${hiddenDetails ? `${escapeHtml(hiddenDetails)}${variant.summary ? ' · ' : ''}` : ''}${variant.summary ? `<span lang="en">${escapeHtml(variant.summary)}</span>` : ''}</span>`
+      : '';
     const classes = [
       'food-variant',
       magnitude >= 3 ? 'high' : magnitude >= 2 ? 'notable' : '',
       (variant.repute || '').toLowerCase() === 'bad' ? 'bad' : '',
       variant.ambiguous ? 'ambiguous' : '',
     ].filter(Boolean).join(' ');
-    return `<span class="${classes}" title="${escapeHtml(details)}" aria-label="${escapeHtml(details)}">
+    return `<span class="${classes}">
       <span class="food-variant-rsid">${escapeHtml(variant.rsid)}</span>
       <b class="food-variant-genotype">${escapeHtml(input)}</b>
       ${matched && matched !== input ? `<em class="food-variant-match">→ ${escapeHtml(matched)}</em>` : ''}
       <span class="food-variant-mag">${escapeHtml(magnitude)}</span>
       ${variant.ambiguous ? '<span class="food-variant-warning" aria-hidden="true">⚠</span>' : ''}
+      ${hidden}
     </span>`;
   }
 
@@ -181,7 +200,7 @@
         ${count
           ? `<span class="food-gene-count">${count} ${t(count === 1 ? 'variant' : 'variants', count === 1 ? 'variant' : 'variants')}</span>`
           : report
-            ? `<span class="food-gene-none" title="${escapeHtml(bi(catalog?.notes?.missing))}">${t('No annotated variant', 'Aucun variant annoté')}</span>`
+            ? `<span class="food-gene-none">${t('No annotated variant', 'Aucun variant annoté')}${bi(catalog?.notes?.missing) ? `<span class="visually-hidden"> — ${escapeHtml(bi(catalog?.notes?.missing))}</span>` : ''}</span>`
             : ''}
       </div>
       ${renderVariantList(gene.variants)}
@@ -193,7 +212,7 @@
     const links = (topic.sources || []).map(key => {
       const source = sourceEntry(key);
       if (!source) return '';
-      return `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(bi(source.name))} ↗</a>`;
+      return `<a href="${escapeHtml(helixSafeHref(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(bi(source.name))} ↗</a>`;
     }).filter(Boolean);
     if (!links.length) return '';
     return `<footer class="food-sources"><span class="food-sources-label">${t('Sources', 'Sources')}</span><div>${links.join('')}</div></footer>`;
@@ -211,18 +230,18 @@
 
   function renderTopic(topic, state, report) {
     const evidence = evidenceEntry(topic.evidence);
-    const chips = state.genes.map(gene => `<span class="food-gene-chip${gene.variants.length ? ' has-data' : ''}" title="${escapeHtml(bi(gene.role))}">${escapeHtml(gene.symbol)}${gene.variants.length ? `<b>${gene.variants.length}</b>` : ''}</span>`).join('');
+    const chips = state.genes.map(gene => `<span class="food-gene-chip${gene.variants.length ? ' has-data' : ''}">${escapeHtml(gene.symbol)}${gene.variants.length ? `<b>${gene.variants.length}</b>` : ''}${bi(gene.role) ? `<span class="visually-hidden"> — ${escapeHtml(bi(gene.role))}</span>` : ''}</span>`).join('');
     const missingNote = report && !state.variantCount
       ? `<p class="food-missing">${escapeHtml(bi(catalog?.notes?.missing))}</p>`
       : '';
     const related = topic.related
-      ? `<a class="food-related" href="${escapeHtml(topic.related.href)}">${escapeHtml(bi(topic.related.label))} →</a>`
+      ? `<a class="food-related" href="${escapeHtml(helixSafeHref(topic.related.href))}">${escapeHtml(bi(topic.related.label))} →</a>`
       : '';
     const leadVariant = topicNote(topic, state);
     const noteGene = leadVariant && !leadVariant.gene
       ? state.genes.find(gene => gene.variants.some(variant => variant.rsid === leadVariant.rsid))?.symbol
       : '';
-    const note = leadVariant ? {...leadVariant, gene: leadVariant.gene || noteGene || ''} : null;
+    const note = leadVariant ? {...leadVariant, gene: leadVariant.gene || noteGene || '', ambiguous: leadVariant.ambiguous} : null;
     const noteScope = t(
       'SNPedia genotype annotation for this variant. It describes the variant, not a diet plan, a nutrient target or an allergy test.',
       'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas un régime, un objectif nutritionnel ni un test d’allergie.'
@@ -245,7 +264,7 @@
         : ''}
       ${helixSnpediaNote(note, 'food-snpedia', noteScope)}
       <div class="food-gene-line">${chips}</div>
-      <details class="food-details">
+      <details class="food-details" data-details-key="${escapeHtml(topic.key)}">
         <summary>${t('What the research says, your genes & sources', 'Ce que dit la recherche, tes gènes et les sources')}</summary>
         <div class="food-details-body">
           <p class="food-detail">${escapeHtml(bi(topic.detail))}</p>
@@ -276,16 +295,21 @@
     const withVariants = states.filter(item => item.state.variantCount > 0).length;
     const genes = new Set();
     const genesWith = new Set();
-    let variantCount = 0;
+    // Cross-topic total counts unique rsIDs, so a variant shared by two
+    // topics is never double-counted (topics are disjoint today only).
+    const variantIds = new Set();
     let maxMagnitude = 0;
     for (const {topic, state} of states) {
-      variantCount += state.variantCount;
       maxMagnitude = Math.max(maxMagnitude, state.maxMagnitude);
+      for (const variant of state.variants) {
+        variantIds.add(variant.rsid ? String(variant.rsid).toLowerCase() : variant);
+      }
       for (const gene of state.genes) {
         genes.add(gene.symbol);
         if (gene.variants.length) genesWith.add(gene.symbol);
       }
     }
+    const variantCount = variantIds.size;
     return `<section class="food-hero">
       <div class="food-hero-top">
         <div>
@@ -333,7 +357,7 @@
       if (!entry) return '';
       return `<li><span class="food-evidence evidence-${escapeHtml(key)}">${escapeHtml(bi(entry.label))}</span><p>${escapeHtml(bi(entry.description))}</p></li>`;
     }).join('');
-    return `<details class="food-legend">
+    return `<details class="food-legend" data-details-key="legend">
       <summary>${t('How to read the evidence labels', 'Comment lire les niveaux de données')}</summary>
       <div class="food-legend-body">
         <ul>${levels}</ul>
@@ -377,9 +401,11 @@
       || (b.state.variantCount > 0) - (a.state.variantCount > 0)
       || bi(a.topic.title).localeCompare(bi(b.topic.title), language(), {sensitivity: 'base'}));
 
+    syncOpenDetails(elements.results);
     elements.results.innerHTML = filtered.length
       ? filtered.map(({topic, state}) => renderTopic(topic, state, userData.report)).join('')
       : renderEmptyResults(userData);
+    restoreOpenDetails(elements.results);
 
     elements.status.textContent = filtered.length
       ? t(`${filtered.length} of ${states.length} topics`,
@@ -446,11 +472,13 @@
       : loading
         ? loadingState()
         : errorState();
+    syncOpenDetails(view);
     view.innerHTML = `<header class="food-header">
       <div class="eyebrow">${t('YOUR FOOD', 'TON ALIMENTATION')}</div>
       <h1 id="foodTitle" tabindex="-1">${t('Food & nutrition', 'Alimentation et nutrition')}</h1>
       <p>${escapeHtml(intro)}</p>
     </header>${body}`;
+    restoreOpenDetails(view);
     view.lang = language();
 
     elements = {
@@ -510,16 +538,19 @@
         || bi(a.topic.title).localeCompare(bi(b.topic.title), language(), {sensitivity: 'base'}));
     const genes = new Set();
     const genesWith = new Set();
-    let variantCount = 0;
+    const variantIds = new Set();
     let maxMagnitude = 0;
     for (const {state} of states) {
-      variantCount += state.variantCount;
       maxMagnitude = Math.max(maxMagnitude, state.maxMagnitude);
+      for (const variant of state.variants) {
+        variantIds.add(variant.rsid ? String(variant.rsid).toLowerCase() : variant);
+      }
       for (const gene of state.genes) {
         genes.add(gene.symbol);
         if (gene.variants.length) genesWith.add(gene.symbol);
       }
     }
+    const variantCount = variantIds.size;
     let note = null;
     for (const item of withVariants.slice(0, 12)) {
       const variant = topicNote(item.topic, item.state);
@@ -532,6 +563,7 @@
         gene: variant.gene || noteGene,
         summary: variant.summary,
         magnitude: variant.magnitude,
+        ambiguous: variant.ambiguous,
       };
       break;
     }
