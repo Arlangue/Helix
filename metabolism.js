@@ -47,6 +47,9 @@
   const claimOrder = ['metabolism', 'transport', 'guideline', 'regulator', 'research'];
   // Display ranking only: how strongly this entry's catalog genes are hit by the
   // imported variants. It is not an enzyme-activity or risk prediction.
+  // The frozen snapshot currently carries only A/B/C guideline levels, so the
+  // D weight is unused today; validate() also permits combo levels (A/B, B/C,
+  // C/D), which claimSignificance() averages (see below).
   const levelWeight = {A: 3, B: 2, C: 1.4, D: 1};
   const claimWeight = {guideline: 1.6, regulator: 1.3, metabolism: 1, transport: 0.9, research: 0.6};
   const pathwayWeight = 0.6;
@@ -62,9 +65,39 @@
   let attachedLegacy = new Set();
   const substanceIndex = new Map();
   let substancePurposes = new Map();
+  // Open <details> state survives innerHTML re-renders, keyed by data-details-key.
+  const openDetailKeys = new Set();
+  let geneSymbolIndex = new Map();
+  let geneRsidIndex = new Map();
+
+  function syncOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (detail.open) openDetailKeys.add(detail.dataset.detailsKey);
+      else openDetailKeys.delete(detail.dataset.detailsKey);
+    });
+  }
+
+  function restoreOpenDetails(root) {
+    if (!root) return;
+    root.querySelectorAll('details[data-details-key]').forEach(detail => {
+      if (openDetailKeys.has(detail.dataset.detailsKey)) detail.open = true;
+    });
+  }
 
   function normalize(value) {
     return String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  }
+
+  // Display-layer name-length cap: an entry is removed entirely when its
+  // displayed label exceeds 40 characters in either language (strict >).
+  // Language-invariant, so EN and FR visits (tabs, search, Summary) share
+  // one catalog. Snapshot data is untouched; filtering happens only in
+  // buildIndex / buildMedicationIndex below.
+  const MAX_DISPLAY_NAME_LENGTH = 40;
+  function exceedsDisplayNameLimit(enName, frName) {
+    return Math.max(String(enName || '').length, String(frName || '').length)
+      > MAX_DISPLAY_NAME_LENGTH;
   }
 
   function substancePurpose(value) {
@@ -123,11 +156,49 @@
     };
   }
 
+  // Gene matching mirrors food.js: symbols are compared upper-cased, and a
+  // catalog gene may declare match aliases and/or rsIDs. The shipped
+  // metabolism catalog currently declares only canonical symbols, so the
+  // alias/rsID paths stay dormant until the catalog data gains those fields;
+  // the upper-casing parity with food.js applies immediately.
+  function geneSymbolList(value) {
+    const values = Array.isArray(value) ? value : (value ? [value] : []);
+    return values.flatMap(item => String(item || '').split(/[,/]/).map(part => part.trim()).filter(Boolean));
+  }
+
+  function registerCatalogGene(canonical, aliases = []) {
+    const symbol = String(canonical || '').trim();
+    if (!symbol) return;
+    for (const alias of [symbol, ...geneSymbolList(aliases), ...geneSymbolList(symbol)]) {
+      const key = alias.toUpperCase();
+      if (key && !geneSymbolIndex.has(key)) geneSymbolIndex.set(key, symbol);
+    }
+  }
+
+  function rebuildGeneMatchingIndex() {
+    geneSymbolIndex = new Map();
+    geneRsidIndex = new Map();
+    for (const [symbol, gene] of Object.entries(catalog?.genes || {})) {
+      registerCatalogGene(symbol, [...geneSymbolList(gene.match), ...geneSymbolList(gene.aliases), ...geneSymbolList(gene.alias)]);
+      for (const rsid of [...geneSymbolList(gene.rsids), ...geneSymbolList(gene.rsid)]) {
+        const key = rsid.toLowerCase();
+        if (!geneRsidIndex.has(key)) geneRsidIndex.set(key, new Set());
+        geneRsidIndex.get(key).add(symbol);
+      }
+    }
+    for (const symbol of relatedGenes) registerCatalogGene(symbol);
+  }
+
   function buildIndex() {
     substanceIndex.clear();
     for (const [symbol, gene] of Object.entries(catalog.genes)) {
       for (const association of gene.associations) {
         const [type, substance, evidence, sourceKey, aliases = ''] = association;
+        // Skip substances whose displayed label exceeds the limit in
+        // either language. catalog.genes itself is not filtered, so gene
+        // matching (rebuildGeneMatchingIndex) is unchanged.
+        const substanceEnLabel = catalog.en?.substances?.[normalize(substance)] || substance;
+        if (exceedsDisplayNameLimit(substanceEnLabel, substance)) continue;
         let entry = substanceIndex.get(substance);
         if (!entry) {
           entry = {key: substance, types: new Set(), genes: new Map(), evidence: new Set(), sources: new Set(), aliases: new Set()};
@@ -148,6 +219,7 @@
         geneEntry.evidence.add(evidence);
       }
     }
+    rebuildGeneMatchingIndex();
   }
 
   function buildMedicationIndex() {
@@ -166,7 +238,11 @@
       .filter(entry => entry.types.size === 1 && entry.types.has('medicament'))
       .flatMap(entry => [normalize(entry.key), normalize(catalog.en?.substances?.[normalize(entry.key)])]
         .filter(Boolean).map(name => [name, entry])));
-    medicationIndex = medications.medications.map(entry => {
+    medicationIndex = medications.medications
+      .filter(entry => !exceedsDisplayNameLimit(
+        entry.ingredients.map(key => medications.ingredients[key].en).join(' + '),
+        entry.ingredients.map(key => medications.ingredients[key].fr).join(' + ')))
+      .map(entry => {
       const ingredients = entry.ingredients.map(key => medications.ingredients[key]);
       const claims = ingredients.flatMap(item => item.claims);
       const legacy = ingredients.length === 1
@@ -182,6 +258,7 @@
       return {...entry, ingredients, claims, genes, legacy, searchText};
     }).sort((a, b) => bestRank(a) - bestRank(b)
       || a.ingredients[0].en.localeCompare(b.ingredients[0].en, 'en'));
+    rebuildGeneMatchingIndex();
   }
 
   function bestRank(entry) {
@@ -189,28 +266,49 @@
     return Math.min(entry.markets.FR?.rank ?? 301, entry.markets.US?.rank ?? 301);
   }
 
-  function claimSignificance(claim) {
-    const base = claimWeight[claim.type] || 0.5;
-    return claim.level ? Math.max(base, levelWeight[claim.level] || base) : base;
+  function levelSignificance(level) {
+    // Combo levels (A/B, B/C, C/D) average their component weights so a
+    // combined CPIC level neither drops to the claim-type base nor gets
+    // rounded up to the strongest component.
+    const weights = String(level || '').split('/')
+      .map(part => levelWeight[part.trim().toUpperCase()])
+      .filter(weight => weight !== undefined);
+    if (!weights.length) return null;
+    return weights.reduce((total, weight) => total + weight, 0) / weights.length;
   }
 
-  // SNPedia pages annotate a genotype as "normal" / "reference allele" / "common
-  // in clinvar" when it is the typical one. Anything else with a reported effect
-  // (different metabolism, changed response or resistance) counts as altered.
-  const normalVariantText = /\b(normal|reference allele|wild[- ]?type|common in clinvar|typical|no known (?:effect|risk|association)|no risk)\b/i;
-  const alteredVariantText = /\b(poor|poorer|rapid|ultrarapid|reduced|increased|decreased|altered|impaired|diminished|deficient|non[- ]?expressor|non[- ]?functional|carrier|resistan|non[- ]?responder|less benefit|higher risk|lower|affect|metaboli[sz]er|detoxif)/i;
+  function claimSignificance(claim) {
+    const base = claimWeight[claim.type] || 0.5;
+    if (!claim.level) return base;
+    const level = levelSignificance(claim.level);
+    return level === null ? base : Math.max(base, level);
+  }
 
-  function variantAltersResponse(variant) {
+  // Gene-level annotation flag only: it says the SNPedia annotation mentions
+  // an effect. SNPedia magnitude is community interest, never an effect on
+  // its own, so it is deliberately not used here. Negated normality ("not a
+  // normal metabolizer", "non-normal") is checked before the "normal" /
+  // "typical" summaries, which otherwise suppress the flag; explicit effect
+  // language in the remaining summaries sets it.
+  const normalVariantText = /\b(normal|reference allele|wild[- ]?type|common in clinvar|typical|no known (?:effect|risk|association)|no risk)\b/i;
+  const effectVariantText = /\b(abnormal|poor|poorer|rapid|ultrarapid|reduced|increased|decreased|altered|impaired|diminished|deficient|non[- ]?expressor|non[- ]?functional|carrier|resistan|non[- ]?responder|less benefit|higher risk|lower|affect|metaboli[sz]er|detoxif)/i;
+  const negatedNormalText = /\bnon[- ]normal\b|\b(?:not|never|no longer|no|isn['’]?t|is not)\s+(?:a\s+|an\s+|the\s+)?(?:normal|typical|reference(?: allele)?|wild[- ]?type)\b/i;
+
+  function variantAnnotationMentionsEffect(variant) {
     const summary = variant.summary || '';
     if ((variant.repute || '').toLowerCase() === 'bad') return true;
+    if (negatedNormalText.test(summary)) return true;
     if (normalVariantText.test(summary)) return false;
-    if ((Number(variant.magnitude) || 0) >= 2) return true;
-    return alteredVariantText.test(summary);
+    return effectVariantText.test(summary);
   }
 
   // One gene contributes more when the user's variants there have a higher
   // SNPedia magnitude and when the catalog ties the gene to a stronger
   // evidence type (CPIC guideline > regulator > metabolism/transport > research).
+  // Magnitude is a display-ordering input here only; it is NOT used by
+  // variantAnnotationMentionsEffect above, which reads summary/repute
+  // language. Do not conflate the ranking score with the "mentions an
+  // effect" flag.
   function geneImpact(variants, weight) {
     if (!variants.length) return 0;
     const magnitudes = variants.map(variant => Number(variant.magnitude) || 0);
@@ -228,7 +326,7 @@
       const weights = entry.claims.filter(claim => claim.gene === symbol).map(claimSignificance);
       score += geneImpact(variants, weights.length ? Math.max(...weights) : pathwayWeight);
       genes += 1;
-      if (variants.some(variantAltersResponse)) altered += 1;
+      if (variants.some(variantAnnotationMentionsEffect)) altered += 1;
     }
     return {score, genes, altered};
   }
@@ -245,7 +343,7 @@
         .sort((a, b) => claimTextOrder.indexOf(a.type) - claimTextOrder.indexOf(b.type))[0];
       const level = claims.map(claim => claim.level).filter(Boolean).sort()[0];
       const significance = claims.length ? Math.max(...claims.map(claimSignificance)) : pathwayWeight;
-      return {symbol, variants, claims, textClaim, level, altered: variants.some(variantAltersResponse), score: geneImpact(variants, significance)};
+      return {symbol, variants, claims, textClaim, level, altered: variants.some(variantAnnotationMentionsEffect), score: geneImpact(variants, significance)};
     }).filter(Boolean).sort((a, b) => (b.altered - a.altered) || (b.score - a.score) || a.symbol.localeCompare(b.symbol));
   }
 
@@ -279,7 +377,7 @@
       const langAttr = gene.textClaim && !gene.textClaim[language] ? ' lang="en"' : '';
       const summary = gene.variants.find(variant => variant.summary)?.summary || '';
       const badges = [
-        gene.altered ? `<span class="metabolism-impact-flag">${t('Altered response', 'Réponse modifiée')}</span>` : '',
+        gene.altered ? `<span class="metabolism-impact-flag">${t('SNPedia annotation mentions an effect', 'Annotation SNPedia mentionnant un effet')}</span>` : '',
         gene.level ? `<span class="evidence-badge claim-guideline" title="${escapeHtml(t('CPIC guideline level', 'Niveau de recommandation CPIC'))}">CPIC ${escapeHtml(gene.level)}</span>` : '',
         gene.textClaim ? `<span class="evidence-badge claim-${escapeHtml(gene.textClaim.type)}">${escapeHtml(medicationEvidenceLabel(gene.textClaim.type))}</span>` : '',
       ].filter(Boolean).join('');
@@ -299,7 +397,7 @@
         <span>${genes.length} ${t(genes.length === 1 ? 'gene' : 'genes', genes.length === 1 ? 'gène' : 'gènes')}</span>
       </div>
       <ul class="metabolism-impact-list">${rows}</ul>
-      <p class="metabolism-impact-note">${altered ? `${t('Genes with an altered-response annotation are listed first.', 'Les gènes associés à une réponse modifiée sont listés en premier.')} ` : ''}${t('SNPedia research annotations for variants in your file. Not a prediction of how this medicine will work for you, nor a dosing recommendation.', 'Annotations de recherche SNPedia pour les variants présents dans ton fichier. Ni une prédiction de l’effet de ce médicament, ni une recommandation de dose.')}</p>
+      <p class="metabolism-impact-note">${altered ? `${t('Genes whose SNPedia annotation mentions an effect are listed first.', 'Les gènes dont l’annotation SNPedia mentionne un effet sont listés en premier.')} ` : ''}${t('SNPedia research annotations for variants in your file. Not a prediction of how this medicine will work for you, nor a dosing recommendation.', 'Annotations de recherche SNPedia pour les variants présents dans ton fichier. Ni une prédiction de l’effet de ce médicament, ni une recommandation de dose.')}</p>
     </section>`;
   }
 
@@ -321,11 +419,20 @@
     const byGene = new Map();
     const relevant = new Map();
     for (const finding of findings) {
-      const symbols = finding.genes?.map(gene => gene.symbol)
-        || (finding.gene || '').split(/[,/]/).map(symbol => symbol.trim()).filter(Boolean);
-      const uniqueSymbols = [...new Set(symbols)];
-      const catalogSymbols = uniqueSymbols.filter(symbol => relatedGenes.has(symbol));
-      if (!catalogSymbols.length) continue;
+      const rawSymbols = [
+        ...(finding.genes?.map(gene => gene.symbol) || []),
+        ...String(finding.gene || '').split(/[,/]/),
+      ];
+      const catalogSymbols = new Set();
+      for (const raw of rawSymbols) {
+        for (const part of geneSymbolList(raw)) {
+          const canonical = geneSymbolIndex.get(part.toUpperCase());
+          if (canonical) catalogSymbols.add(canonical);
+        }
+      }
+      const rsidKey = String(finding.rsid || '').trim().toLowerCase();
+      for (const symbol of geneRsidIndex.get(rsidKey) || []) catalogSymbols.add(symbol);
+      if (!catalogSymbols.size) continue;
       relevant.set(finding.rsid, finding);
       for (const symbol of catalogSymbols) {
         if (!byGene.has(symbol)) byGene.set(symbol, []);
@@ -361,7 +468,7 @@
       const variants = [...variantMap.values()];
       const maxMagnitude = variants.reduce((maximum, variant) => Math.max(maximum, Number(variant.magnitude) || 0), 0);
       const impactScore = genes.reduce((total, gene) => total + geneImpact(gene.variants, 1), 0);
-      const alteredGenes = genes.filter(gene => gene.variants.some(variantAltersResponse)).length;
+      const alteredGenes = genes.filter(gene => gene.variants.some(variantAnnotationMentionsEffect)).length;
       const purpose = entry.types.has('medicament') ? substancePurpose(entry.key) : null;
       const text = [
         entry.key,
@@ -370,7 +477,11 @@
         ...entry.aliases,
         ...(purpose ? [purpose.en, purpose.fr] : []),
         ...genes.flatMap(gene => [gene.symbol, gene.role, roleLabel(gene.role)]),
-        ...variants.flatMap(variant => [variant.rsid, variant.inputGenotype, variant.genotype, variant.summary, variant.repute]),
+        // Matched variants contribute their rsID only (keeps rsID search,
+        // including catalog-declared rsIDs from D1). Genotype, repute and
+        // summary text stay displayed on the cards but are not searchable,
+        // matching what the search placeholder promises.
+        ...variants.map(variant => variant.rsid),
       ].join(' ');
       cards.push({...entry, genes, variants, maxMagnitude, impactScore, alteredGenes, searchText: normalize(text)});
     }
@@ -437,27 +548,27 @@
     const input = variant.inputGenotype || variant.genotype;
     const matched = variant.genotype;
     const repute = (variant.repute || '').toLowerCase();
-    const details = [
-      variant.rsid,
-      `${t('imported', 'importé')} ${input}`,
-      matched !== input ? `${t('matched', 'rapproché')} ${matched}` : '',
-      `${t('magnitude', 'magnitude')} ${magnitude}`,
-      variant.repute,
+    // Detail that is not already visible (rsID/genotypes/magnitude are) goes
+    // in sr-only text inside the chip instead of title/aria-label on a span.
+    const hiddenDetails = [
+      variant.repute ? `${t('SNPedia repute', 'réputation SNPedia')}: ${variant.repute}` : '',
       variant.ambiguous ? t('orientation ambiguous', 'orientation ambiguë') : '',
-      variant.summary,
     ].filter(Boolean).join(' · ');
-    return `<span class="variant-chip ${magnitude >= 3 ? 'high' : magnitude >= 2 ? 'notable' : ''} ${repute === 'bad' ? 'bad' : ''} ${variant.ambiguous ? 'ambiguous' : ''}" title="${escapeHtml(details)}" aria-label="${escapeHtml(details)}">
+    const hidden = (hiddenDetails || variant.summary)
+      ? `<span class="visually-hidden">${hiddenDetails ? `${escapeHtml(hiddenDetails)}${variant.summary ? ' · ' : ''}` : ''}${variant.summary ? `<span lang="en">${escapeHtml(variant.summary)}</span>` : ''}</span>`
+      : '';
+    return `<span class="variant-chip ${magnitude >= 3 ? 'high' : magnitude >= 2 ? 'notable' : ''} ${repute === 'bad' ? 'bad' : ''} ${variant.ambiguous ? 'ambiguous' : ''}">
       <span class="variant-rsid">${escapeHtml(variant.rsid)}</span>
       <span class="variant-genotype">${escapeHtml(input)}</span>
       ${matched !== input ? `<span class="variant-match">→ ${escapeHtml(matched)}</span>` : ''}
       <span class="variant-mag">${escapeHtml(magnitude)}</span>
       ${variant.ambiguous ? `<span class="variant-warning" aria-hidden="true">⚠</span>` : ''}
+      ${hidden}
     </span>`;
   }
 
-  function geneTitle(symbol) {
-    const name = reference?.[symbol]?.name;
-    return name ? `${symbol} — ${name}` : symbol;
+  function geneName(symbol) {
+    return reference?.[symbol]?.name || '';
   }
 
   function renderVariantGroups(genes) {
@@ -474,15 +585,15 @@
     }).join('')}</div>`;
   }
 
-  function renderGeneGroup(role, genes) {
+  function renderGeneGroup(role, genes, includeVariantGroups = true) {
     const hasVariants = genes.some(gene => gene.variants.length);
     return `<div class="metabolism-gene-group ${hasVariants ? 'has-data' : ''}">
       ${role ? `<div class="metabolism-gene-group-head">
         <span class="gene-role">${escapeHtml(role)}</span>
         <span class="gene-count">${genes.length}</span>
       </div>` : ''}
-      <div class="gene-symbols">${genes.map(gene => `<span class="gene-symbol ${gene.variants.length ? 'has-data' : ''}" title="${escapeHtml(geneTitle(gene.symbol))}">${escapeHtml(gene.symbol)}${gene.variants.length ? `<b>${gene.variants.length}</b>` : ''}</span>`).join('')}</div>
-      ${renderVariantGroups(genes)}
+      <div class="gene-symbols">${genes.map(gene => { const name = geneName(gene.symbol); return `<span class="gene-symbol ${gene.variants.length ? 'has-data' : ''}">${escapeHtml(gene.symbol)}${name ? `<span class="visually-hidden" lang="en"> — ${escapeHtml(name)}</span>` : ''}${gene.variants.length ? `<b>${gene.variants.length}</b>` : ''}</span>`; }).join('')}</div>
+      ${includeVariantGroups ? renderVariantGroups(genes) : ''}
     </div>`;
   }
 
@@ -503,7 +614,10 @@
       const scope = entry.kind === 'medication' && entry.impactGenes > 1
         ? ` · ${entry.impactGenes} ${t('genes', 'gènes')}`
         : '';
-      return `<div class="metabolism-signal has-data" title="${escapeHtml(t('Ranked by gene impact: SNPedia magnitude, affected genes and evidence strength.', 'Classé par impact génétique : magnitude SNPedia, gènes touchés et force des données.'))}"><strong>${entry.variantCount}</strong><span>${t(entry.variantCount === 1 ? 'variant' : 'variants', entry.variantCount === 1 ? 'variant' : 'variants')}${scope}</span></div>`;
+      // Ranking explanation as real text (visually hidden), not a title-only
+      // tooltip that keyboard and screen-reader users may never reach.
+      const rankingNote = t('Ranked by gene impact: SNPedia magnitude, affected genes and evidence strength.', 'Classé par impact génétique : magnitude SNPedia, gènes touchés et force des données.');
+      return `<div class="metabolism-signal has-data"><strong>${entry.variantCount}</strong><span>${t(entry.variantCount === 1 ? 'variant' : 'variants', entry.variantCount === 1 ? 'variant' : 'variants')}${scope}</span><span class="visually-hidden">${escapeHtml(rankingNote)}</span></div>`;
     }
     return `<div class="metabolism-signal"><span>${report ? t('No matching variant', 'Aucun variant correspondant') : t('Reference only', 'Données de référence')}</span></div>`;
   }
@@ -512,7 +626,7 @@
     const links = [...keys].map(key => {
       const source = catalog.sources[key];
       if (!source) return '';
-      return `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel(key))} ↗</a>`;
+      return `<a href="${escapeHtml(helixSafeHref(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel(key))} ↗</a>`;
     }).filter(Boolean);
     if (!links.length) return '';
     return `<footer class="metabolism-card-foot"><span class="metabolism-foot-label">${t('Sources', 'Sources')}</span><div>${links.join('')}</div></footer>`;
@@ -577,19 +691,37 @@
       const match = [...genes].find(candidate => (candidate.variants || []).some(item => item.rsid === variant.rsid));
       gene = match?.symbol || '';
     }
-    return {rsid: variant.rsid, gene, summary: variant.summary, magnitude: variant.magnitude, repute: variant.repute};
+    return {rsid: variant.rsid, gene, summary: variant.summary, magnitude: variant.magnitude, repute: variant.repute, ambiguous: variant.ambiguous};
   }
 
-  function medicationPlain(entry) {
+  function medicationPlain(entry, userData) {
     const language = english() ? 'en' : 'fr';
-    const claim = claimOrder
-      .flatMap(type => entry.claims.filter(item => item.type === type && item[language]))
-      .sort((a, b) => claimOrder.indexOf(a.type) - claimOrder.indexOf(b.type))[0];
+    let claim = null;
+    let claimGene = '';
+    // Prefer the top gene the user actually matched (same ordering as the
+    // per-gene impact section below) over a generic type-priority claim.
+    // Card rendering always passes its already-collected userData, so this
+    // is a single matching pass with no silent re-derivation from the profile.
+    const matchedData = userData || null;
+    if (matchedData) {
+      const matched = explainedGenes(entry, matchedData);
+      const top = matched.find(gene => gene.textClaim?.[language]) || matched[0];
+      if (top?.textClaim?.[language]) {
+        claim = top.textClaim;
+        claimGene = top.symbol;
+      }
+    }
+    if (!claim) {
+      claim = claimOrder
+        .flatMap(type => entry.claims.filter(item => item.type === type && item[language]))
+        .sort((a, b) => claimOrder.indexOf(a.type) - claimOrder.indexOf(b.type))[0] || null;
+    }
     if (claim) {
-      const owner = entry.ingredients.length > 1
+      const owner = !claimGene && entry.ingredients.length > 1
         ? entry.ingredients.find(ingredient => ingredient.claims.includes(claim))
         : null;
-      return owner ? `${owner[language]}: ${claim[language]}` : claim[language];
+      const prefix = claimGene || (owner ? owner[language] : '');
+      return prefix ? `${prefix}: ${claim[language]}` : claim[language];
     }
     return t(
       'The local catalog links this medicine to the genes below. Those are catalog associations, not a prediction of how the medicine will work for you.',
@@ -619,7 +751,8 @@
       'SNPedia genotype annotation for this variant. It describes the variant, not this substance or a dose.',
       'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas cette substance ni une dose.'
     );
-    const note = topVariant ? {...topVariant, gene: topGeneSymbol || topVariant.gene} : null;
+    const note = topVariant ? {...topVariant, gene: topGeneSymbol || topVariant.gene, ambiguous: topVariant.ambiguous} : null;
+    const matchedVariantGroups = renderVariantGroups(genes);
     return `<article class="metabolism-card ${entry.hasVariants ? 'has-personal-data' : ''}">
       <header class="metabolism-card-head">
         <span class="metabolism-mark ${escapeHtml(types[0] || '')}" aria-hidden="true">${escapeHtml(entry.name.slice(0, 1).toUpperCase())}</span>
@@ -627,14 +760,21 @@
           <h3>${escapeHtml(entry.name)}</h3>
           ${purposeText ? `<p class="metabolism-purpose">${escapeHtml(purposeText)}</p>` : ''}
           <div class="metabolism-tags">${typeMarkup}</div>
-          ${evidenceMarkup ? `<div class="metabolism-evidence">${evidenceMarkup}</div>` : ''}
         </div>
         ${renderSignal(entry, userData.report)}
       </header>
       ${helixSnpediaNote(note, 'metabolism-snpedia', summaryScope)}
+      ${matchedVariantGroups ? `<div class="metabolism-genes metabolism-snpedia-variants">${matchedVariantGroups}</div>` : ''}
       ${helixPlainWords(substancePlain(card.key), 'metabolism-plain')}
-      <div class="metabolism-genes">${groups.map(group => renderGeneGroup(roleLabel(group.role), group.genes)).join('')}</div>
-      ${renderSources(card.sources)}
+      <details class="metabolism-details" data-details-key="substance:${escapeHtml(card.key)}">
+        <summary class="metabolism-substance-summary">${t('Catalog genes, evidence & sources', 'Gènes du catalogue, données et sources')}</summary>
+        <div class="metabolism-details-body">
+          ${card.aliases?.size ? `<p class="metabolism-aliases"><b>${t('Also listed as', 'Également référencé sous')}</b> ${escapeHtml([...card.aliases].join(', '))}</p>` : ''}
+          ${evidenceMarkup ? `<div class="metabolism-evidence">${evidenceMarkup}</div>` : ''}
+          <div class="metabolism-genes">${groups.map(group => renderGeneGroup(roleLabel(group.role), group.genes, false)).join('')}</div>
+          ${renderSources(card.sources)}
+        </div>
+      </details>
     </article>`;
   }
 
@@ -645,7 +785,14 @@
       const source = medications.markets[code];
       const units = source.unit === 'boxes' ? t('boxes', 'boîtes') : t('fills', 'délivrances');
       const country = code === 'FR' ? t('France', 'France') : t('United States', 'États-Unis');
-      return `<a href="${escapeHtml(source.source)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(country)} <b>#${escapeHtml(rank.rank)}</b></span><span>${escapeHtml(compactCount(rank.count))} ${escapeHtml(units)}</span></a>`;
+      // Flag assets exist only for FR/US (assets/flags/fr.svg, us.svg, served
+      // via COUNTRY_FLAG_PATTERN); guard so an unknown market code can never
+      // produce a broken image. Decorative: the country name is the text.
+      const flag = (code === 'FR' || code === 'US')
+        ? `<img class="metabolism-rank-flag" src="assets/flags/${escapeHtml(code.toLowerCase())}.svg" alt="" aria-hidden="true" focusable="false"> `
+        : '';
+      const year = source.year ? ` · ${escapeHtml(source.year)}` : '';
+      return `<a href="${escapeHtml(helixSafeHref(source.source))}" target="_blank" rel="noopener noreferrer"><span>${flag}${escapeHtml(country)} <b>#${escapeHtml(rank.rank)}</b></span><span>${escapeHtml(compactCount(rank.count))} ${escapeHtml(units)}${year}</span></a>`;
     });
     const evidence = claimOrder.filter(type => entry.claims.some(claim => claim.type === type))
       .map(type => `<span class="evidence-badge claim-${escapeHtml(type)}">${escapeHtml(medicationEvidenceLabel(type))}</span>`).join('');
@@ -653,14 +800,25 @@
       .map(ingredient => ingredient.purpose?.[language])
       .filter(Boolean))].join(' · ');
     const ingredientDetails = entry.ingredients.map(ingredient => {
-      const claims = ingredient.claims.map(claim => {
+      // Order claims by type (metabolism, transport, guideline, regulator,
+      // research); unknown types sort last. Text itself is never altered.
+      const claimOrderOf = type => {
+        const order = claimOrder.indexOf(type);
+        return order === -1 ? claimOrder.length : order;
+      };
+      const sortedClaims = [...ingredient.claims].sort((a, b) => claimOrderOf(a.type) - claimOrderOf(b.type));
+      const claims = sortedClaims.map(claim => {
         const text = claim[language] || t('See the linked source for the association and its scope.', 'La source précise l’association et sa portée.');
         const route = medicationRoute(claim.route);
         const meta = [
           claim.gene ? `<b>${escapeHtml(claim.gene)}</b>` : '',
           claim.level ? `<span class="claim-level">CPIC ${escapeHtml(claim.level)}</span>` : '',
+          // pathway is a single non-bilingual snapshot string; show it as-is
+          // (lang="en", escaped) rather than inventing a translation.
+          claim.pathway ? `<span lang="en">${escapeHtml(claim.pathway)}</span>` : '',
+          claim.fromLabel ? `<span class="evidence-badge claim-metabolism">${escapeHtml(t('From product label', 'Issu de la notice'))}</span>` : '',
           route ? `<span>${t('Label route', 'Voie indiquée sur la notice')} · ${escapeHtml(route)}</span>` : '',
-          `<a href="${escapeHtml(claim.source)}" target="_blank" rel="noopener noreferrer">${t('Source', 'Source')} ↗</a>`,
+          `<a href="${escapeHtml(helixSafeHref(claim.source))}" target="_blank" rel="noopener noreferrer">${t('Source', 'Source')} ↗</a>`,
         ].filter(Boolean).join('');
         return `<li>
           <span class="evidence-badge claim-${escapeHtml(claim.type)}">${escapeHtml(medicationEvidenceLabel(claim.type))}</span>
@@ -675,10 +833,11 @@
         claims.push(`<li class="claim-missing">${t('Gene associations are missing from this catalog.', 'Ce catalogue ne renseigne pas encore les associations génétiques.')}</li>`);
       }
       if (ingredient.label) {
-        claims.push(`<li class="claim-source"><a href="${escapeHtml(ingredient.label.source)}" target="_blank" rel="noopener noreferrer">${t('Product label (DailyMed)', 'Notice du produit (DailyMed)')} ↗</a></li>`);
+        const labelDate = ingredient.label.date ? ` – ${escapeHtml(ingredient.label.date)}` : '';
+        claims.push(`<li class="claim-source"><a href="${escapeHtml(helixSafeHref(ingredient.label.source))}" target="_blank" rel="noopener noreferrer">${t('Product label (DailyMed)', 'Notice du produit (DailyMed)')} ↗</a>${labelDate}</li>`);
       }
       if (ingredient.monograph) {
-        claims.push(`<li class="claim-source"><a href="${escapeHtml(ingredient.monograph.source)}" target="_blank" rel="noopener noreferrer">${t('French product information (BDPM)', 'Résumé des caractéristiques (BDPM)')} ↗</a></li>`);
+        claims.push(`<li class="claim-source"><a href="${escapeHtml(helixSafeHref(ingredient.monograph.source))}" target="_blank" rel="noopener noreferrer">${t('French product information (BDPM)', 'Résumé des caractéristiques (BDPM)')} ↗</a></li>`);
       }
       return `${entry.ingredients.length > 1 ? `<h4>${escapeHtml(ingredient[language])}</h4>` : ''}
         <ul class="medication-claims">${claims.join('')}</ul>`;
@@ -704,21 +863,21 @@
             <span class="metabolism-tag medicament">${t('Medicine', 'Médicament')}</span>
             ${entry.otc ? `<span class="metabolism-tag otc">${t('OTC', 'Sans ordonnance')}</span>` : ''}
           </div>
-          ${evidence ? `<div class="metabolism-evidence">${evidence}</div>` : ''}
         </div>
         ${renderSignal(item, userData.report)}
       </header>
-      ${ranks.length ? `<p class="metabolism-ranks">${ranks.join('')}</p>` : ''}
       ${helixSnpediaNote(note, 'metabolism-snpedia', noteScope)}
-      ${helixPlainWords(medicationPlain(entry), 'metabolism-plain')}
+      ${helixPlainWords(medicationPlain(entry, userData), 'metabolism-plain')}
       ${impact}
-      ${otherGenes.length ? `<div class="metabolism-genes">${renderGeneGroup(impact ? t('Other catalog genes', 'Autres gènes du catalogue') : '', otherGenes)}</div>` : ''}
-      <details class="metabolism-details">
+      <details class="metabolism-details" data-details-key="${escapeHtml(item.key)}">
         <summary>${t('Pathways, genes & evidence', 'Voies, gènes et données')}</summary>
         <div class="metabolism-details-body">
+          ${ranks.length ? `<p class="metabolism-ranks">${ranks.join('')}</p>` : ''}
+          ${evidence ? `<div class="metabolism-evidence">${evidence}</div>` : ''}
+          ${otherGenes.length ? `<div class="metabolism-genes">${renderGeneGroup(impact ? t('Other catalog genes', 'Autres gènes du catalogue') : '', otherGenes)}</div>` : ''}
           ${ingredientDetails.join('')}
           ${entry.aliases.length ? `<p class="metabolism-aliases"><b>${t('Also listed as', 'Également référencé sous')}</b> ${escapeHtml(entry.aliases.join(', '))}</p>` : ''}
-          ${legacyCard ? `<details class="metabolism-legacy"><summary>${t('Earlier research sources', 'Sources du catalogue initial')}</summary><div class="metabolism-legacy-body">${renderCard(legacyCard, userData, {name: substanceLabel(legacyCard.key), hasVariants: legacyCard.variants.length > 0, variantCount: legacyCard.variants.length})}</div></details>` : ''}
+          ${legacyCard ? `<details class="metabolism-legacy" data-details-key="${escapeHtml(`legacy:${item.key}`)}"><summary>${t('Earlier research sources', 'Sources du catalogue initial')}</summary><div class="metabolism-legacy-body">${renderCard(legacyCard, userData, {name: substanceLabel(legacyCard.key), hasVariants: legacyCard.variants.length > 0, variantCount: legacyCard.variants.length})}</div></details>` : ''}
         </div>
       </details>
     </article>`;
@@ -748,20 +907,21 @@
         <div><strong>${userData.geneCount}<small>/${relatedGenes.size}</small></strong><span>${t('genes with variants', 'gènes avec variants')}</span></div>
         <div><strong>${userData.variantCount}</strong><span>${t('variants in these genes', 'variants dans ces gènes')}</span></div>
         <div><strong>${withVariants}</strong><span>${t('substances & medicines with variants', 'substances et médicaments avec variants')}</span></div>
-        <div class="${userData.maxMagnitude >= 2 ? 'attention' : ''}"><strong>${userData.maxMagnitude ? userData.maxMagnitude.toFixed(1) : '—'}</strong><span>${t('highest SNPedia magnitude', 'magnitude SNPedia la plus élevée')}</span></div>
+        <div><strong>${userData.maxMagnitude ? userData.maxMagnitude.toFixed(1) : '—'}</strong><span>${t('highest SNPedia magnitude', 'magnitude SNPedia la plus élevée')}</span></div>
       </div>
       <p class="metabolism-hero-note">${t('These are SNPedia research annotations for variants present in your file, not a prediction of your enzyme activity or medical advice.', 'Ce sont des annotations de recherche SNPedia pour les variants présents dans ton fichier, pas une prédiction de l’activité de tes enzymes ni un avis médical.')}</p>
     </section>`;
   }
 
   function countTabs(entries, advancedActive, advancedMatches) {
+    // All three tabs count from the same filtered base (search + only-mine,
+    // plus advanced medicine filters when active), so the numbers can never
+    // exceed the status line or disagree with each other.
     const meds = advancedActive ? entries.filter(advancedMatches) : entries;
     const counts = {all: meds.length, medicament: 0, psychoactif: 0};
-    for (const entry of entries) {
-      if (entry.types.has('psychoactif')) counts.psychoactif += 1;
-    }
     for (const entry of meds) {
       if (entry.types.has('medicament')) counts.medicament += 1;
+      if (entry.types.has('psychoactif')) counts.psychoactif += 1;
     }
     return counts;
   }
@@ -858,10 +1018,23 @@
     advanced.hidden = !medicineCategory;
     coverageBox.hidden = !coverage || !medicineCategory;
     if (coverage) {
-      coverageInfo.textContent = t(
+      const counters = t(
         `Of ${coverage.rankedIngredients} active ingredients in the two rankings, ${coverage.rankedWithMetabolism} have a metabolism or elimination entry, ${coverage.rankedWithGeneEvidence} have gene evidence, and ${coverage.rankedWithProductReference} have a linked product label. The U.S. ranking uses weighted fills with an identified medication.`,
         `Sur ${coverage.rankedIngredients} principes actifs dans les deux classements, ${coverage.rankedWithMetabolism} disposent de données sur le métabolisme ou l’élimination, ${coverage.rankedWithGeneEvidence} de données génétiques et ${coverage.rankedWithProductReference} d’un lien vers une notice ou un résumé des caractéristiques. Le classement américain utilise les délivrances pondérées de médicaments identifiés.`,
       );
+      // Provenance from existing snapshot fields only (version + source
+      // identifiers), plain text via textContent — no fabricated links.
+      const provenanceParts = [];
+      if (medications.version !== undefined && medications.version !== null && medications.version !== '') {
+        provenanceParts.push(t(`Catalog snapshot version ${medications.version}`, `Version du catalogue ${medications.version}`));
+      }
+      const sourceNames = Object.values(medications.sources || {}).filter(Boolean);
+      if (sourceNames.length) {
+        provenanceParts.push(t(`built from: ${sourceNames.join(', ')}`, `généré à partir de : ${sourceNames.join(', ')}`));
+      }
+      coverageInfo.textContent = provenanceParts.length
+        ? `${counters} ${provenanceParts.join(' · ')}.`
+        : counters;
     }
 
     const activeCount = Number(Boolean(market.value)) + Number(Boolean(evidenceFilter.value));
@@ -869,12 +1042,14 @@
     advancedCount.textContent = activeCount ? String(activeCount) : '';
     resetFilters.hidden = !(activeCount || query.length || onlyMine.checked || category !== 'all' || sort.value !== 'relevance');
 
+    syncOpenDetails(results);
     results.innerHTML = filtered.length
       ? filtered.slice(page * pageSize, last).map(entry => entry.kind === 'medication'
         ? renderMedication(entry, userData, legacyCards)
         : renderCard(entry.card, userData, entry)).join('')
       : `<div class="metabolism-empty"><strong>${t('No entries match these filters.', 'Aucune entrée ne correspond à ces filtres.')}</strong>
          <p>${userData.report ? t('Try another category, clear the search, or turn off “Only my variants”.', 'Essaie une autre catégorie, efface la recherche ou désactive « Seulement mes variants ».') : t('Clear the search or choose another category.', 'Efface la recherche ou choisis une autre catégorie.')}</p></div>`;
+    restoreOpenDetails(results);
   }
 
   let loadPromise = null;
@@ -922,6 +1097,7 @@
       .sort((a, b) => (b.alteredGenes - a.alteredGenes) || (b.impactScore - a.impactScore)
         || (b.variantCount - a.variantCount) || (b.maxMagnitude - a.maxMagnitude));
     let note = null;
+    let noteEntryName = null;
     for (const entry of withVariants.slice(0, 12)) {
       const genes = entry.kind === 'substance'
         ? entry.card.genes
@@ -930,7 +1106,12 @@
         ? cardSummary(entry.card, entry)
         : medicineNote(entry, userData);
       note = notePayload(variant, genes);
-      if (note) break;
+      if (note) {
+        // Keep the name of the entry this note was gated on, so the Summary
+        // card can attribute the quote instead of showing it unattributed.
+        noteEntryName = entry.name;
+        break;
+      }
     }
     return {
       hasProfile: Boolean(state.report),
@@ -941,6 +1122,7 @@
       variantCount: userData.variantCount,
       maxMagnitude: userData.maxMagnitude,
       note,
+      noteEntryName,
       top: withVariants.slice(0, 3).map(entry => ({
         name: entry.name,
         kind: entry.kind,

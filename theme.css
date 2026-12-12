@@ -55,7 +55,7 @@
 
 .settings-theme-note {
   margin: 7px 0 0;
-  color: #899590;
+  color: #52635d;
   font-size: 10px;
   line-height: 1.5;
 }
@@ -930,6 +930,16 @@ html[data-theme="dark"] .metabolism-signal.has-data span {
   color: #a9dcc9;
 }
 
+html[data-theme="dark"] .metabolism-signal .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 html[data-theme="dark"] .metabolism-summary {
   border-left-color: #35604f;
   background: #15231e;
@@ -1088,6 +1098,10 @@ html[data-theme="dark"] .metabolism-ranks a:hover {
   background: #16241f;
 }
 
+html[data-theme="dark"] .metabolism-rank-flag {
+  box-shadow: 0 0 0 1px #2a3b34;
+}
+
 html[data-theme="dark"] .metabolism-impact {
   background: #14211c;
   border-color: #2c4a40;
@@ -1134,6 +1148,14 @@ html[data-theme="dark"] .metabolism-impact-note {
 
 html[data-theme="dark"] .metabolism-details {
   border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-snpedia-variants {
+  border-top-color: #23312c;
+}
+
+html[data-theme="dark"] .metabolism-substance-summary {
+  color: #a9dcc9;
 }
 
 html[data-theme="dark"] .metabolism-details-body h4 {
@@ -1714,6 +1736,11 @@ html[data-theme="dark"] .snpedia-note-label {
   color: #a9dcc9;
 }
 
+html[data-theme="dark"] .snpedia-note-scope,
+html[data-theme="dark"] .snpedia-note-ambiguous {
+  color: inherit;
+}
+
 html[data-theme="dark"] .food-gene-chip {
   background: #121c19;
   border-color: #273830;
@@ -2087,6 +2114,11 @@ html[data-theme="dark"] .summary-cta:hover {
     color: #3f6659 !important;
   }
 
+  html[data-theme="dark"] .snpedia-note-scope,
+  html[data-theme="dark"] .snpedia-note-ambiguous {
+    color: #202b2a !important;
+  }
+
   html[data-theme="dark"] .food-hero {
     background: #fff !important;
     box-shadow: none !important;
@@ -2154,5 +2186,181 @@ html[data-theme="dark"] .summary-cta:hover {
   html[data-theme="dark"] .summary-note,
   html[data-theme="dark"] .summary-empty :is(.eyebrow, h2, p) {
     color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .metabolism-hero,
+  html[data-theme="dark"] .origins-hero,
+  html[data-theme="dark"] .metabolism-explorer,
+  html[data-theme="dark"] .metabolism-card,
+  html[data-theme="dark"] .metabolism-gene-group,
+  html[data-theme="dark"] .metabolism-impact,
+  html[data-theme="dark"] .medication-claims li,
+  html[data-theme="dark"] .metabolism-empty,
+  html[data-theme="dark"] .origins-card,
+  html[data-theme="dark"] .origins-method,
+  html[data-theme="dark"] .origins-map,
+  html[data-theme="dark"] .origins-details,
+  html[data-theme="dark"] .origins-components,
+  html[data-theme="dark"] .origins-stability,
+  html[data-theme="dark"] .origins-nearest-item,
+  html[data-theme="dark"] .origins-unavailable {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .metabolism-hero::after,
+  html[data-theme="dark"] .origins-hero::after {
+    display: none !important;
+  }
+
+  html[data-theme="dark"] .metabolism-hero-action {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .metabolism-header p,
+  html[data-theme="dark"] .origins-header p,
+  html[data-theme="dark"] .metabolism-hero h2,
+  html[data-theme="dark"] .origins-hero h2,
+  html[data-theme="dark"] .metabolism-hero p,
+  html[data-theme="dark"] .origins-hero p,
+  html[data-theme="dark"] .metabolism-hero-stats strong,
+  html[data-theme="dark"] .origins-hero-stats strong,
+  html[data-theme="dark"] .metabolism-hero-stats span,
+  html[data-theme="dark"] .origins-hero-stats span,
+  html[data-theme="dark"] .metabolism-explorer-head h2,
+  html[data-theme="dark"] .origins-card h2,
+  html[data-theme="dark"] .metabolism-count,
+  html[data-theme="dark"] .metabolism-card h3,
+  html[data-theme="dark"] .metabolism-purpose,
+  html[data-theme="dark"] .metabolism-signal,
+  html[data-theme="dark"] .metabolism-signal strong,
+  html[data-theme="dark"] .metabolism-signal.has-data span,
+  html[data-theme="dark"] .metabolism-summary,
+  html[data-theme="dark"] .metabolism-gene-group,
+  html[data-theme="dark"] .gene-role,
+  html[data-theme="dark"] .gene-symbol,
+  html[data-theme="dark"] .variant-chip,
+  html[data-theme="dark"] .variant-rsid,
+  html[data-theme="dark"] .variant-genotype,
+  html[data-theme="dark"] .variant-mag,
+  html[data-theme="dark"] .evidence-badge,
+  html[data-theme="dark"] .metabolism-ranks,
+  html[data-theme="dark"] .metabolism-ranks a,
+  html[data-theme="dark"] .metabolism-ranks a b,
+  html[data-theme="dark"] .metabolism-impact-head h4,
+  html[data-theme="dark"] .metabolism-impact-head > span,
+  html[data-theme="dark"] .metabolism-impact-gene,
+  html[data-theme="dark"] .metabolism-impact-variant,
+  html[data-theme="dark"] .metabolism-impact-text,
+  html[data-theme="dark"] .metabolism-impact-genotype,
+  html[data-theme="dark"] .metabolism-impact-note,
+  html[data-theme="dark"] .medication-claims li,
+  html[data-theme="dark"] .claim-meta,
+  html[data-theme="dark"] .claim-meta b,
+  html[data-theme="dark"] .metabolism-snpedia-variants,
+  html[data-theme="dark"] .metabolism-substance-summary,
+  html[data-theme="dark"] .metabolism-aliases,
+  html[data-theme="dark"] .metabolism-card-foot,
+  html[data-theme="dark"] .metabolism-card-foot a,
+  html[data-theme="dark"] .metabolism-note,
+  html[data-theme="dark"] .metabolism-coverage p,
+  html[data-theme="dark"] .origins-method,
+  html[data-theme="dark"] .origins-map-caption,
+  html[data-theme="dark"] .origins-region-head,
+  html[data-theme="dark"] .origins-percent,
+  html[data-theme="dark"] .origins-ci,
+  html[data-theme="dark"] .origins-nearest-item strong,
+  html[data-theme="dark"] .origins-nearest-item em,
+  html[data-theme="dark"] .origins-nearest-item span,
+  html[data-theme="dark"] .origins-components,
+  html[data-theme="dark"] .origins-stability,
+  html[data-theme="dark"] .origins-caveat,
+  html[data-theme="dark"] .origins-details-body,
+  html[data-theme="dark"] .origins-source-line,
+  html[data-theme="dark"] .origins-table caption,
+  html[data-theme="dark"] .origins-table th,
+  html[data-theme="dark"] .origins-table td,
+  html[data-theme="dark"] .origins-footnote,
+  html[data-theme="dark"] .origins-unavailable p {
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] :is(.metabolism, .origins) :is(h1, h2, h3, h4, p, span, strong, b, em, small, a, li, td, th, summary, label, button, input, select, textarea) {
+    color: #202b2a !important;
+  }
+
+  html[data-theme="dark"] .origins-map-grid path {
+    stroke: #e8ecea !important;
+  }
+
+  html[data-theme="dark"] .origins-map-land path {
+    fill: #edf5f0 !important;
+    stroke: #cfe1d8 !important;
+  }
+
+  html[data-theme="dark"] .origins-map-label {
+    fill: #202b2a !important;
+    stroke: #fff !important;
+  }
+
+  html[data-theme="dark"] .origins-map-label.is-zero {
+    fill: #52635d !important;
+  }
+
+  html[data-theme="dark"] .evidence-badge,
+  html[data-theme="dark"] .variant-chip,
+  html[data-theme="dark"] .gene-symbol,
+  html[data-theme="dark"] .metabolism-tag,
+  html[data-theme="dark"] .metabolism-mark,
+  html[data-theme="dark"] .metabolism-impact-flag,
+  html[data-theme="dark"] .gene-count,
+  html[data-theme="dark"] .variant-mag,
+  html[data-theme="dark"] .metabolism-tab,
+  html[data-theme="dark"] .metabolism-search,
+  html[data-theme="dark"] .metabolism-tabs,
+  html[data-theme="dark"] .metabolism-sort select,
+  html[data-theme="dark"] .metabolism-advanced-body select,
+  html[data-theme="dark"] .metabolism-page,
+  html[data-theme="dark"] .metabolism-reset,
+  html[data-theme="dark"] .claim-level,
+  html[data-theme="dark"] .metabolism-advanced-count,
+  html[data-theme="dark"] .origins-track,
+  html[data-theme="dark"] .origins-nearest-meter {
+    background: #fff !important;
+    border-color: #e8ecea !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .origins .origins-low-coverage {
+    background: #fff8ea !important;
+    border-color: #d9a441 !important;
+    color: #5b3d00 !important;
+  }
+
+  html[data-theme="dark"] .origins .origins-low-coverage strong {
+    color: #7a4d00 !important;
+  }
+
+  html[data-theme="dark"] .metabolism-results {
+    grid-template-columns: minmax(0, 1fr) !important;
+    background: #fff !important;
+  }
+
+  html[data-theme="dark"] .metabolism-rank-flag {
+    background: #fff !important;
+    box-shadow: 0 0 0 1px #e8ecea !important;
+  }
+
+  html[data-theme="dark"] .metabolism-signal .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
   }
 }

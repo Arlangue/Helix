@@ -215,11 +215,6 @@
   line-height: 1.35;
 }
 
-.metabolism-hero-stats .attention {
-  border-color: #e6c58b66;
-  background: #e6c58b14;
-}
-
 .metabolism-hero-empty {
   display: flex;
   align-items: center;
@@ -318,7 +313,7 @@
 }
 
 .metabolism-search input::placeholder {
-  color: #94a39d;
+  color: #52635d;
 }
 
 .metabolism-sort {
@@ -579,10 +574,13 @@
   outline-offset: 2px;
 }
 
-/* Result cards */
+/* Result cards: grid keeps DOM order == visual order for pointer,
+   keyboard and screen-reader users (unlike CSS columns). */
 .metabolism-results {
-  columns: 2;
-  column-gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
   margin-top: 18px;
 }
 
@@ -593,9 +591,8 @@
 .metabolism-card {
   display: flex;
   flex-direction: column;
-  break-inside: avoid;
   min-width: 0;
-  margin: 0 0 14px;
+  margin: 0;
   padding: 16px;
   border: 1px solid #e3ebe7;
   border-radius: 14px;
@@ -1017,6 +1014,25 @@
   background: #f5faf7;
 }
 
+.metabolism-rank-flag {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* The visually-hidden ranking note inside .metabolism-signal must stay
+   hidden even though .metabolism-signal span sets display:block. */
+.metabolism-signal .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Personalized explanation per affected gene */
 .metabolism-impact {
   margin-top: 12px;
@@ -1214,6 +1230,25 @@
   line-height: 1.55;
 }
 
+/* SNPedia-first cards: matched variant groups above the plain-words block
+   on substance cards; catalog detail collapsed in details must not repeat
+   the section spacing/border when it is the first body element. */
+.metabolism-snpedia-variants .gene-variant-groups {
+  margin-top: 0;
+}
+
+.metabolism-details-body > .metabolism-ranks:first-child,
+.metabolism-details-body > .metabolism-genes:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.metabolism-details-body > .metabolism-evidence:first-child,
+.metabolism-details-body > .metabolism-aliases:first-child {
+  margin-top: 0;
+}
+
 .metabolism-legacy {
   margin-top: 12px;
   padding: 10px;
@@ -1357,7 +1392,7 @@
 
 @media (max-width: 920px) {
   .metabolism-results {
-    columns: 1;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .metabolism-hero-stats {

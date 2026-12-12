@@ -97,22 +97,49 @@ scripts/extract_plink_profiles.py
                         multi-sample PLINK archive (data/profiles/, ignored)
 scripts/build_demo_profile.py
                         rebuilds the synthetic demo fixture and data/demo-profile.json
+scripts/build_medications.py
+                        builds data/medications.json from explicit public inputs only;
+                        reads data/medications_curated.json (+ data/medications_fda.json,
+                        data/medication_purposes.json — build inputs, never served) and
+                        validates before publishing
+scripts/collect_medication_labels.py
+                        optional build-time collector: queries public ingredient names
+                        (openFDA/BDPM) into label caches; never sends genotypes
+scripts/medication_label_facts.py
+                        pure regex extraction of pharmacokinetic facts from supplied
+                        label text, used by the medication build
 tests/test_parsers.py   parser, orientation, origins, validation and data tests
 tests/test_demo.py      demo payload, static assets, redirect and no-storage checks
 tests/test_food.py      food catalog integrity, bilingual copy and static wiring tests
 tests/test_summary.py   summary static wiring, router, language and dark/print tests
+tests/test_medications.py
+                        medication snapshot validation, ranks/purposes, HTTPS evidence,
+                        and curated/FDA/purposes inputs staying unserved
+tests/test_metabolism_rebuild.py
+                        declared-rsid (D1) matching, claim provenance/rank-flag display,
+                        summary note attribution, and dark/print wiring for the rebuild
+tests/test_metabolism_simplify.py
+                        >40 display-name exclusion and SNPedia-first card order with
+                        collapsed catalog details, plus dark/print wiring for the simplify
 tests/test_profile_extraction.py
                         PLINK profile extraction, anonymous FAM labels and bundle import
-audit/2026-12-08-AUDIT.md          current audit, remediation status and residual risks
+audit/2026-12-11-AUDIT.md          current audit, remediation status and residual risks
+                        (prior audit: audit/2026-12-08-AUDIT.md; its §8 hourly prune
+                        supersedes the §4 P1-3 "no periodic TTL" sentence — AUD-44/DOC-G)
 data/snpedia.sqlite     216k-page SNPedia snapshot (large)
 data/snpedia.sqlite.gz  compressed restore copy
 data/genes/             generated per-letter gene detail partitions + index
 data/metabolism.json    45 genes / 110 associations / 46 substances / bilingual labels
-                        and plain-language copy
+                        and plain-language copy, declared rsids on 4 genes
 data/food.json          19 food/nutrition topics, 6 categories and bilingual source links
-data/medications.json   generated bilingual medication/rank/evidence snapshot
+data/medications.json   generated bilingual medication/rank/evidence snapshot (only
+                        medication file served by the static allowlist)
+data/medications_curated.json / data/medications_fda.json
+                        reviewed build inputs for scripts/build_medications.py;
+                        must stay unserved (pinned by tests/test_medications.py)
 data/medication_purposes.json
-                        short bilingual "what it does" label per ingredient
+                        short bilingual "what it does" label per ingredient;
+                        build input, must stay unserved
 data/origins.json       168 AISNP markers + super-population and 1000 Genomes frequencies
 data/demo-profile.json  precomputed synthetic report served by the GitHub Pages demo
 tests/fixtures/demo-profile.txt
@@ -125,7 +152,9 @@ data/profiles/          local sample fixture (ignored, sensitive)
 
 ### Runtime flow
 
-1. Browser POSTs a file to `/api/import?filename=...`.
+1. Browser POSTs a file to `/api/import`, sending the (URL-encoded) name in the
+   `X-Helix-Filename` header; the server prefers that header and retains the
+   `?filename=` query parameter only as a fallback.
 2. `server.py` stores it under `data/sessions/<uuid>/`, extracts PLINK or parses raw
    text, validates it, and returns a session ID plus dataset metadata. A single-profile
    import is analyzed immediately; a multi-profile archive opens the chooser first.
@@ -144,15 +173,16 @@ data/profiles/          local sample fixture (ignored, sensitive)
    (`window.helixMetabolismSummary`, `window.helixFoodSummary`,
    `window.helixOriginsSummary`) to recap each tab. The providers reuse the feature
    views' matching logic; the summary tab must not reimplement or reinterpret it.
-9. `/api/reset` removes one session; `/api/reset-all` removes all sessions; server exit,
-   a startup prune and an hourly retention check clean up stale sessions.
+9. `/api/reset` removes one session; `/api/reset-all` removes all sessions (loopback
+   peer only) and server exit, a startup prune, an hourly retention sweep on
+   import/analyze, and a per-session age check on analyze clean up stale sessions.
 
 ### API
 
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/health` | `{local, snpediaIndex}` |
-| POST | `/api/import?filename=` | stream upload, validate, create session |
+| POST | `/api/import` (`X-Helix-Filename`; `?filename=` fallback) | stream upload, validate, create session |
 | POST | `/api/analyze` | `{sessionId, datasetId, sampleIndex}` → findings + origins estimate |
 | POST | `/api/reset` | `{sessionId}` → delete one session |
 | POST | `/api/reset-all` | delete all sessions |
@@ -183,11 +213,17 @@ python server.py --host 192.168.1.5 --allow-remote
 - Static serving is an allowlist. If you add a new JS/CSS/data file, add it to
   `STATIC_FILES` or the gene partition regex.
 - The CSP is strict (`script-src 'self'`, `style-src 'self'`). Do not add inline scripts
-  or inline style attributes without changing the policy deliberately.
+  or inline style attributes without changing the policy deliberately. HSTS is
+  deliberately absent (AUD-46): there is no TLS on loopback, and HSTS must not be
+  added without TLS. Catalog/source links go through `helixSafeHref` in `app.js`
+  (https/fragment/relative only, anything else degrades to `#`); sinks still
+  `escapeHtml` the result — do not bypass it with raw catalog URLs.
 - Raw text supports four-column and five-column layouts plus CSV/TSV. Keep both paths
   covered by tests.
 - PLINK validation checks FAM, BIM, BED magic and exact BED size. Keep the line-count
-  and size checks; they prevent silent genotype misalignment.
+  and size checks; they prevent silent genotype misalignment. Alleles are validated
+  by set membership in `VALID_ALLELES` (exactly one of A/C/G/T, AUD-18) — never by
+  substring membership in `"ACGT"`, which accepts multi-character "alleles".
 - Zero-call raw imports are rejected by `raw_text_dataset`.
 - Missing calls and unsupported non-SNV genotypes are counted separately in parser
   summaries (`missingCalls`, `unsupportedMarkers`). Keep that distinction so indels do
@@ -195,9 +231,34 @@ python server.py --host 192.168.1.5 --allow-remote
 - Every request is checked against the loopback `Host`; POSTs also require a same-origin
   `Origin` and the `X-Helix-Request: 1` header. Do not remove these guards. A
   non-loopback `--host` is refused unless `--allow-remote` is passed; the Host header is
-  not a peer-address check or an authentication layer.
+  not a peer-address check or an authentication layer. `--allow-remote` is retained
+  (AUD-01) with its expanded unauthenticated-plaintext warning: loopback is the only
+  supported posture, and nothing about the flag may be documented or softened as safe
+  remote access. Unsupported methods get `405` after the Host check, framework errors
+  go through the `send_error` override with the same `SECURITY_HEADERS`, and
+  import/analyze failures return generic client messages only — never exception text
+  that can embed local paths or ZIP member names (AUD-16).
+- Session/upload resource bounds (AUD-05/02/06, `server.py` constants): at most 16
+  registered sessions and 2 concurrent imports (`429` beyond that), a 120-second
+  per-operation idle socket timeout, and 24-hour retention enforced at startup, by
+  the hourly sweep on import/analyze, and by a per-session age check on analyze (the
+  sweep timestamp advances only after a successful prune). `SESSIONS_LOCK` guards
+  the session map and directory deletion; analyze holds it through parsing and
+  import re-checks the directory exists before registering (AUD-19) — keep that
+  locking when touching session lifecycle code. `/api/reset-all` requires a loopback
+  peer; a per-session secret for analyze/reset is a coordinated client+server future
+  decision, not half-enforced optionally (see the `server.py` AUD-06 comment).
+- The upload filename arrives in the `X-Helix-Filename` header (URL-encoded by
+  `app.js`); the server prefers it and keeps `?filename=` only as a fallback, and
+  `safe_filename` strips directories, falls back for empty/dot-only names, trims
+  trailing dots/spaces, caps at 128 chars, and rewrites Windows reserved basenames
+  (AUD-17/21). Dataset/sample payloads stay minimized: single-profile responses use
+  the synthetic placeholder label, real FAM samples only for the chooser.
 - ZIP imports enforce the entry-count, total-size, per-member and raw-candidate limits in
-  `server.py`; extraction must keep using the shared byte budget.
+  `server.py`; extraction must keep using the shared byte budget. The per-file cap is
+  enforced on bytes actually streamed in `extract_zip_member` (declared `ZipInfo`
+  sizes are only a pre-check), and a duplicate PLINK stem+extension is rejected
+  rather than silently last-wins (AUD-22).
 - An archive larger than those limits is not silently expanded. Send the user to
   `scripts/extract_plink_profiles.py`, which streams the BED into single-sample
   triplets, writes anonymous `profile-N` FAM labels, and prints only counts and paths —
@@ -215,17 +276,43 @@ python server.py --host 192.168.1.5 --allow-remote
   Keep the Settings picker bilingual, keep print output light, and keep dark colors
   applied through `html[data-theme="dark"]` overrides in `theme.css`.
 - The metabolism view is gene-level. Do not describe it as a validated enzyme-activity
-  or drug-response prediction.
+  or drug-response prediction. Matching uses gene symbols and, where a catalog gene
+  declares `rsids` (four genes, copied verbatim from `data/food.json`), those rsIDs;
+  substance search indexes matched variant rsIDs only — not genotype, repute or
+  annotation summary text.
+- The metabolism catalog is presentation-filtered by displayed name length: an entry is
+  excluded entirely when its displayed label exceeds 40 characters in either language
+  (`max(EN, FR) > 40`, strict; exactly 40 is kept). For medicines the label is the joined
+  ingredient names per language; for substances it is the EN label vs the FR key. The
+  filter runs at the `buildIndex` / `buildMedicationIndex` index builders, so tabs,
+  search, hero counts and the Summary provider share the one filtered catalog. Snapshots
+  and purposes are untouched: `data/medications.json`, `data/metabolism.json` and
+  `data/medication_purposes.json` stay unchanged, and gene matching itself is not filtered.
+- Metabolism cards are SNPedia-first and collapsed by default: header, then the gated
+  `helixSnpediaNote` (on substances the matched-variant groups when present; on medicines
+  the gene-impact section when present), then the `helixPlainWords` block, then a collapsed
+  `<details>` holding the catalog material (genes by role, evidence badges, aliases and
+  sources; on medicines also the rank chips and per-ingredient claims). Gating, attribution
+  and plain-words caveats are unchanged — relocation only, no new SNPedia text. Details
+  carry no `open` attribute and closed details do not print; print shows the opened or
+  above-fold content in the light palette.
 - Medication claims are ingredient-specific. Keep metabolism, transport, clinical
   recommendations, regulatory associations and research evidence distinct. Display
-  related profile findings at gene level and document evidence gaps.
+  related profile findings at gene level and document evidence gaps. When the
+  generated snapshot carries them, medicine details show the claim pathway (a single
+  non-bilingual string, displayed as-is with `lang="en"`, never translated by
+  invention), a from-label badge, and the product-label date; rank chips show a
+  decorative FR/US flag beside the country/rank text and the market year when present.
 - Every active ingredient carries a short bilingual `purpose` label (at most four
   words) from `data/medication_purposes.json`. Keep the labels factual and category
   level, e.g. "Antibiotic" or "Blood pressure", never a dose, benefit promise or
   medical advice.
 - Build `data/medications.json` with `scripts/build_medications.py` from public inputs
-  only. The optional label collector can query public ingredient names at build
-  time. Serve only the generated medication snapshot from the static allowlist.
+  only. The optional label collector (`collect_medication_labels.py`, facts via the
+  pure `medication_label_facts.py`) can query public ingredient names at build
+  time. Serve only the generated medication snapshot from the static allowlist;
+  `data/medications_curated.json`, `data/medications_fda.json` and
+  `data/medication_purposes.json` are build inputs and must stay unserved.
 - The food view is an educational catalog of research associations, not a diet plan, a
   diagnosis, a food-allergy test or a nutrient-target calculator. Keep the evidence
   labels, the per-topic caveat, the "no annotated variant" nuance, the rare-inborn-error
@@ -251,8 +338,11 @@ python server.py --host 192.168.1.5 --allow-remote
   on substance, medicine, food and summary cards. It only appears when the note names the
   card's own substance, medicine or topic (catalog label, brand alias or topic title), so
   a Plavix note reached through CYP2C19 never reads as a claim on an unrelated drug or
-  food card. Keep the SNPedia text attributed, marked `lang="en"`, and paired with the
-  tab's own caveat; neutral star-allele notes stay in the per-gene detail.
+  food card. The metabolism summary provider returns `noteEntryName` — the entry the
+  note was gated on — and the Summary card renders that name (escaped) only when a note
+  exists, so the quote is never unattributed. Keep the SNPedia text attributed, marked
+  `lang="en"`, and paired with the tab's own caveat; neutral star-allele notes stay in
+  the per-gene detail.
 - `food.js`, `food.css` and `data/food.json` must stay in `STATIC_FILES`. Keep every
   food topic and source bilingual and keep the evidence levels inside the declared set.
 - The origins view is a coarse affinity estimate, not an ancestry test. Keep the
@@ -271,7 +361,9 @@ python server.py --host 192.168.1.5 --allow-remote
 - The nearest-reference flags are served through `FLAG_ASSETS` from
   `assets/population-flags/`. They label the 1000 Genomes reference populations, never
   the user's country, nationality or precise origin. Medication-country flags remain in
-  `assets/flags/` and are served through `COUNTRY_FLAG_PATTERN`.
+  `assets/flags/` and are served through `COUNTRY_FLAG_PATTERN`; in metabolism rank
+  chips they are decorative (`alt=""`, `aria-hidden`) beside the country text, guarded
+  to FR/US codes only so an unknown market code cannot emit a broken image.
 - The view router in `app.js` owns tab visibility, rail active state, breadcrumbs and
   focus. Feature scripts react to `helix-view-changed` and must not toggle other views.
 - Analysis keeps the view it started from: `analyzeProfile` must not rewrite
@@ -282,11 +374,24 @@ python server.py --host 192.168.1.5 --allow-remote
   `window.helixProfileLabel()`, which hides PLINK placeholder family IDs (`0`, `-9`).
 - The origins estimate uses the raw plus-strand calls, consistent with the rest of the
   app; palindromic A/T and C/G markers are skipped because orientation is ambiguous.
+  Markers that are invalid in the panel itself (allele count ≠ 2 or missing/
+  non-numeric frequencies) use the separate `invalid` status/counter — never fold
+  them into `palindromic` (AUD-27/DOC-E).
 - Preserve the English `en` object in `data/metabolism.json`; the coverage test checks
   that every French substance, role and source has an English label. The `plain` map must
   cover every catalog substance with both languages and must not contain genotypes.
-- Uploaded data remains unencrypted on disk. Do not add background copying, syncing or
-  logging of session contents.
+- Uploaded data remains unencrypted on disk (AUD-03): app-level encryption is a
+  future user decision, not implemented; guidance is OS full-disk encryption plus a
+  project folder ACL restricted to the owning account, never shared/synced folders.
+  Duplication is minimized — a successfully imported ZIP container is deleted after
+  extraction (extracted members are the datasets; a raw upload stays as its single
+  dataset copy). Provider archives and `data/profiles/` may be present locally and
+  gitignored (AUD-04/R-1): never commit or share them, and their consent/license
+  documentation is a user decision still needed. Do not add background copying,
+  syncing or logging of session contents.
+- The SNPedia snapshot is opened read-only via `connect_snpedia_readonly`
+  (`mode=ro`, AUD-48) under `closing(...)`; analysis must never create or modify
+  `data/snpedia.sqlite` and must not leak connections on error paths.
 
 ## Commands
 
@@ -295,9 +400,10 @@ python server.py --host 192.168.1.5 --allow-remote
 python server.py
 python server.py --port 4175
 
-# Tests / syntax
+# Tests / syntax (CI pins Python 3.12 / Node 22; the documented Python >= 3.9
+# minimum is launcher-checked but not CI-verified — AUD-42/DOC-C)
 python -m unittest discover -s tests -v
-python -m py_compile server.py
+python -m py_compile server.py scripts/build_gene_reference.py scripts/build_origins.py scripts/build_world_map.py scripts/build_medications.py scripts/collect_medication_labels.py scripts/medication_label_facts.py scripts/extract_plink_profiles.py scripts/build_demo_profile.py
 node --check app.js
 node --check demo.js
 node --check language.js
@@ -322,6 +428,12 @@ python scripts/build_world_map.py
 
 # Rebuild the synthetic GitHub Pages demo payload
 python scripts/build_demo_profile.py
+
+# Rebuild the medication snapshot (explicit public inputs only; the collector
+# optionally queries public ingredient names at build time — see README)
+python scripts/build_medications.py PATH_TO_PUBLIC_INPUTS
+python scripts/collect_medication_labels.py data/medications.json PATH_TO_PUBLIC_INPUTS/labels.json --fr-output PATH_TO_PUBLIC_INPUTS/labels_fr.json
+python scripts/build_medications.py PATH_TO_PUBLIC_INPUTS
 
 # Extract one profile from a large multi-sample PLINK ZIP (writes data/profiles/)
 python scripts/extract_plink_profiles.py PATH.zip --list-samples
@@ -353,6 +465,8 @@ Add tests for:
 - new static assets, including the `theme.js`/`theme.css` allowlist entries and head
   load order;
 - new metabolism data fields or labels;
+- medication snapshot builds (validate/publish, ranks and purposes) and the
+  curated/FDA/purposes inputs staying unserved;
 - food catalog integrity (topic keys, categories, evidence levels, bilingual fields,
   gene/rsID matching and HTTPS source links) and the food static/router wiring;
 - PLINK profile extraction: sample selection, streamed BED rows, anonymous FAM labels,
@@ -364,7 +478,8 @@ Add tests for:
   cannot drift from the full tabs;
 - the generated world outline regions, the `worldmap.js` static allowlist entry and the
   vendored flag assets in `FLAG_ASSETS`;
-- session cleanup/reset/prune behavior;
+- session cleanup/reset/prune behavior, including retention on analyze, the
+  session/import quotas, idle socket timeout, and loopback-only `reset-all`;
 - Host/Origin/CSRF guards and ZIP extraction limits;
 - the CI workflow in `.github/workflows/ci.yml` if you change commands or runtimes.
 
@@ -444,5 +559,7 @@ Add tests for:
   listed similarities to a 100% total while keeping its "not an ancestry share"
   wording and flag caveat; the split is a proportion within that list, not an ancestry
   composition, and flags never assign a country.
-- README/AGENTS.md and `audit/2026-12-08-AUDIT.md` are updated if the architecture, commands,
-  user-facing behavior or residual risks changed.
+- README/AGENTS.md and `audit/2026-12-11-AUDIT.md` (the current audit) are updated if the
+  architecture, commands, user-facing behavior or residual risks changed. Test and
+  syntax-check counts live in that audit's remediation/verification section — do not
+  hard-code a count in README/AGENTS that will go stale (AUD-43/DOC-D).

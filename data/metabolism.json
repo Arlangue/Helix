@@ -195,6 +195,7 @@
     },
     "ADH1B": {
       "role": "Oxyde l’éthanol en acétaldéhyde",
+      "rsids": ["rs1229984"],
       "associations": [
         [
           "psychoactif",
@@ -206,6 +207,7 @@
     },
     "ADH1C": {
       "role": "Oxyde l’éthanol en acétaldéhyde",
+      "rsids": ["rs698"],
       "associations": [
         [
           "psychoactif",
@@ -272,6 +274,7 @@
     },
     "ALDH2": {
       "role": "Oxyde l’acétaldéhyde issu de l’éthanol",
+      "rsids": ["rs671"],
       "associations": [
         [
           "psychoactif",
@@ -359,6 +362,7 @@
     },
     "CYP1A2": {
       "role": "Cytochrome P450 impliqué dans l’oxydation",
+      "rsids": ["rs762551"],
       "associations": [
         [
           "medicament",

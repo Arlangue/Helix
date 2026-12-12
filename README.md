@@ -8,7 +8,9 @@ Source: <https://github.com/Arlangue/Helix>
 
 ## Requirements
 
-- Python 3.9 or newer (developed against Python 3.14).
+- Python 3.9 or newer: `start-helix.bat` verifies `>= 3.9` before trusting an
+  interpreter, but only Python 3.12 is exercised in CI and development uses
+  Python 3.14 — so 3.9–3.11 are not CI-verified (AUD-42/DOC-C).
 - A local `data/snpedia.sqlite` snapshot. The full snapshot is not committed to this
   repository because of its size and the CC BY-NC-SA 3.0 terms; see
   `data/SNPEDIA_DATA_SOURCE.txt` and the
@@ -36,12 +38,16 @@ python server.py
 # optional: python server.py --port 4175
 ```
 
-Open <http://127.0.0.1:4173>. The server binds loopback only by default.
-Binding to a non-loopback address is refused unless you pass `--allow-remote`; that
-exposes the unauthenticated app and its unencrypted uploads to the network, so use it
-only on a trusted network and with OS-level access controls. Prefer the machine's
-explicit LAN IP over `0.0.0.0`, because the Host check only accepts the configured bind
-address (or loopback).
+Open <http://127.0.0.1:4173>. The server binds loopback only by default, and loopback
+is the only supported posture. Binding to a non-loopback address is refused unless
+you pass `--allow-remote`. That retained flag exposes an unauthenticated, unencrypted
+*plaintext HTTP* service: anyone who can reach it can upload files, delete all
+sessions, and read analyses for any session ID they learn, and DNA data and session
+IDs travel in cleartext. The printed warning says so explicitly; never use it on
+untrusted, public, or shared LAN networks. Prefer the machine's explicit LAN IP over
+`0.0.0.0`, because the Host check only accepts the configured bind address (or
+loopback). No HSTS header is sent, deliberately: HSTS requires TLS, which loopback
+does not use (AUD-46).
 
 Choose **Open DNA file** (or press Ctrl+O). A file with a single profile is uploaded,
 analyzed immediately and shown in the report, without an extra confirmation step. A
@@ -67,9 +73,11 @@ a dose or a personal risk score.
 - CSV/TSV variants of the same layouts.
 - ZIP containing a PLINK set (`.bed`, `.bim`, `.fam` sharing a stem). PLINK files must
   be variant-major BED with no BIM/FAM header or blank lines. A ZIP is limited to 4,096
-  entries, 2 GiB of declared uncompressed data and 1 GiB per member; raw-text ZIPs are
-  limited to 50 candidate files. Extract a single dataset if a provider archive exceeds
-  these local limits.
+  entries, 2 GiB of declared uncompressed data and 1 GiB per member (the per-file cap
+  is enforced on bytes actually streamed; declared sizes are only a pre-check, and a
+  duplicate PLINK stem+extension is rejected rather than silently last-wins); raw-text
+  ZIPs are limited to 50 candidate files. Extract a single dataset if a provider
+  archive exceeds these local limits.
 
 Only rsID-named, biallelic A/C/G/T genotypes are analyzed. Indels, non-rs markers and
 other genotype encodings are skipped and reported separately from missing calls in the
@@ -151,24 +159,47 @@ reports stay light.
 
 - Uploaded files are written to `data/sessions/<random-id>/` and are removed when the
   session is reset, when the server exits normally, or through
-  **Settings → Delete local DNA data**. Crashes can leave stale directories; the server
-  prunes sessions older than 24 hours at startup and at most once per hour during a
-  long-running process. Delete them manually if you need immediate removal.
+  **Settings → Delete local DNA data**. Sessions older than 24 hours are pruned at
+  startup, by an hourly sweep during a long-running process, and on the
+  import/analyze paths; an expired session is also rejected directly on analyze even
+  when the hourly sweep is not due (the sweep timestamp advances only after a
+  successful prune). Crashes can still leave stale directories until the next
+  startup/import/analyze sweep; delete them manually if you need immediate removal.
+  After a ZIP import succeeds, the uploaded ZIP container itself is deleted — the
+  extracted members are the only copy kept (a non-ZIP raw upload is its own dataset
+  and necessarily remains the single copy).
 - The local API validates the `Host` and (for writes) `Origin` headers against the
   loopback address and requires an `X-Helix-Request: 1` header on POST requests. This
   blocks DNS-rebinding and cross-site form posts without adding a dependency. A
   non-loopback bind requires the explicit `--allow-remote` flag; the Host check alone is
-  not an authentication layer.
-- Upload sizes and ZIP expansion are capped before and during extraction.
-- The app stores DNA data unencrypted on disk. Use OS full-disk encryption and
-  appropriate file permissions on shared machines.
+  not an authentication layer. `POST /api/reset-all` additionally requires a loopback
+  peer connection (a non-loopback peer gets 403); a separate per-session secret is a
+  coordinated client+server decision still needed, not implemented — within the
+  loopback threat model the unguessable session ID remains the authority, and local
+  processes on the machine are outside what `reset-all`'s peer check can stop.
+- Upload sizes and ZIP expansion are capped before and during extraction. Resource
+  quotas bound a long-running server: at most 16 registered sessions and 2 concurrent
+  imports (further requests get `429`), plus a 120-second per-operation idle socket
+  timeout, so a stalled client cannot hold a thread forever while a steadily
+  transferring upload is unaffected.
+- The app stores DNA data **unencrypted at rest**. There is no app-level encryption;
+  adding any is a future user decision. Use OS full-disk encryption, restrict the
+  project folder's ACL to your own account, and do not share or sync the folder on
+  shared machines.
+- The uploaded file name is sent in the `X-Helix-Filename` header instead of the URL
+  query string; the server retains the `?filename=` query parameter only as a
+  fallback. Error responses are generic (no local paths or ZIP member names) and
+  every response, including errors and unsupported methods (`405`), carries the same
+  security headers. Catalog and source links are rendered only for `https:`,
+  fragment, or relative URLs (`helixSafeHref`); anything else degrades to `#`.
 - The only browser storage is non-DNA UI preference data: the selected language, the
   light/dark/auto theme and the "hide unfavorable results" toggle. Genotypes and report
   state stay in memory.
 - The provider archives in the project root (`23andme.zip`, `AncestryDNA.zip`,
-  `FamilyTreeDNA.zip`) and `data/profiles/` are sensitive test or benchmark artifacts.
-  They are ignored by `.gitignore`; do not commit or share them without documented
-  consent and a license.
+  `FamilyTreeDNA.zip`) and `data/profiles/` are sensitive test or benchmark artifacts
+  that may be present locally; they are ignored by `.gitignore`. **Do not commit**
+  or share them. Their provenance, consent basis and license are not documented in
+  this repository — recording them is a user decision still needed (AUD-04/R-1).
 - No analytics, telemetry or remote model calls are made.
 
 ## Summary tab
@@ -177,7 +208,8 @@ The **Summary** tab recaps the main points of the other tabs after a file is ana
 
 - an **In plain words** line on each recap card;
 - the top SNPedia genotype note for the report, metabolism and food recaps, using the
-  same substance, medicine and topic matching as the full tabs;
+  same substance, medicine and topic matching as the full tabs; the metabolism recap
+  names the substance or medicine its note was gated on, so the quote is attributed;
 - the report counts and the highest-reported SNPedia magnitudes;
 - substances and medicines with matched variants, plus the most matched catalog entries;
 - food topics with annotated variants and their evidence labels;
@@ -194,10 +226,17 @@ After a DNA file has been analyzed, the **Metabolism** tab becomes personalized.
 
 - the imported dataset and profile name;
 - which of the 45 catalog genes have matching SNPedia-annotated variants in that file;
-- unified cards that group genes by enzyme role, with evidence badges and sources;
+- unified, SNPedia-first cards: the gated SNPedia note and matched-variant lines first, then
+  the plain-words paragraph, with catalog genes grouped by enzyme role, evidence badges,
+  ranks and sources in a collapsed details panel;
 - an **In plain words** paragraph on every substance and medicine card, describing how the
   catalog’s genes relate to that entry in everyday terms without predicting enzyme
   activity or a personal response;
+- substance aliases shown in the collapsed catalog panel (“Also listed as …”) when the catalog
+  declares them;
+- a display-layer name-length cap: catalog entries whose displayed name exceeds 40 characters
+  in either English or French are excluded from the tab (tabs, search and the Summary recap
+  share the filtered catalog); the underlying snapshot data is unchanged;
 - a psychoactive catalog that now also covers alcohol, caffeine and nicotine (the former
   everyday category) alongside amphetamine and methamphetamine, MDA, DMT and 5-MeO-DMT,
   dextromethorphan, PCP, 2C-B, mitragynine (kratom), 25I-NBOMe, salvinorin A, and the
@@ -207,7 +246,9 @@ After a DNA file has been analyzed, the **Metabolism** tab becomes personalized.
 - on medicine cards, the same annotation only when the SNPedia note names that medicine
   or one of its brands (for example the CYP2C19 *Plavix* note on clopidogrel); neutral
   gene notes remain in the “How your genes may affect this medicine” section;
-- category tabs (all, medicines, psychoactives), search, sort by
+- category tabs (all, medicines, psychoactives), search by substance, medicine, brand,
+  alias, gene or rsID (on substance cards the matched variants' rsIDs are searchable;
+  genotype and annotation text are not indexed), sort by
   best match, gene impact, name or use, and a “show my variants” switch that is also
   offered in the profile summary.
 
@@ -219,9 +260,13 @@ metabolism, modified effect or resistance — are listed before normal/reference
 annotations, and **Gene impact** applies the same ranking explicitly. Each medicine card
 explains the affected genes, the user's variant and the catalog pathway. This is a
 display order for the research annotations, not a risk or enzyme-activity prediction.
+The ranking explanation is real (visually hidden) text on the card signal, not a
+tooltip-only title, so keyboard and screen-reader users get the same explanation.
 
 The personalization is gene-level: it shows your variants for genes associated with a
-substance, not a predicted enzyme activity or a clinical interpretation. Starting an
+substance, not a predicted enzyme activity or a clinical interpretation. Matching uses
+gene symbols and, for the four catalog genes that declare rsIDs copied from the food
+catalog (ADH1B, ADH1C, ALDH2 and CYP1A2), also those rsIDs. Starting an
 import from the **Metabolism** or **Origins** tab keeps you on that tab after the local
 analysis; the report is updated in the background. Reloading the page clears the
 in-memory report, so import the file again to repersonalize the tab.
@@ -230,14 +275,20 @@ English labels for the metabolism catalog are stored in the `en` object in
 `data/metabolism.json`; French remains the source language.
 
 The **Metabolism** view also loads the offline `data/medications.json` snapshot. Search
-by active ingredient, brand or gene, then narrow with the category tabs. The collapsible
-**Medicine filters** add country ranking and evidence-type filters, and the **Most used**
+by active ingredient, brand, alias, gene or pathway, then narrow with the category tabs.
+The collapsible **Medicine filters** add country ranking and evidence-type filters, and
+the **Most used**
 sort orders medicines by their best France/U.S. rank (or the selected market’s rank).
 **Gene impact** ranks them by the imported variants found in their catalog genes.
 Each medicine card shows a short purpose label, such as “Antibiotic”, “Blood pressure”
-or “Migraine”, followed by the evidence and gene sections.
-Open a medication to see ingredient-specific pathways, evidence and links to product
-information. The coverage panel gives the current ingredient counts.
+or “Migraine”, followed by its SNPedia note, plain-words paragraph and gene-impact section.
+Open a medication to see its collapsed catalog panel: the rank chips (a small decorative
+France/U.S. flag beside the country name and rank — the country text remains
+the label — together with the market year and volume when the snapshot provides them),
+evidence and other-gene sections, and ingredient-specific claims ordered by type, with the pathway
+string when the snapshot carries one (shown as-is, in English), a “From product label”
+badge for label-derived claims, the product-label date when present, any aliases, and
+links to product information. The coverage panel gives the current ingredient counts.
 
 The two rankings contain 300 medication entries each before merging. France uses
 2025 reimbursed boxes in Open Medic mapped through BDPM. The U.S. uses weighted
@@ -312,8 +363,9 @@ the in-memory report and refreshes in place when a new profile is analyzed. Relo
 the page clears the personalization.
 
 Source links are user-clicked and open public pages (SNPedia, PubMed, NIH, NIDDK, NHLBI,
-WHO, FDA and NIAID). No personal genotype is written to `data/food.json` or to any
-external service.
+WHO, FDA and NIAID); rendered links pass through `helixSafeHref`, so only `https:`,
+fragment, or relative URLs are emitted. No personal genotype is written to
+`data/food.json` or to any external service.
 
 ## Origins tab
 
@@ -328,8 +380,9 @@ affinity from the combined Kidd + Seldin AISNP panel (Kidd et al. 2014; Kosoy et
   result a coarse continental similarity rather than a country or family tree;
 - an approximate BIC model check reporting how many reference components the genotypes
   can actually distinguish (for example "1 of 5"), so small shares are not overread;
-- how many panel markers were used, missing, palindromic (skipped) or carrying alleles
-  outside the panel;
+- how many panel markers were used, missing, palindromic (skipped), invalid in the
+  panel itself (wrong allele count or missing/non-numeric frequencies, counted
+  separately as `invalid`), or carrying alleles outside the panel;
 - a ranked list of the closest 1000 Genomes phase 3 reference populations within the
   leading group, with local country flag icons, similarity percentages normalized to
   total 100% across the listed references, and bootstrap rank stability — still a
@@ -358,7 +411,8 @@ labels a reference population, not the user's nationality or country.
 
 Like the rest of the app, origins reads the imported plus-strand calls. A/T and C/G
 palindromic markers are skipped because their orientation is ambiguous; markers absent
-from the file or carrying alleles outside the panel are counted separately.
+from the file, carrying alleles outside the panel, or invalid in the panel itself are
+counted separately (the last under `invalid`, not `palindromic`).
 
 The panel and frequencies are static reference data in `data/origins.json`, generated
 from the combined published panel and the Ensembl REST variation API (gnomAD genome/exome
@@ -389,11 +443,20 @@ minus-strand complement path, the origins admixture estimator, chromosome-block
 bootstrap intervals and stability, BIC component selection, nearest-reference ranking
 and panel integrity, the generated world outline, the static `language.js`, origins and
 summary allowlist entries, session cleanup and pruning, Host/Origin validation, ZIP
-expansion limits, streaming PLINK profile extraction, and the metabolism English-label
-coverage.
+expansion limits, streaming PLINK profile extraction, the medication snapshot and
+purpose-label integrity, the metabolism rebuild (declared gene rsIDs, claim
+provenance and rank flags, summary note attribution, dark/print wiring), the
+metabolism simplify (>40 display-name exclusion, SNPedia-first cards with collapsed
+catalog details, dark/print wiring), and the
+metabolism English-label coverage.
+
+For the current verified test and syntax-check counts, see the remediation and
+verification section of the current audit (`audit/2026-12-11-AUDIT.md`) rather than a
+hard-coded number here.
 
 A GitHub Actions workflow in `.github/workflows/ci.yml` runs the unit tests, Python
-compilation and JavaScript syntax checks on push and pull request.
+compilation (server plus all eight scripts) and JavaScript syntax checks on push and
+pull request, on Python 3.12 and Node 22.
 
 ## Project layout
 
@@ -423,7 +486,8 @@ scripts/                reference-data generators (gene reference, medications, 
 tests/                  parser, orientation, validation, security and data tests
 .github/workflows/      CI: unit tests, Python compile, JS syntax
 data/                   SNPedia snapshot, gene reference, metabolism/medication, food and origins data
-audit/2026-12-08-AUDIT.md          current audit, remediation status and residual risks
+audit/2026-12-11-AUDIT.md          current audit, remediation status and residual risks
+                         (prior audit: audit/2026-12-08-AUDIT.md)
 AGENTS.md                invariants and instructions for coding agents
 ```
 
@@ -473,20 +537,24 @@ AGENTS.md                invariants and instructions for coding agents
   Pakstis et al. 2019). Frequencies are from the Ensembl REST variation API (gnomAD
   genome/exome super-populations, 1000 Genomes phase 3 fallback). See
   `THIRD_PARTY_NOTICES.md`.
-- The code in this project has no license file yet. Add one before distributing.
+- The code in this project has no license: **user decision needed** (R-4). No license
+  is invented or documented here; choose and add one before distributing.
 
 ## Audit
 
-The current project audit is dated **2026-12-08** and was prepared by the **OpenCode
-coding agent (DeepSeek V4.1 Flash 1017)** for the Helix project owner. It covers the
-original findings, remediation status, verification results and residual risks.
-
-See [`audit/2026-12-08-AUDIT.md`](audit/2026-12-08-AUDIT.md).
+The current project audit is dated **2026-12-11**
+([`audit/2026-12-11-AUDIT.md`](audit/2026-12-11-AUDIT.md)). It consolidates findings
+AUD-01…AUD-55, revalidates the prior 2026-12-08 audit, and records remediation status
+and residual risks; see its remediation/verification section for the current verified
+counts rather than hard-coded numbers here. Where the prior audit's §4 P1-3 text says
+there is "no periodic TTL", its §8 hourly prune — which matches the current code —
+supersedes that sentence (AUD-44/DOC-G).
 
 ## Further documentation
 
 - `AGENTS.md` — project invariants, commands and rules for coding agents.
-- `audit/2026-12-08-AUDIT.md` — full audit, remediation status and remaining risks.
+- `audit/2026-12-11-AUDIT.md` — current full audit, remediation status and remaining
+  risks (prior: `audit/2026-12-08-AUDIT.md`).
 - `THIRD_PARTY_NOTICES.md` — third-party data notices and attribution.
 - `data/SNPEDIA_DATA_SOURCE.txt` — SNPedia snapshot provenance.
 - `data/genes/README.txt` — gene partition generation and license notes.

@@ -73,7 +73,7 @@ class SummaryStaticAssetTests(unittest.TestCase):
         self.assertIn("helixPlainText(findingPlain(f))", app)
         self.assertIn("helixPlainWords(plain, 'summary-plain')", summary)
         self.assertIn("helixPlainWords(substancePlain(card.key), 'metabolism-plain')", metabolism)
-        self.assertIn("helixPlainWords(medicationPlain(entry), 'metabolism-plain')", metabolism)
+        self.assertIn("helixPlainWords(medicationPlain(entry, userData), 'metabolism-plain')", metabolism)
         self.assertIn("origins-region-plain", origins)
         self.assertIn("origins-hero-plain", origins)
         self.assertIn("food-plain", food)
@@ -120,6 +120,19 @@ class SummaryStaticAssetTests(unittest.TestCase):
         self.assertIn('html[data-theme="dark"] .plain-words', theme)
         print_block = theme[theme.index("/* Printing always uses the light palette. */"):]
         self.assertIn('html[data-theme="dark"] .plain-words', print_block)
+
+    def test_origins_plain_words_line_respects_the_low_coverage_guard(self):
+        # AUD-10/C-04: the Summary body refuses unreliable origins
+        # estimates; the plain-words line above it must be gated on the
+        # same `reliable !== false` check, or it would state the top
+        # affinity for <20-marker estimates it just called too uncertain.
+        script = (ROOT / "summary.js").read_text(encoding="utf-8")
+        self.assertIn("data.reliable === false", script)
+        self.assertIn(
+            "data?.origins?.available && data.origins.reliable !== false && data.origins.top",
+            script,
+        )
+        self.assertIn("const originsPlain = originsTop", script)
 
     def test_summary_dark_and_print_overrides_stay_in_the_theme_layer(self):
         theme = (ROOT / "theme.css").read_text(encoding="utf-8")

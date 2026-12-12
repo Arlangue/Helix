@@ -50,11 +50,11 @@
   }
 
   function openLink(hash, label) {
-    return `<a class="summary-open" href="${hash}">${escapeHtml(label)} <span aria-hidden="true">→</span></a>`;
+    return `<a class="summary-open" href="${escapeHtml(helixSafeHref(hash))}">${escapeHtml(label)} <span aria-hidden="true">→</span></a>`;
   }
 
   function card({eyebrow, title, hash, link, body, plain = '', className = ''}) {
-    return `<article class="summary-card${className ? ` ${className}` : ''}">
+    return `<article class="summary-card${className ? ` ${escapeHtml(className)}` : ''}">
       <div class="summary-card-head">
         <div>
           <div class="eyebrow muted">${escapeHtml(eyebrow)}</div>
@@ -67,9 +67,10 @@
     </article>`;
   }
 
+  // Values are escaped unless a caller explicitly marks count()-built markup.
   function stats(items) {
     return `<div class="summary-stats">${items.map(item =>
-      `<div class="summary-stat${item.attention ? ' attention' : ''}"><strong>${item.value}</strong><span>${escapeHtml(item.label)}</span></div>`
+      `<div class="summary-stat${item.attention ? ' attention' : ''}"><strong>${item.html ? item.value : escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></div>`
     ).join('')}</div>`;
   }
 
@@ -117,8 +118,8 @@
         : t('The local catalog is temporarily unavailable.', 'Le catalogue local est momentanément indisponible.'));
     }
     const body = stats([
-      {value: `<b>${count(data.withVariants)}</b><small>/${count(data.total)}</small>`, label: t('substances & medicines with variants', 'substances et médicaments avec variants')},
-      {value: `<b>${count(data.geneCount)}</b><small>/${count(data.relatedGeneCount)}</small>`, label: t('genes with variants', 'gènes avec variants')},
+      {value: `<b>${count(data.withVariants)}</b><small>/${count(data.total)}</small>`, html: true, label: t('substances & medicines with variants', 'substances et médicaments avec variants')},
+      {value: `<b>${count(data.geneCount)}</b><small>/${count(data.relatedGeneCount)}</small>`, html: true, label: t('genes with variants', 'gènes avec variants')},
       {value: count(data.variantCount), label: t('variants in these genes', 'variants dans ces gènes')},
     ]);
     const topList = data.top?.length
@@ -129,9 +130,13 @@
         </li>`
       ))
       : note(t('No catalog substance or medicine has a matched variant in this file.', 'Aucune substance ni aucun médicament du catalogue n’a de variant correspondant dans ce fichier.'));
+    const noteEntryName = data.note && data.noteEntryName
+      ? `<p class="summary-item-name"><b>${escapeHtml(data.noteEntryName)}</b></p>`
+      : '';
     return `${body}
       <div class="summary-subhead">${t('Most matched entries', 'Entrées les plus concernées')}</div>
       ${topList}
+      ${noteEntryName}
       ${helixSnpediaNote(data.note, 'summary-snpedia', t(
         'SNPedia genotype annotation for this variant. It describes the variant, not a prediction of how your body handles a substance or a dose.',
         'Annotation génotypique SNPedia pour ce variant. Elle décrit le variant, pas une prédiction de la façon dont ton corps traite une substance ni une dose.'
@@ -145,8 +150,8 @@
         : t('The local food catalog could not be loaded.', 'Le catalogue alimentaire local n’a pas pu être chargé.'));
     }
     const body = stats([
-      {value: `<b>${count(data.withVariants)}</b><small>/${count(data.total)}</small>`, label: t('topics with variants', 'thèmes avec variants')},
-      {value: `<b>${count(data.genesWith)}</b><small>/${count(data.geneTotal)}</small>`, label: t('genes with variants', 'gènes avec variants')},
+      {value: `<b>${count(data.withVariants)}</b><small>/${count(data.total)}</small>`, html: true, label: t('topics with variants', 'thèmes avec variants')},
+      {value: `<b>${count(data.genesWith)}</b><small>/${count(data.geneTotal)}</small>`, html: true, label: t('genes with variants', 'gènes avec variants')},
       {value: count(data.variantCount), label: t('variants in these genes', 'variants dans ces gènes')},
     ]);
     const topList = data.top?.length
@@ -170,13 +175,19 @@
     if (!data) {
       return note(pending
         ? t('Reading the origins estimate…', 'Lecture de l’estimation des origines…')
-        : t('The local origins panel could not be loaded.', 'Le panneau d’origines local n’a pas pu être chargé.'));
+        : t('The origins estimate is unavailable for this profile.', 'L’estimation des origines n’est pas disponible pour ce profil.'));
+    }
+    if (data.fitFailed) {
+      return note(t(
+        'The origins estimate could not be calculated for this profile; the rest of the report is unaffected. Open Origins for details.',
+        'L’estimation des origines n’a pas pu être calculée pour ce profil ; le reste du rapport n’est pas affecté. Ouvre Origines pour le détail.'
+      ));
     }
     if (!data.available) {
       const coverage = data.coverage || {};
       return note(t(
-        `No usable panel markers were found in this file (${numberOf(coverage.missing)} missing, ${numberOf(coverage.palindromic)} palindromic).`,
-        `Aucun marqueur utilisable du panneau n’a été trouvé dans ce fichier (${numberOf(coverage.missing)} absents, ${numberOf(coverage.palindromic)} palindromiques).`
+        `No usable panel markers were found in this file (${numberOf(coverage.missing)} missing, ${numberOf(coverage.palindromic)} palindromic, ${numberOf(coverage.invalid)} invalid panel markers).`,
+        `Aucun marqueur utilisable du panneau n’a été trouvé dans ce fichier (${numberOf(coverage.missing)} absents, ${numberOf(coverage.palindromic)} palindromiques, ${numberOf(coverage.invalid)} marqueurs du panneau invalides).`
       ));
     }
     if (data.reliable === false) {
@@ -203,9 +214,9 @@
       </div>`
     ).join('')}</div>` : ''}
     ${stats([
-      {value: `<b>${count(data.coverage?.used)}</b><small>/${count(data.panel || data.coverage?.panel)}</small>`, label: t('panel markers used', 'marqueurs du panneau utilisés')},
+      {value: `<b>${count(data.coverage?.used)}</b><small>/${count(data.panel || data.coverage?.panel)}</small>`, html: true, label: t('panel markers used', 'marqueurs du panneau utilisés')},
       {value: count(data.coverage?.missing), label: t('not in this file', 'absents de ce fichier')},
-      {value: count(numberOf(data.coverage?.palindromic) + numberOf(data.coverage?.unmapped)), label: t('skipped or unmapped', 'ignorés ou non mappés')},
+      {value: count(numberOf(data.coverage?.palindromic) + numberOf(data.coverage?.unmapped) + numberOf(data.coverage?.invalid)), label: t('skipped or unmapped', 'ignorés ou non mappés')},
     ])}`;
     return `${body}
       <p class="summary-caveat">${t(
@@ -229,7 +240,7 @@
         `Ton fichier présente un variant correspondant dans ${count(data.food.withVariants)} thèmes alimentaires sur ${count(data.food.total)}. Ce sont des associations de recherche, pas un régime, un objectif nutritionnel ni un test d’allergie.`
       )
       : '';
-    const originsTop = data?.origins?.available ? data.origins.top : null;
+    const originsTop = data?.origins?.available && data.origins.reliable !== false && data.origins.top ? data.origins.top : null;
     const originsPlain = originsTop
       ? t(
         `The marker panel is most similar to ${originsTop.name} at ${originsTop.label}. That is a coarse continental affinity from a limited panel, not a country, genealogy or medical result.`,
